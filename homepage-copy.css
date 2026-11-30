@@ -2141,5 +2141,14 @@ body.lw2-site.lw2-homepage .lw2-rhythm-check > p:not(.lw2-eyebrow) { max-width: 
    of a dark block, and each clip on its poster until it is actually playing. */
 body.lw2-site.lw2-homepage .lw2-function-card :is(img, video),
 body.lw2-site.lw2-homepage .lw2-function-media { background: #201b18 center / cover no-repeat; }
-body.lw2-site.lw2-homepage .lw2-function-media video { background: transparent; transition: opacity .45s ease; }
+body.lw2-site.lw2-homepage .lw2-function-media { position: relative; }
+body.lw2-site.lw2-homepage .lw2-function-media .lw2-function-poster { background: transparent; }
+body.lw2-site.lw2-homepage .lw2-function-media video {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    background: transparent;
+    transition: opacity .45s ease;
+}
+body.lw2-site.lw2-homepage .lw2-function-media video:not([src]),
 body.lw2-site.lw2-homepage .lw2-function-media video[data-state="loading"] { opacity: 0; }

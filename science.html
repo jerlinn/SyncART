@@ -9,6 +9,7 @@
     <title>Science — LunaWake</title>
     <link rel="canonical" href="https://hellolunawake.com/science.html">
     <link rel="alternate" type="text/plain" href="https://hellolunawake.com/llms.txt" title="llms.txt">
+    <link rel="preload" as="image" fetchpriority="high" imagesrcset="images/science/hero-1120.webp 1120w, https://artifacts.lunawake.ai/ks/img/hero-science.webp 2400w" imagesizes="(max-width: 900px) calc(100vw - 36px), 50vw">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="LunaWake">
     <meta property="og:title" content="Science — LunaWake">
@@ -68,7 +69,7 @@
           </div>
         </div>
         <figure class="hero-media reveal">
-          <img src="https://artifacts.lunawake.ai/ks/img/hero-science.webp" width="2400" height="1340" fetchpriority="high" decoding="async" alt="A sleeping person beside a softly glowing LunaWake exhibit, with subtle arcs showing contactless sensing" />
+          <img src="https://artifacts.lunawake.ai/ks/img/hero-science.webp" srcset="images/science/hero-1120.webp 1120w, https://artifacts.lunawake.ai/ks/img/hero-science.webp 2400w" sizes="(max-width: 900px) calc(100vw - 36px), 50vw" width="2400" height="1340" fetchpriority="high" decoding="async" alt="A sleeping person beside a softly glowing LunaWake exhibit, with subtle arcs showing contactless sensing" />
           <figcaption>Concept visualization · real lab footage below ↓</figcaption>
         </figure>
       </div>
@@ -100,7 +101,7 @@
             <div class="kicker">Study design</div><h3 style="font-family:var(--sans);font-size:var(--t3);font-weight:350">Nearly a hundred lab nights, dozens of sleepers. Every one scored by technicians.</h3>
             <p>Healthy adults slept at a university sleep laboratory; sleepers with disturbed breathing joined at a partner hospital&rsquo;s sleep-medicine center. Each night was recorded two ways at once—full PSG on the body, LunaWake on the nightstand—and scored by technicians under AASM rules, the scoring manual of the American Academy of Sleep Medicine. The study is ongoing, and the count keeps growing. Results are shared here as they are finalized.</p>
             <div class="protocol-video">
-              <video autoplay muted loop playsinline preload="metadata" poster="https://artifacts.lunawake.ai/ks/video/psg-lab-poster.webp" aria-label="A sleep laboratory room with PSG and LunaWake recording the same night">
+              <video controls muted loop playsinline loading="lazy" preload="none" width="1280" height="720" poster="https://artifacts.lunawake.ai/ks/video/psg-lab-poster.webp" aria-label="A sleep laboratory room with PSG and LunaWake recording the same night">
                 <source src="https://artifacts.lunawake.ai/ks/video/psg-lab.webm?v=20260824-edit" type="video/webm" /><source src="https://artifacts.lunawake.ai/ks/video/psg-lab.mp4?v=20260824-edit" type="video/mp4" />
               </video>
             </div>
@@ -302,22 +303,29 @@
       const root = document.querySelector('main.sci');
       if (!root) return;
       const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reducedMotion) {
+      const canObserve = 'IntersectionObserver' in window;
+      if (reducedMotion || !canObserve) {
         root.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
-        root.querySelectorAll('video[autoplay]').forEach(video => {
-          video.pause(); video.autoplay = false; video.loop = false;
-          video.removeAttribute('autoplay'); video.removeAttribute('loop'); video.load();
-          video.controls = true;
-        });
       } else {
         const observer = new IntersectionObserver(entries => entries.forEach(entry => {
           if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
         }), { threshold: .07 });
         root.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-        root.querySelectorAll('video[autoplay]').forEach(video => {
-          const attempt = video.play();
-          if (attempt) attempt.catch(() => { video.controls = true; });
-        });
+      }
+      const labVideo = root.querySelector('.protocol-video video');
+      if (labVideo && (reducedMotion || !canObserve)) {
+        labVideo.loop = false;
+      } else if (labVideo) {
+        labVideo.controls = false;
+        new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) {
+            labVideo.play().catch(error => {
+              if (error.name !== 'AbortError') labVideo.controls = true;
+            });
+          } else {
+            labVideo.pause();
+          }
+        }, { threshold: .25 }).observe(labVideo);
       }
 
       root.querySelectorAll('.signal-index a').forEach(link => {

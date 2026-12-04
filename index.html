@@ -266,15 +266,15 @@ p, figcaption small { text-wrap: pretty; }
 .ritual-head-right { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; }
 .ritual-nav { display: flex; align-items: center; gap: 8px; flex: 0 0 auto; }
 .ritual-nav .ctrl-orb:disabled { opacity: 0.26; pointer-events: none; }
-.ritual-rail { display: flex; flex-wrap: nowrap; gap: clamp(20px, 2.4vw, 32px); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: max(48px, calc(50vw - 580px)); padding: 0 max(48px, calc(50vw - 580px)) 8px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+.ritual-rail { display: flex; flex-wrap: nowrap; gap: clamp(20px, 2.4vw, 32px); overflow-x: auto; overscroll-behavior-x: contain; scroll-padding-left: max(48px, calc(50vw - 580px)); padding: 0 max(48px, calc(50vw - 580px)) 8px; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
 .ritual-rail::-webkit-scrollbar { display: none; }
-.ritual-card { flex: 0 0 clamp(320px, 41vw, 560px); scroll-snap-align: start; display: flex; flex-direction: column; }
-.ritual-media { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-frame); overflow: hidden; background: var(--lw-night-1); }
+.ritual-card { flex: 0 0 clamp(320px, 41vw, 560px); scroll-snap-align: start; display: flex; flex-direction: column; contain: layout style; }
+.ritual-media { position: relative; aspect-ratio: 4 / 3; border-radius: var(--r-frame); overflow: hidden; background: var(--lw-night-1); contain: layout paint; transform: translateZ(0); }
 .ritual-media img, .ritual-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.ritual-media video { z-index: 2; opacity: 0; transition: opacity 0.5s var(--ease); }
+.ritual-media video { z-index: 2; opacity: 0; transition: opacity 0.42s var(--ease); }
 .ritual-media video.is-ready { opacity: 1; }
-.ritual-wind-img { transition: transform 0.6s var(--ease); will-change: transform; }
-.ritual-wind-scene.is-playing .ritual-wind-img { animation: windBreath 12s var(--ease-breath) infinite alternate; }
+.ritual-wind-img { transition: transform 0.6s var(--ease); }
+.ritual-wind-scene.is-playing .ritual-wind-img { animation: windBreath 12s var(--ease-breath) infinite alternate; will-change: transform; }
 @keyframes windBreath { 0% { transform: scale(1); } 100% { transform: scale(1.048); } }
 .ritual-light-off { opacity: 0; }
 .ritual-light-scene.is-playing .ritual-light-off { animation: lightBreath 5.6s var(--ease-breath) infinite; }
@@ -555,7 +555,7 @@ p, figcaption small { text-wrap: pretty; }
 .rc-live-row { margin-top: 22px; gap: 16px; }
 .hold-orb { width: 56px; height: 56px; font-size: 10px; }
 .hold-orb svg { width: 64px; height: 64px; }
-.ritual-rail { padding: 0 18px 8px; scroll-padding-left: 18px; }
+.ritual-rail { padding: 0 18px 8px; scroll-padding-left: 18px; scroll-snap-type: x proximity; }
 .ritual-card { flex: 0 0 82vw; }
 .ritual-card figcaption { margin-top: 14px; gap: 5px; }
 .hw-bleed { margin-top: 44px; }
@@ -891,14 +891,14 @@ p, figcaption small { text-wrap: pretty; }
                 <figure class="ritual-card">
                     <div class="ritual-media">
                         <img src="media/video/lunawake/features/overnight-radar-original.jpg" alt="Contactless millimeter-wave sleep sensing" loading="lazy" decoding="async">
-                        <video data-feature-video="media/video/lunawake/features/overnight-radar-original.mp4" muted loop playsinline preload="none" aria-label="Contactless millimeter-wave sleep sensing animation"></video>
+                        <video data-feature-video="media/video/lunawake/features/overnight-radar-web.mp4" muted loop playsinline preload="none" aria-label="Contactless millimeter-wave sleep sensing animation"></video>
                     </div>
                     <figcaption><span>03 · Contactless Sleep Tracker</span><strong>Reads your whole night with nothing on you.</strong><small>Bedside radar follows your sleep and breathing all night, and keeps reading even when the Wi-Fi drops.</small></figcaption>
                 </figure>
                 <figure class="ritual-card">
                     <div class="ritual-media">
                         <img src="media/video/lunawake/features/sunrise-original.jpg" alt="Waking in warm sunrise light" loading="lazy" decoding="async">
-                        <video data-feature-video="media/video/lunawake/features/sunrise-original.mp4" muted loop playsinline preload="none" aria-label="Waking in warm sunrise light animation"></video>
+                        <video data-feature-video="media/video/lunawake/features/sunrise-web.mp4" muted loop playsinline preload="none" aria-label="Waking in warm sunrise light animation"></video>
                     </div>
                     <figcaption><span>04 · Sunrise Alarm</span><strong>A gradual light and sound wake, at the time you set.</strong><small>The glow builds before your alarm and eases you up with light and sound, so mornings feel less jarring.</small></figcaption>
                 </figure>
@@ -1619,15 +1619,18 @@ p, figcaption small { text-wrap: pretty; }
             }
         }
 
-        // 4A. Bedside Essentials — Single-Row Swipe Rail Navigation
+        // 4A. Bedside Essentials — Single-Row Smooth Swipe Rail Navigation (rAF-throttled)
         const ritualRail = document.querySelector('[data-ritual-rail]');
         const ritualPrev = document.querySelector('[data-ritual-prev]');
         const ritualNext = document.querySelector('[data-ritual-next]');
         if (ritualRail && ritualPrev && ritualNext) {
+            let railRaf = 0;
             const syncRailNav = () => {
+                railRaf = 0;
                 ritualPrev.disabled = ritualRail.scrollLeft <= 6;
                 ritualNext.disabled = ritualRail.scrollLeft >= ritualRail.scrollWidth - ritualRail.clientWidth - 6;
             };
+            const onRailScroll = () => { if (!railRaf) railRaf = requestAnimationFrame(syncRailNav); };
             const stepRail = (dir) => {
                 const card = ritualRail.querySelector('.ritual-card');
                 const step = card ? card.getBoundingClientRect().width + 28 : 480;
@@ -1635,12 +1638,12 @@ p, figcaption small { text-wrap: pretty; }
             };
             ritualPrev.addEventListener('click', () => stepRail(-1));
             ritualNext.addEventListener('click', () => stepRail(1));
-            ritualRail.addEventListener('scroll', syncRailNav, { passive: true });
-            window.addEventListener('resize', syncRailNav, { passive: true });
+            ritualRail.addEventListener('scroll', onRailScroll, { passive: true });
+            window.addEventListener('resize', onRailScroll, { passive: true });
             syncRailNav();
         }
 
-        // 4. Bedside Essentials — Tier 1 Single-Row Autoplay Gallery + Corner Hairline Icon
+        // 4. Bedside Essentials — Pre-warmed Single-Row Autoplay Gallery + Corner Hairline Icon
         const motionToggle = document.querySelector('[data-feature-motion-toggle]');
         if (motionToggle && hasIO) {
             const pIco = motionToggle.querySelector('[data-ico-play]');
@@ -1665,13 +1668,19 @@ p, figcaption small { text-wrap: pretty; }
                     else v.pause();
                 });
             };
+            if (ritualRail) {
+                const warmObs = new IntersectionObserver(([e]) => {
+                    if (e.isIntersecting) { videos.forEach(load); warmObs.disconnect(); }
+                }, { rootMargin: '320px 0px', threshold: 0.01 });
+                warmObs.observe(ritualRail);
+            }
             const obs = new IntersectionObserver((entries) => {
                 entries.forEach(({ target, isIntersecting }) => {
                     if (isIntersecting) visible.add(target);
                     else visible.delete(target);
                 });
                 sync();
-            }, { threshold: 0.20 });
+            }, { threshold: 0.15 });
             videos.forEach((v) => obs.observe(v));
             if (light) obs.observe(light);
             if (wind) obs.observe(wind);

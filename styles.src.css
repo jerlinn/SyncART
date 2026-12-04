@@ -6,27 +6,17 @@ h1, h2, h3, h4, h5, h6 {
     font-weight: inherit; /* 继承父元素的字重，避免浏览器默认的 bold */
 }
 
-/* Brand fonts */
-@font-face {
-    font-family: "LunaWake Doto";
-    src: url("fonts/Doto-VariableFont_ROND,wght.ttf") format("truetype");
-    font-style: normal;
-    font-weight: 100 900;
-    font-display: swap;
-}
-
 /* Root Variables */
 :root {
-    /* Type scale: eight fluid steps shared by every page (desktop 1440 → phone 390).
-       Literal sizes are snapped onto these by tools/snap-type-scale.py. */
-    --t1: clamp(44px, 5.2vw, 80px);
-    --t2: clamp(34px, 3.65vw, 52px);
-    --t3: clamp(24px, 2.4vw, 34px);
-    --t4: clamp(19px, 1.67vw, 24px);
-    --t5: clamp(17px, 1.45vw, 19px);
-    --t6: 15px;
-    --t7: 13px;
-    --t8: 12px;
+    /* Type scale: unified monotonic scale shared across the site (desktop 1440 → phone 375). */
+    --t1: var(--text-display, clamp(48px, 6.2vw, 88px));
+    --t2: var(--text-h2, clamp(32px, 3.8vw, 52px));
+    --t3: var(--text-h3, clamp(23px, 2.3vw, 33px));
+    --t4: var(--text-h4, clamp(18px, 1.4vw, 20px));
+    --t5: var(--text-lead, clamp(16px, 1.25vw, 18px));
+    --t6: var(--text-body-sm, 14px);
+    --t7: var(--text-ui, 13px);
+    --t8: var(--text-meta, 12px);
     --primary-color: #A52B2B;
     --main-color: #000;
     --sub-color: #333;
@@ -36,14 +26,14 @@ h1, h2, h3, h4, h5, h6 {
     /* Brand-only top bar (logo only) */
     --header-height: 72px;
     --footer-height: 104px;
-    /* One functional grotesk, one editorial exception, one data voice. */
-    --font-primary: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+    /* Commercial-safe SIL OFL 1.1 fonts: DM Sans, DM Mono, Instrument Serif. */
+    --font-primary: "DM Sans", "Noto Sans SC", system-ui, sans-serif;
     --font-display: var(--font-primary);
     --font-accent: var(--font-primary);
     --font-sans: var(--font-primary);
-    --font-editorial: "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --font-editorial: "Instrument Serif", Georgia, serif;
     --font-serif: var(--font-editorial);
-    --font-data: "LunaWake Doto", "SF Mono", "Roboto Mono", monospace;
+    --font-data: "DM Mono", ui-monospace, monospace;
     --text-color: #1d1d1f;
     --color-text-primary: #1d1d1f;
     --color-text-secondary: #6e6e73;
@@ -1543,7 +1533,7 @@ h3 {
 /* Luna App product experience — static product story, no legacy app screenshots */
 
 /* B&O-inspired typographic direction: one quiet display voice, less editorial contrast */
-.lw2-site { --lw2-display: "Helvetica Neue", "DM Sans", Arial, sans-serif; }
+.lw2-site { --lw2-display: var(--font-primary); }
 .lw2-site h1,
 .lw2-site h2,
 .lw2-site h3,
@@ -2086,9 +2076,9 @@ h3 {
     .lw2-room-demo { margin-top: 34px; }
 }
 
-/* Final typography system: one calm system sans across the whole product. */
+/* Final typography system: one calm commercial-safe sans across the whole product. */
 .lw2-site {
-    --lw2-functional: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "DM Sans", Arial, sans-serif;
+    --lw2-functional: "DM Sans", "Noto Sans SC", system-ui, sans-serif;
     font-family: var(--lw2-functional);
 }
 
@@ -2164,7 +2154,7 @@ h3 {
 /* Final title system: one quiet grotesk, with one editorial hero moment. */
 .lw2-site {
     --lw2-title: var(--lw2-functional);
-    --lw2-hero-editorial: "Iowan Old Style", Georgia, "Times New Roman", serif;
+    --lw2-hero-editorial: "Instrument Serif", Georgia, serif;
 }
 
 .lw2-site .lw2-sub-hero h1,
@@ -5046,7 +5036,7 @@ h3 {
 
 /* Deposit page typography audit: trust comes from consistency, not faux italics. */
 .lw2-deposit-page {
-    --shopify-type: "Helvetica Neue", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    --shopify-type: "DM Sans", "Noto Sans SC", system-ui, sans-serif;
     --font-sans: var(--shopify-type);
     --font-serif: var(--shopify-type);
     font-family: var(--shopify-type);

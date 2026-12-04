@@ -1,0 +1,94 @@
+/* Lunawake Official Typography Tokens v1.0 (100% SIL OFL 1.1 Commercial-Safe) */
+:root {
+  /* Font Families */
+  --font-ui: "DM Sans", "Noto Sans SC", system-ui, sans-serif;
+  --font-sans: var(--font-ui);
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --font-editorial: "Instrument Serif", Georgia, serif;
+  --font-serif: var(--font-editorial);
+  --font-primary: var(--font-ui);
+  --font-display: var(--font-ui);
+  --font-accent: var(--font-ui);
+  --font-data: var(--font-mono);
+
+  /* Monotonic 11-Step Type Scale */
+  --text-stat: clamp(56px, 7.2vw, 104px);
+  --text-display: clamp(48px, 6.2vw, 88px);
+  --text-h2: clamp(32px, 3.8vw, 52px);
+  --text-h3: clamp(23px, 2.3vw, 33px);
+  --text-h4: clamp(18px, 1.4vw, 20px);
+  --text-lead: clamp(16px, 1.25vw, 18px);
+  --text-body: clamp(15px, 1.05vw, 16px);
+  --text-body-sm: 14px;
+  --text-ui: 13px;
+  --text-meta: 12px;
+  --text-micro: 11px;
+
+  /* Weights (no Bold 700) */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  /* Line Heights */
+  --leading-stat: 0.88;
+  --leading-display: 0.98;
+  --leading-tight: 1.08;
+  --leading-snug: 1.20;
+  --leading-heading: 1.30;
+  --leading-ui: 1.40;
+  --leading-compact: 1.55;
+  --leading-body: 1.62;
+
+  /* Letter Spacing */
+  --tracking-display: -0.04em;
+  --tracking-h2: -0.03em;
+  --tracking-h3: -0.022em;
+  --tracking-h4: -0.014em;
+  --tracking-normal: 0em;
+  --tracking-ui: 0.01em;
+  --tracking-caps: 0.11em;
+
+  /* Reading Measures */
+  --measure-heading: 22ch;
+  --measure-lead: 48ch;
+  --measure-prose: 64ch;
+
+  /* Unified Aliases for Homepage & Legacy Subpages */
+  --t-display: var(--text-display);
+  --t-h2: var(--text-h2);
+  --t-h3: var(--text-h3);
+  --t-h4: var(--text-h4);
+  --t-body: var(--text-body);
+  --t-meta: var(--text-meta);
+
+  --t1: var(--text-display);
+  --t2: var(--text-h2);
+  --t3: var(--text-h3);
+  --t4: var(--text-h4);
+  --t5: var(--text-lead);
+  --t6: var(--text-body-sm);
+  --t7: var(--text-ui);
+  --t8: var(--text-meta);
+}
+
+.t-h3 {
+  font-size: var(--text-h3);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-h3);
+  text-wrap: balance;
+}
+
+.t-eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-ui);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+
+.t-tabular {
+  font-variant-numeric: tabular-nums;
+}

@@ -22,7 +22,7 @@ Key facts:
 - Designed for one sleeper closest to the device; reliable multi-person separation is not a supported capability.
 - Testing: contact-free sensing is being compared against technician-scored polysomnography (PSG) in a university sleep lab. This work is in progress and no accuracy figure is claimed.
 - Category: consumer wellness product. Not a medical device; not intended to diagnose, treat, or prevent disease. Luna's coaching draws on CBT-I methods and does not diagnose.
-- Status: pre-launch. Launch list at https://reserve.hellolunawake.com/
+- Status: pre-launch. Launching on Kickstarter on January 4, 2027. Reserve at https://reserve.hellolunawake.com/
 
 ## The Luna App
 
@@ -34,7 +34,7 @@ Key facts:
 
 ## Pages
 - [Home](https://hellolunawake.com/): product overview — the Bedroom Autopilot, the device, bedside sensing and privacy, the Smart Sleep Coach, finishes, and FAQ
-- [Reserve](https://reserve.hellolunawake.com/): the $9 reservation page for Lunawake's Kickstarter launch offer
+- [Reserve](https://reserve.hellolunawake.com/): the $9 reservation page for Lunawake's January 4, 2027 Kickstarter launch offer
 - [Science](https://hellolunawake.com/science.html): how the bedside radar reads the night and how it is being tested against technician-scored polysomnography in the sleep lab — method, footage, early signal windows, and stated boundaries
 - [About](https://hellolunawake.com/about.html): why Lunawake is building a calmer, privacy-first bedside sleep system
 - [Support / FAQ](https://lunawake.ai/support.html): product questions, data deletion and download requests, refunds and billing, and bug reports — contact [support@lunawake.ai](mailto:support@lunawake.ai)

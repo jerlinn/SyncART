@@ -27,7 +27,7 @@ Key facts:
 ## The Luna App
 
 - Luna is the app's single conversational agent, reached through Ask Luna. Answers are grounded in the user's own sleep record and the habits they have shared.
-- Each morning: a short summary of last night. A Daily Brief covers the whole sleep day. Neither assigns tasks or routines.
+- Each morning shows a plain-language read comparing last night with your usual nights; Ask Luna is there when you want personal coaching. Neither assigns tasks or routines.
 - Sleep Pattern is your long-term sleep profile, with charts and a written reading by Mira. In the web app, open it from the book icon at the top right of Home. Evolution shows past assessments when available.
 - The app can work from Apple Health sleep data without the device. Each night uses one data source.
 - Lunawake MCP lets a user connect their sleep data, read-only and with their authorization, to an AI agent they already use.

@@ -2487,7 +2487,7 @@
 .sci .sci-hero { padding-top: 0; }
 .sci .hero-shell { padding-top: 132px; }
 .sci .sci-legal-wrap { padding: 56px 0 64px; color: var(--ink); background: var(--wash); }
-.sci .sci-legal-wrap .legal { margin-top: 0; padding-top: 22px; color: var(--muted); border-top: 1px solid var(--line); }
+.sci .sci-legal-wrap .legal { margin-top: 0; padding-top: 22px; color: #5a5f64; border-top: 1px solid var(--line); }
 .sci .sci-legal-wrap .legal a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .sci .sci-legal-wrap .kicker { color: var(--blue); }
 @media (max-width: 800px) {

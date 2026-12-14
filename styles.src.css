@@ -1082,6 +1082,8 @@ h3 {
 .lw2-sub-form textarea { min-height: 100px; resize: vertical; }
 .lw2-sub-form input:focus, .lw2-sub-form textarea:focus { border-color: var(--lw2-blue); }
 .lw2-sub-form .lw2-button { margin-top: 25px; border: 0; cursor: pointer; }
+.lw2-form-consent { margin-top: 12px; font-size: var(--t8); line-height: 1.5; color: #5f5850; }
+.lw2-form-consent a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .lw2-support-hero { padding-bottom: 80px !important; }
 .lw2-support-faq { padding: 0 0 120px; background: var(--lw2-warm); }
 .lw2-support-groups { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }

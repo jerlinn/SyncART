@@ -12,7 +12,7 @@ Signature feature — Rhythm check: hold the device for two seconds and it says 
 
 Key facts:
 - Wearable-free: no ring, no watch. Contact-free radar at the bedside senses presence, movement, and breathing.
-- No camera. The microphone measures room loudness and capture clips of a few seconds when a snore-like sound occurs, for snore detection only. No speech recognition and no voice assistant.
+- No camera. The microphone measures room loudness and captures clips of a few seconds when a snore-like sound occurs, for snore detection only. No speech recognition and no voice assistant.
 - Physical privacy switch: when flipped, radar and microphone stop sensing and the app cannot turn them back on. Light, sound, Wind Down, and alarms keep working.
 - Data: radar signals are processed on the device. After each night the sleep record is encrypted and uploaded to create sleep stages, the morning summary, and trends. Data is not sold, not used for advertising, and not used to train AI models. Export and deletion are available by emailing support@lunawake.ai.
 - Smart Wake: a soft glow ten minutes before the alarm; the alarm starts at the time the user sets. It does not pick a wake time from sleep stages or movement.
@@ -37,7 +37,7 @@ Key facts:
 - [Reserve](https://reserve.hellolunawake.com/): the $9 reservation page for Lunawake's January 5, 2027 Kickstarter launch offer
 - [Science](https://hellolunawake.com/science.html): how the bedside radar reads the night and how it is being tested against technician-scored polysomnography in the sleep lab — method, footage, early signal windows, and stated boundaries
 - [About](https://hellolunawake.com/about.html): why Lunawake is building a calmer, privacy-first bedside sleep system
-- [Support / FAQ](https://lunawake.ai/support.html): product questions, data deletion and download requests, refunds and billing, and bug reports — contact [support@lunawake.ai](mailto:support@lunawake.ai)
+- [Support / FAQ](https://hellolunawake.com/support.html): product questions, data deletion and download requests, refunds and billing, and bug reports — contact [support@lunawake.ai](mailto:support@lunawake.ai)
 - [Partnerships / Media](mailto:hello@hellolunawake.com): partnership and media inquiries
 - [Privacy Policy](https://hellolunawake.com/privacy.html): privacy policy
 - [Terms of Service](https://hellolunawake.com/terms.html): terms of service

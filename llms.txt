@@ -22,7 +22,7 @@ Key facts:
 - Designed for one sleeper closest to the device; reliable multi-person separation is not a supported capability.
 - Testing: built on 30,000+ hours of sleep recordings for pre-training, contact-free sensing is being evaluated side by side against technician-scored polysomnography (PSG) across 100+ lab nights at a university sleep lab and a hospital sleep-medicine center. This work is ongoing and no diagnostic accuracy figure is claimed.
 - Category: consumer wellness product. Not a medical device; not intended to diagnose, treat, or prevent disease. Luna's coaching draws on CBT-I methods and does not diagnose.
-- Status: pre-launch. Launching on Kickstarter on February 16, 2027. Reserve at https://reserve.hellolunawake.com/
+- Status: pre-launch. Already in mass production. Launching on Kickstarter on February 16, 2027 — first US/CA batch starts shipping late February 2027 (some early backers will receive theirs while the campaign is live; other regions follow in March 2027). Reserve at https://reserve.hellolunawake.com/
 
 ## The Luna App
 

@@ -567,15 +567,16 @@ p, figcaption small { text-wrap: pretty; }
 .sci-door li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 1px; background: var(--lw-amber); }
 .sci-door .btn { margin-top: auto; }
 .sci-door-media { position: relative; min-height: 280px; background: var(--lw-night-1); }
-.sci-door-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 46%; transition: transform 0.9s var(--ease); }
+.sci-door-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 50%; transition: transform 0.9s var(--ease); }
 .sci-door:hover .sci-door-media img { transform: scale(1.03); }
-.sci-door-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--lw-night) 0%, rgba(20, 18, 16, 0) 26%); pointer-events: none; }
+.sci-door-media::after { content: ""; position: absolute; inset: -1px; background: linear-gradient(90deg, var(--lw-night) 4%, rgba(20, 18, 16, 0) 28%); pointer-events: none; }
 .sci-door-note { position: absolute; right: 16px; bottom: 14px; z-index: 2; font-family: var(--font-mono); font-size: 10px; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--lw-light-3); }
 @media (max-width: 900px) {
 .lab-facts { grid-template-columns: minmax(0, 1fr); gap: 26px; }
 .sci-door { grid-template-columns: minmax(0, 1fr); }
-.sci-door-media { min-height: 0; aspect-ratio: 16 / 10; order: -1; }
-.sci-door-media::after { background: linear-gradient(0deg, var(--lw-night) 0%, rgba(20, 18, 16, 0) 32%); }
+.sci-door-media { min-height: 0; aspect-ratio: 4 / 3; order: -1; }
+.sci-door-media img { object-position: 64% 52%; }
+.sci-door-media::after { background: linear-gradient(0deg, var(--lw-night) 6%, rgba(20, 18, 16, 0) 38%); }
 }
 .faq-grid { display: grid; grid-template-columns: minmax(0, 0.40fr) minmax(0, 0.60fr); gap: clamp(32px, 6vw, 88px); align-items: start; }
 .faq-list details { border-top: 1px solid var(--lw-line); }
@@ -1089,8 +1090,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                         <span class="btn btn--amber">Read the science <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></span>
                     </div>
                     <div class="sci-door-media">
-                        <img src="images/luna-latest/science-lab-door.jpg" width="900" height="900" alt="Lunawake on a nightstand in a dark bedroom, with its sensing field drawn as soft arcs" loading="lazy" decoding="async">
-                        <span class="sci-door-note">Concept visualization</span>
+                        <img src="images/luna-latest/lab-bedside.webp" width="1440" height="1165" alt="Lunawake glowing softly on a bedside table beside a pillow in a dark bedroom" loading="lazy" decoding="async">
                     </div>
                 </a>
             </div>

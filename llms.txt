@@ -6,7 +6,7 @@ Your sleep, in rhythm.
 
 Two things Lunawake does:
 1. The Bedroom Autopilot: a gentle bedtime chime timed to your rhythm, built-in soundscapes designed to fade out after you fall asleep, a device that stays dark through the night, an optional low light when you walk up, and a wake-up with light and sound. Most of it is on by default and can be turned off in the app.
-2. AI sleep coach: each morning starts with a short written summary of last night. The nightly report in the web app compares when you fell asleep and woke up with your usual rhythm. Sleep stages and trends add detail. Ask Luna answers from your own sleep record, habits, and daily life.
+2. AI sleep coach: each morning lays out your nightly sleep report against your usual rhythm, with sleep stages, vitals, and trends adding detail. When a multi-night pattern or monthly insight emerges, Luna Notice surfaces it quietly on Home; Ask Luna answers on demand from your own sleep record, habits, and daily life.
 
 Signature feature — Rhythm check: hold the device for two seconds and it says roughly where your body is in its daily rhythm (for example the afternoon dip or the sleep window) with one suggestion. The app shows the whole day's rhythm as a strip. The spoken suggestion is only given on the device.
 
@@ -14,11 +14,11 @@ Key facts:
 - Wearable-free: no ring, no watch. Contact-free radar at the bedside senses presence, movement, and breathing.
 - No camera. The microphone measures room loudness and captures clips of a few seconds when a snore-like sound occurs, for snore detection only. No speech recognition and no voice assistant.
 - Physical privacy switch: when flipped, radar and microphone stop sensing and the app cannot turn them back on. Light, sound, Wind Down, and alarms keep working.
-- Data: radar signals are processed on the device. After each night the sleep record is encrypted and uploaded to create sleep stages, the morning summary, and trends. Data is not sold, not used for advertising, and not used to train AI models. Export and deletion are available by emailing support@lunawake.ai.
+- Data: radar signals are processed on the device. After each night the sleep record is encrypted and uploaded to create sleep stages, the nightly report, and trends. Data is not sold, not used for advertising, and not used to train AI models. Export and deletion are available by emailing support@lunawake.ai.
 - Smart Wake: a soft glow ten minutes before the alarm; the alarm starts at the time the user sets. It does not pick a wake time from sleep stages or movement.
 - Offline: after a one-time Wi-Fi setup, alarms, light, sound, and overnight recording keep running on the device without a connection. Sleep reports, Luna, and updates need a connection. The device has no battery; after a power cut it needs to reconnect to recover the time.
 - Four devices in one: contactless sleep tracker, wind-down speaker, adaptive bedside light, and sunrise alarm — plus an AI sleep coach.
-- Pricing: one-time hardware purchase, no subscription and no monthly or annual fee. Nothing you own gets locked: everything that runs on the device and your own sleep data (sleep reports, sleep stages, Sleep Pattern, and trends) is free for good, and can be connected to the AI assistant you already use through read-only Lunawake MCP. Luna's AI coaching runs on AI with an operating cost, so it uses credits only when you ask; a generous amount of non-expiring AI coaching credits is included with each device. Credit purchases are not available yet; if you run low, your device, data, and reports keep working the same and you can contact support@lunawake.ai. Optional coaching bundles may be offered later for heavy users, never required for your device or sleep data.
+- Pricing: one-time hardware purchase, no subscription and no monthly or annual fee. Nothing you own gets locked: everything that runs on the device and your own sleep data (sleep reports, sleep stages, Sleep Pattern, Luna's diary, Luna Notice, and trends) is free for good, and can be copied as clean plain text from any night's report with Copy for AI or connected to the AI assistant you already use through read-only Lunawake MCP. Luna's AI coaching runs on AI with an operating cost, so it uses credits only when you ask; a generous amount of non-expiring AI coaching credits is included with each device. Credit purchases are not available yet; if you run low, your device, data, and reports keep working the same and you can contact support@lunawake.ai. Optional coaching bundles may be offered later for heavy users, never required for your device or sleep data.
 - Designed for one sleeper closest to the device; reliable multi-person separation is not a supported capability.
 - Testing: built on 30,000+ hours of sleep recordings for pre-training, contact-free sensing is being evaluated side by side against technician-scored polysomnography (PSG) across 100+ lab nights at a university sleep lab and a hospital sleep-medicine center. This work is ongoing and no diagnostic accuracy figure is claimed.
 - Category: consumer wellness product. Not a medical device; not intended to diagnose, treat, or prevent disease. Luna's coaching draws on CBT-I methods and does not diagnose.
@@ -27,10 +27,10 @@ Key facts:
 ## The Luna App
 
 - Luna is the app's single conversational agent, reached through Ask Luna. Answers are grounded in the user's own sleep record and the habits they have shared.
-- Each morning shows a plain-language read comparing last night with your usual nights; Ask Luna is there when you want personal coaching. Neither assigns tasks or routines.
-- Sleep Pattern is your long-term sleep profile, with charts and a written reading by Mira. In the web app, open it from the book icon at the top right of Home. Evolution shows past assessments when available.
+- Home shows your sleep rhythm arc and four readings against your usual nights, and surfaces a Luna Notice beneath the card when Sleep Pattern or Luna's diary uncovers something worth knowing; tapping it opens Ask Luna with a quote card and a blank input so credits are only used when you send. Neither assigns tasks or checklists.
+- Sleep Pattern is your long-term sleep profile, with charts and a written reading by Mira. Open Sleep Town from the buildings icon at the top right of Home, then tap the Pattern key on the street or your lit house window. Evolution shows past assessments when available.
 - The app can work from Apple Health sleep data without the device. Each night uses one data source.
-- Lunawake MCP lets a user connect their sleep data, read-only and with their authorization, to an AI agent they already use.
+- Copy for AI on any single-night report copies visible measurements and personal baselines as clean plain text, and Lunawake MCP lets a user connect their sleep data, read-only and with their authorization, to an AI agent they already use.
 
 ## Pages
 - [Home](https://hellolunawake.com/): product overview — the Bedroom Autopilot, the device, bedside sensing and privacy, the AI sleep coach, finishes, and FAQ

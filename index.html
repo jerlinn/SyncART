@@ -361,7 +361,7 @@ p, figcaption small { text-wrap: pretty; }
 .ritual-light-scene.is-playing .ritual-light-off { animation: lightBreath 5.6s var(--ease-breath) infinite; }
 @keyframes lightBreath { 0%, 100% { opacity: 0; } 46%, 56% { opacity: 0.86; } }
 .ritual-card figcaption { margin-top: 20px; display: flex; flex-direction: column; gap: 7px; max-width: 48ch; }
-.ritual-card figcaption span { font-family: var(--font-mono); font-size: var(--text-micro); font-weight: var(--weight-medium); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--lw-ink-3); }
+.ritual-card figcaption > span { font-family: var(--font-mono); font-size: var(--text-micro); font-weight: var(--weight-medium); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--lw-ink-3); }
 .ritual-card figcaption strong { font-size: var(--text-h4); font-weight: var(--weight-medium); line-height: var(--leading-heading); color: var(--lw-ink); }
 .ritual-card figcaption small { font-size: var(--text-body-sm); line-height: var(--leading-compact); color: var(--lw-ink-2); }
 .hw-bleed { width: 100%; margin-top: var(--section-py); display: grid; grid-template-columns: 1fr 1fr; min-height: clamp(540px, 52vw, 720px); background: var(--lw-oat); }
@@ -758,6 +758,40 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
 .arc-box .lw-arc-path { stroke-dashoffset: 0 !important; }
 .hypno-seg { transform: none !important; }
 }
+.lw-info-host { position: relative; }
+.lw-info { display: inline; white-space: nowrap; }
+.lw-info-btn { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; margin-left: 7px; padding: 0; vertical-align: 0.08em; border: 1px solid currentColor; border-radius: var(--r-pill); background: none; color: inherit; opacity: 0.56; font-family: var(--font-editorial); font-style: italic; font-size: 13px; line-height: 1; cursor: pointer; transition: opacity 0.25s var(--ease); position: relative; }
+.lw-info-btn::after { content: ""; position: absolute; inset: -13px; }
+.lw-info-btn:hover, .lw-info.is-open .lw-info-btn { opacity: 1; }
+.lw-info-pop { display: none; position: absolute; left: 0; top: calc(100% + 10px); z-index: 30; width: min(340px, 100%); padding: 14px 16px; white-space: normal; background: var(--lw-alabaster); color: var(--lw-ink-2); border: 1px solid var(--lw-line); border-radius: var(--r-inner); box-shadow: 0 16px 40px -24px rgba(33, 30, 27, 0.32); font-family: var(--font-ui); font-style: normal; font-size: var(--text-ui); font-weight: var(--weight-regular); line-height: var(--leading-compact); letter-spacing: 0; text-align: left; }
+.lw-info.is-open .lw-info-pop { display: block; }
+.ritual-card { contain: none; }
+.ritual-nav { display: none !important; }
+.ritual-wind-scene.is-playing .ritual-wind-img { animation-iteration-count: 1; animation-fill-mode: forwards; }
+.ritual-light-scene.is-playing .ritual-light-off { animation-iteration-count: 1; }
+@media (max-width: 640px) {
+.ritual-card .lw-info-pop { top: auto; bottom: calc(100% + 10px); }
+}
+@media (min-width: 641px) {
+.ritual-rail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: var(--shell); margin-inline: auto; padding: 0 0 8px; overflow: visible; }
+.ritual-card { flex: initial; min-width: 0; }
+}
+@media (min-width: 1024px) {
+.ritual-rail { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 1.8vw, 24px); }
+}
+.town-beats details summary { list-style: none; cursor: pointer; display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; min-height: 44px; padding: 2px 0; }
+.town-beats details summary::-webkit-details-marker { display: none; }
+.town-beats details summary::after { content: "+"; flex: 0 0 auto; font-family: var(--font-mono); font-size: 18px; line-height: 1.25; color: var(--lw-light-3); }
+.town-beats details[open] summary::after { content: "\2013"; }
+.town-beats details summary h3 { margin-bottom: 0; }
+.town-beats details p { margin-top: 10px; }
+.reserve-steps { margin-top: 44px; text-align: left; }
+.cta-box:has(.reserve-steps) { max-width: 860px; }
+.cta-ship-meta { margin-top: 28px !important; }
+@media (max-width: 560px) {
+.cta-offer-meta { display: flex; flex-direction: column; gap: 3px; }
+.cta-offer-meta .meta-dot { display: none; }
+}
 </style>
     <script>
         (function () {
@@ -859,9 +893,9 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
             </a>
             <nav class="nav-links" aria-label="Primary navigation">
                 <a href="#film">Film</a>
-                <a href="#rhythm">Rhythm</a>
                 <a href="#how-it-works">Device</a>
                 <a href="#coach">Coach</a>
+                <a href="#rhythm">Rhythm</a>
                 <a href="#app">App</a>
                 <a href="science.html">Science</a>
             </nav>
@@ -876,9 +910,9 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
         </div>
         <nav aria-label="Mobile navigation">
             <a href="#film">Film <span>01</span></a>
-            <a href="#rhythm">Rhythm <span>02</span></a>
-            <a href="#how-it-works">Device <span>03</span></a>
-            <a href="#coach">Coach <span>04</span></a>
+            <a href="#how-it-works">Device <span>02</span></a>
+            <a href="#coach">Coach <span>03</span></a>
+            <a href="#rhythm">Rhythm <span>04</span></a>
             <a href="#app">App <span>05</span></a>
             <a href="science.html">Science <span>06</span></a>
         </nav>
@@ -901,17 +935,17 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                 <div class="hero-content">
                     <p class="hero-eyebrow">Your sleep, in rhythm.</p>
                     <h1>A sleep tracker,<br><span class="hero-accent">plus a lot more.</span></h1>
-                    <p class="hero-copy">Everything a sleep tracker does. Plus three things it never could. <strong>60 GHz mmWave radar</strong>, nothing to wear, no camera, and it keeps working even when the Wi-Fi drops.</p>
+                    <p class="hero-copy"><strong>Nothing to wear · No camera · Bedside radar</strong></p>
                     <div class="hero-actions">
                         <a class="btn btn--amber" href="https://reserve.hellolunawake.com/" target="_blank" rel="noopener noreferrer">Reserve for $9 <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a>
                         <a class="link" href="#film">Watch one night <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5v9M3.5 8L7 11.5 10.5 8"/></svg></a>
                     </div>
-                    <p class="hero-offer-note">$249 until Jan 5 · Refundable anytime<br><span style="color:rgba(228,197,147,0.92);"><span class="hero-ship-full">In mass production · Kickstarter Feb 16 · First US/CA batch ships Late Feb</span><span class="hero-ship-short">In mass production · KS Feb 16 · Ships Late Feb</span></span></p>
+                    <p class="hero-offer-note"><span class="hero-ship-full">$9 locks $249 until Jan 5 · No subscription · Refundable anytime</span><span class="hero-ship-short">$9 locks $249 until Jan 5 · Refundable anytime</span><br><span style="color:rgba(228,197,147,0.92);"><span class="hero-ship-full">In mass production · Kickstarter Feb 16 · First US/CA batch ships Late Feb</span><span class="hero-ship-short">In mass production · KS Feb 16 · Ships Late Feb</span></span></p>
                 </div>
                 <div class="hero-ledger" aria-label="Three things Lunawake adds">
                     <div class="hero-pillar"><strong>Four devices, in one.</strong><span>Contactless sleep tracking, warm light, sound and a sunrise alarm.</span></div>
                     <div class="hero-pillar"><strong>Light and sound that follow your sleep.</strong><span>They turn off on their own once you’re asleep. No timer.</span></div>
-                    <div class="hero-pillar"><strong>Find your rhythm, right now.</strong><span>Press two seconds to know where you are, with an AI sleep coach informed by CBT-I research.</span></div>
+                    <div class="hero-pillar"><strong>Find your rhythm, right now.</strong><span>Press two seconds to know where you are, with an AI sleep coach.</span></div>
                 </div>
             </div>
         </section>
@@ -921,7 +955,6 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
             <div class="shell">
                 <div class="film-prelude">
                     <h2 id="film-heading">Ease into night. Wake up gently.</h2>
-                    <p class="lead">Experience the nights with Lunawake: your room handled for you, your whole night understood by the time you wake.</p>
                 </div>
             </div>
             <div class="film-bleed" data-film aria-label="Lunawake brand film: click to watch with sound">
@@ -941,122 +974,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
             </div>
         </section>
 
-        <!-- 03 · RHYTHM DIAL + RHYTHM CHECK (Soft Linen #EDE9E0) -->
-        <section class="band band--linen" id="rhythm" aria-labelledby="rhythm-heading">
-            <div class="shell">
-                <div class="rhythm-grid">
-                    <div class="rhythm-copy">
-                        <p class="eyebrow">Why you feel the way you do</p>
-                        <h2 id="rhythm-heading">People who sleep well aren’t more disciplined. Their rhythm is simply in sync.</h2>
-                        <p class="lead">Your body keeps a rhythm all day, not just at night. Lunawake shows you where you are in it, so you can work with it instead of against it.</p>
-                        <a class="link" href="#how-it-works">See how Lunawake follows your night <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5v9M3.5 8L7 11.5 10.5 8"/></svg></a>
-                    </div>
-                    <div class="dial-wrap" data-rhythm-clock>
-                        <button type="button" class="ctrl-orb ctrl-orb--light dial-corner-ctrl" data-dial-pause aria-label="Pause rhythm dial"><svg class="ico" data-ico-pause viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg><svg class="ico" data-ico-play viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M5 3.2L12.6 8 5 12.8z"/></svg></button>
-                        <div class="dial" role="group" aria-label="Explore six stages of a daily rhythm">
-                            <svg viewBox="0 0 420 420" aria-hidden="true">
-                                <defs>
-                                    <linearGradient id="lw-comet-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                        <stop offset="0%" stop-color="#D4A87C" stop-opacity="0"/>
-                                        <stop offset="52%" stop-color="#D4A87C" stop-opacity="0.46"/>
-                                        <stop offset="100%" stop-color="#D4A87C" stop-opacity="0.96"/>
-                                    </linearGradient>
-                                    <radialGradient id="lw-orb-glow" cx="50%" cy="50%" r="50%">
-                                        <stop offset="0%" stop-color="#D4A87C" stop-opacity="0.52"/>
-                                        <stop offset="100%" stop-color="#D4A87C" stop-opacity="0"/>
-                                    </radialGradient>
-                                </defs>
-                                <circle cx="210" cy="210" r="134" fill="none" stroke="rgba(33,30,27,0.10)" stroke-width="1.35"/>
-                                <g class="dial-comet" data-dial-comet>
-                                    <path d="M 101.6 131.2 A 134 134 0 0 1 210 76" fill="none" stroke="url(#lw-comet-grad)" stroke-width="2.8" stroke-linecap="round"/>
-                                    <circle cx="210" cy="76" r="12" fill="url(#lw-orb-glow)"/>
-                                    <circle cx="210" cy="76" r="4.6" fill="#D4A87C" stroke="#FCFBF7" stroke-width="1.5" data-dial-orb/>
-                                </g>
-                            </svg>
-                            <button type="button" class="dial-phase" data-phase="0" style="--x:50%;--y:7%" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16h16M7.5 16a4.5 4.5 0 0 1 9 0M12 6v3"/></svg><span>Awakening</span></button>
-                            <button type="button" class="dial-phase" data-phase="1" style="--x:89%;--y:29%" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span>Peak</span></button>
-                            <button type="button" class="dial-phase" data-phase="2" style="--x:89%;--y:71%" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10c2.5 5 5.5 7 8 7s5.5-2 8-7"/></svg><span>Dip</span></button>
-                            <button type="button" class="dial-phase" data-phase="3" style="--x:50%;--y:93%" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15c2.5-5 5.5-6.5 8-6.5s5.5 1.5 8 6.5"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg><span>Rebound</span></button>
-                            <button type="button" class="dial-phase" data-phase="4" style="--x:11%;--y:71%" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10.25" y="4.5" width="3.5" height="15" rx="1.75"/><path d="M5.5 12h1.8M16.7 12h1.8"/></svg><span>Sleep window</span></button>
-                            <button type="button" class="dial-phase" data-phase="5" style="--x:11%;--y:29%" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.8 14.8A6.2 6.2 0 0 1 9.2 6.2a6.4 6.4 0 1 0 8.6 8.6z"/></svg><span>Sleep</span></button>
-                            <div class="dial-center" data-dial-center data-phase="3" aria-hidden="true">
-                                <strong class="dial-center-name" data-dial-name>Rebound</strong>
-                                <span class="dial-center-feel" data-dial-feel>A last lift before your window.</span>
-                            </div>
-                        </div>
-                        <div class="dial-readout" aria-live="polite">
-                            <span class="dial-time" data-dial-time>10:12 PM</span>
-                            <p class="dial-scene" data-dial-scene>You were tired by nine. Now it’s ten and you’re wide awake, and you can’t tell why.</p>
-                            <p class="dial-claim">That’s your <strong data-dial-claim>Rebound</strong>.</p>
-                            <p class="dial-example">Example rhythm. Your phase and timing are estimates based on your sleep schedule.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 3B · RHYTHM CHECK (Play Once on Arrival · Unobstructed Center · Corner Hairline Pair) -->
-                <div class="sub-block rc-grid">
-                    <div class="rc-video" data-rc-player aria-label="Rhythm Check bedside button demo">
-                        <video data-rc-src="https://artifacts.lunawake.ai/ks/creator-summit/bedside-button-rhythm-check.mp4" poster="images/luna-latest/device-four-in-one-control.webp" playsinline muted preload="none"></video>
-                        <div class="rc-ctrls">
-                            <button type="button" class="ctrl-orb ctrl-orb--dark" data-rc-mute aria-pressed="true" aria-label="Unmute video"><svg class="ico" data-ico-muted viewBox="0 0 16 16" aria-hidden="true"><path d="M7.5 3.8L4.4 6.2H2v3.6h2.4l3.1 2.4V3.8zM10.5 6l3.5 4M14 6l-3.5 4"/></svg><svg class="ico" data-ico-sound viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M7.5 3.8L4.4 6.2H2v3.6h2.4l3.1 2.4V3.8zM10.4 5.8a3.2 3.2 0 0 1 0 4.4M12.5 3.8a6 6 0 0 1 0 8.4"/></svg></button>
-                            <button type="button" class="ctrl-orb ctrl-orb--dark" data-rc-toggle aria-label="Play Rhythm Check demo"><svg class="ico" data-ico-play viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2L12.6 8 5 12.8z"/></svg><svg class="ico" data-ico-pause viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M5.5 3.5v9M10.5 3.5v9"/></svg></button>
-                        </div>
-                    </div>
-                    <div class="rc-copy" data-bct-interactive>
-                        <p class="eyebrow">Rhythm Check</p>
-                        <h3>Rhythm used to be a theory. With Lunawake, you can feel it in the moment.</h3>
-                        <p class="lead">For years your rhythm only surfaced after the fact, in a chart the next morning. Rhythm Check lets you catch it live: press the button on the base for two seconds to hear your current body state, what it’s good for, and how long it lasts.</p>
-                        <div class="bct-bare">
-                            <div class="bct-track-wrap" role="group" aria-label="Select a phase on your daily rhythm bar">
-                                <div class="bct-bar" aria-hidden="true">
-                                    <span class="bct-seg" style="width:10%;background:var(--lw-ph-wake)"></span>
-                                    <span class="bct-seg" style="width:22%;background:var(--lw-ph-peak)"></span>
-                                    <span class="bct-seg" style="width:18%;background:var(--lw-ph-dip)"></span>
-                                    <span class="bct-seg" style="width:12%;background:var(--lw-ph-rebound)"></span>
-                                    <span class="bct-seg" style="width:10%;background:var(--lw-ph-window)"></span>
-                                    <span class="bct-seg" style="width:28%;background:var(--lw-ph-sleep)"></span>
-                                    <span class="bct-sep" style="left:10%"></span>
-                                    <span class="bct-sep" style="left:32%"></span>
-                                    <span class="bct-sep" style="left:50%"></span>
-                                    <span class="bct-sep" style="left:62%"></span>
-                                    <span class="bct-sep" style="left:72%"></span>
-                                </div>
-                                <span class="bct-marker" data-bct-marker style="left:56%"></span>
-                                <button type="button" class="bct-hit" data-bct-idx="0" style="left:0%;width:10%" aria-pressed="false" aria-label="Awakening"></button>
-                                <button type="button" class="bct-hit" data-bct-idx="1" style="left:10%;width:22%" aria-pressed="false" aria-label="Peak"></button>
-                                <button type="button" class="bct-hit" data-bct-idx="2" style="left:32%;width:18%" aria-pressed="false" aria-label="Dip"></button>
-                                <button type="button" class="bct-hit" data-bct-idx="3" style="left:50%;width:12%" aria-pressed="true" aria-label="Rebound"></button>
-                                <button type="button" class="bct-hit" data-bct-idx="4" style="left:62%;width:10%" aria-pressed="false" aria-label="Sleep window"></button>
-                                <button type="button" class="bct-hit" data-bct-idx="5" style="left:72%;width:28%" aria-pressed="false" aria-label="Sleep"></button>
-                            </div>
-                            <div class="bct-ticks" aria-hidden="true">
-                                <span style="left:0%">7 AM</span>
-                                <span style="left:32%;transform:translateX(-50%)">2 PM</span>
-                                <span style="left:56%;transform:translateX(-50%)">10 PM</span>
-                                <span style="left:72%;transform:translateX(-50%)">11 PM</span>
-                                <span style="right:0">7 AM</span>
-                            </div>
-                            <div class="rc-live-row" aria-live="polite">
-                                <button type="button" class="hold-orb" data-rc-hold aria-label="Press and hold to try Rhythm Check">
-                                    <svg viewBox="0 0 72 72" aria-hidden="true"><circle class="hold-track" cx="36" cy="36" r="34"/><circle class="hold-ring" cx="36" cy="36" r="34"/></svg>
-                                    <span data-rc-hold-label>Hold</span>
-                                </button>
-                                <div>
-                                    <div class="rc-readout-phase"><span class="rc-readout-dot" data-bct-dot></span><span data-bct-name>Rebound</span><span class="rc-readout-time" data-bct-clock>10:12 PM</span></div>
-                                    <p class="rc-readout-cue" data-bct-cue>Dim the room now so you catch your 11:05 PM sleep window.</p>
-                                </div>
-                            </div>
-                            <div class="rc-bedtime">
-                                <span>Bedtime reminder</span>
-                                <p>Wind down following your sleep window. When your sleep window opens, Luna gives you a gentle nudge to start winding down.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 04 · BEDSIDE SYSTEM (Single-Row Monumental Swipe Rail · Tracker First) + HARDWARE (50/50 Full-Bleed Split) -->
+        <!-- 03 · BEDSIDE SYSTEM (4-Card Grid on Desktop / Swipe Rail on Mobile) + HARDWARE (50/50 Full-Bleed Split) -->
         <section class="band band--oat band--flush-bottom" id="how-it-works" aria-labelledby="bedside-heading">
             <div class="shell">
                 <div class="section-head">
@@ -1065,7 +983,6 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                         <h2 id="bedside-heading">You just sleep. Lunawake handles the rest.</h2>
                     </div>
                     <div class="ritual-head-right">
-                        <p class="lead">Lunawake senses, understands, and responds. Set your cues once, and it takes the night from there.</p>
                         <div class="ritual-nav">
                             <button type="button" class="ctrl-orb ctrl-orb--light" data-ritual-prev aria-label="Previous essential" disabled><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5"/></svg></button>
                             <button type="button" class="ctrl-orb ctrl-orb--light" data-ritual-next aria-label="Next essential"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
@@ -1078,31 +995,31 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                 <figure class="ritual-card">
                     <div class="ritual-media">
                         <img src="media/video/lunawake/features/overnight-radar-original.jpg" width="480" height="600" alt="Contactless millimeter-wave sleep sensing" loading="lazy" decoding="async">
-                        <video data-feature-video="media/video/lunawake/features/overnight-radar-web.mp4" muted loop playsinline preload="none" aria-label="Contactless millimeter-wave sleep sensing animation"></video>
+                        <video data-feature-video="media/video/lunawake/features/overnight-radar-web.mp4" muted playsinline preload="none" aria-label="Contactless millimeter-wave sleep sensing animation"></video>
                     </div>
-                    <figcaption><span>01 · Contactless Sleep Tracker</span><strong>Reads your whole night with nothing on you.</strong><small>Bedside radar follows your sleep and breathing all night, and keeps reading even when the Wi-Fi drops.</small></figcaption>
+                    <figcaption><span>01 · Contactless Sleep Tracker</span><strong>Reads your whole night with nothing on you.</strong><small class="lw-info-host">Bedside radar follows your sleep and breathing all night.<span class="lw-info"><button type="button" class="lw-info-btn" aria-expanded="false" aria-label="More about offline recording">i</button><span class="lw-info-pop" role="note">Keeps recording if the Wi-Fi drops, and uploads once you’re back online.</span></span></small></figcaption>
                 </figure>
                 <figure class="ritual-card">
                     <div class="ritual-media ritual-wind-scene" data-feature-wind><img class="ritual-wind-img" src="images/luna-latest/routine-wind-down.webp" srcset="images/luna-latest/routine-wind-down-960.webp 960w, images/luna-latest/routine-wind-down.webp 1600w" sizes="(max-width: 900px) 84vw, 42vw" width="1600" height="1067" alt="Settling into bed beside Lunawake" loading="lazy" decoding="async"></div>
-                    <figcaption><span>02 · Wind-Down Speaker</span><strong>Your own music, then quiet.</strong><small>Play your music, a podcast, anything over Bluetooth, or a few built-in sounds. It eases down as you drift off and turns off once you’re asleep.</small></figcaption>
+                    <figcaption><span>02 · Wind-Down Speaker</span><strong>Your own music, then quiet.</strong><small>Play anything over Bluetooth, or a few built-in sounds. It eases down and turns off once you’re asleep.</small></figcaption>
                 </figure>
                 <figure class="ritual-card">
                     <div class="ritual-media ritual-light-scene" data-feature-light>
                         <img src="images/luna-latest/adaptive-light-bedroom.webp" srcset="images/luna-latest/adaptive-light-bedroom-960.webp 960w, images/luna-latest/adaptive-light-bedroom.webp 1600w" sizes="(max-width: 900px) 84vw, 42vw" width="1600" height="1066" alt="Warm Lunawake light on the bedroom wall" loading="lazy" decoding="async">
                         <img class="ritual-light-off" src="images/luna-latest/adaptive-light-bedroom-off.webp" srcset="images/luna-latest/adaptive-light-bedroom-off-960.webp 960w, images/luna-latest/adaptive-light-bedroom-off.webp 1600w" sizes="(max-width: 900px) 84vw, 42vw" width="1600" height="1066" alt="" aria-hidden="true" loading="lazy" decoding="async">
                     </div>
-                    <figcaption><span>03 · Adaptive Light</span><strong>Warm light, without the overhead glare.</strong><small>It comes on softly when you get into bed and turns off once you’re asleep. Get up at night, and a low glow from the bedside lights your way. No overhead light, no reaching for your phone.</small></figcaption>
+                    <figcaption><span>03 · Adaptive Light</span><strong>Warm light, without the overhead glare.</strong><small>It comes on softly when you get into bed. Get up at night, and a low glow lights your way.</small></figcaption>
                 </figure>
                 <figure class="ritual-card">
                     <div class="ritual-media">
                         <img src="media/video/lunawake/features/sunrise-original.jpg" width="480" height="600" alt="Waking in warm sunrise light" loading="lazy" decoding="async">
-                        <video data-feature-video="media/video/lunawake/features/sunrise-web.mp4" muted loop playsinline preload="none" aria-label="Waking in warm sunrise light animation"></video>
+                        <video data-feature-video="media/video/lunawake/features/sunrise-web.mp4" muted playsinline preload="none" aria-label="Waking in warm sunrise light animation"></video>
                     </div>
                     <figcaption><span>04 · Sunrise Alarm</span><strong>A gradual light and sound wake, at the time you set.</strong><small>The glow builds before your alarm and wakes you in a lighter moment, so mornings feel less jarring.</small></figcaption>
                 </figure>
             </div>
 
-            <!-- 4B · Hardware 100vw 50/50 Full-Bleed Architectural Split -->
+            <!-- 3B · Hardware 100vw 50/50 Full-Bleed Architectural Split -->
             <div class="hw-bleed" id="hardware">
                 <div class="hw-bleed-media">
                     <img src="images/luna-latest/device-four-in-one-control.webp" width="1600" height="1067" alt="A finger touching the top of a warmly lit Lunawake device" loading="lazy" decoding="async">
@@ -1110,22 +1027,84 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                 <div class="hw-bleed-copy">
                     <p class="eyebrow">The object in the room</p>
                     <h3>On when you want. Off when you don’t.</h3>
-                    <p class="lead">A physical privacy switch stops radar and microphone sensing until you turn it back on. After Wi-Fi setup, alarms, light, sound, and overnight recording can continue locally if the network drops.</p>
+                    <p class="lead">A physical privacy switch stops radar and microphone sensing until you turn it back on.</p>
                     <p class="hw-note">Radar signals are processed on the device. Each night’s sleep record is encrypted on upload, and snore-like sounds go as short encrypted clips for snore detection only.</p>
                     <a class="link" href="#finishes">Explore finishes <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5"/></svg></a>
                 </div>
             </div>
         </section>
 
-        <!-- 05 · ALL-DAY SLEEP COACH (Soft Linen #EDE9E0 · Unified Single-Plane Ceramic-White Slabs) -->
-        <section class="band band--linen" id="coach" aria-labelledby="coach-heading">
+        <!-- 04 · SLEEP LAB (Scale First + One Night Up Close + Science Entry Card) -->
+        <section class="band band--linen" id="sleep-lab" aria-labelledby="lab-heading">
+            <div class="shell">
+                <div class="section-head">
+                    <div>
+                        <p class="eyebrow">Sleep Lab</p>
+                        <h2 id="lab-heading">Tested against the sleep lab’s reference.</h2>
+                    </div>
+                    <div>
+                        <p class="lead">Polysomnography, or PSG, is how hospital sleep labs score a night, and it takes a night of wires. Lunawake sat on the nightstand, right beside it.</p>
+                    </div>
+                </div>
+
+                <div class="lab-facts">
+                    <div class="psg-stat"><b>30,000<i>+</i></b><span>hours of sleep recordings for pre-training.</span></div>
+                    <div class="psg-stat"><b>100<i>+</i></b><span>lab nights of our own, side by side with PSG.</span></div>
+                    <div class="psg-stat"><b>2 labs</b><span>a university sleep lab and a hospital sleep-medicine center.</span></div>
+                </div>
+                <p class="meta lab-facts-note">Tested in ordinary bedrooms, not only in the lab.</p>
+
+                <div class="lab-night">
+                    <h3>One night, up close.</h3>
+                    <div class="psg-stat-band">
+                        <div>
+                            <span class="lab-tag">Breathing rate · one example night</span>
+                            <div class="psg-stat">
+                                <b>91<i>%</i></b>
+                                <span>of this night, Lunawake stayed within <strong>3 breaths/min</strong> of the lab’s chest belt, usually within a single breath.</span>
+                            </div>
+                        </div>
+                        <p class="meta" style="justify-self:end;">One line is the lab’s chest belt. The other is Lunawake, from the nightstand.</p>
+                    </div>
+
+                    <figure class="ceramic-slab psg-plate" data-psg-plate>
+                        <div class="psg-desktop">
+                            <div class="psg-axis"><img src="https://artifacts.lunawake.ai/ks/charts/br-alignment-night-a-axis.svg" width="66" height="546" alt="Respiration rate axis" loading="lazy" decoding="async"></div>
+                            <div class="psg-plot"><img src="https://artifacts.lunawake.ai/ks/charts/br-alignment-night-a.svg" width="1054" height="546" alt="Full-night PSG respiratory belt and Lunawake alignment chart" loading="lazy" decoding="async"></div>
+                        </div>
+                        <img class="psg-mobile" src="https://artifacts.lunawake.ai/ks/charts/br-alignment-night-a-m.svg" width="640" height="612" alt="Full-night PSG respiratory belt and Lunawake alignment chart" loading="lazy" decoding="async">
+                        <figcaption>Single-night signal comparison (1 participant · valid paired windows only; gaps reflect excluded high-movement periods) · Not a diagnostic measurement. Early exploratory result; wider validation is still ongoing. Lunawake is a wellness product, not a medical device.</figcaption>
+                    </figure>
+                </div>
+
+                <a class="sci-door" href="science.html">
+                    <div class="sci-door-copy">
+                        <span class="sci-door-tag">Inside the study · ongoing</span>
+                        <h3>See the sleep lab, and every chart.</h3>
+                        <ul>
+                            <li>How a night in the lab is recorded</li>
+                            <li>Falling asleep, overnight and waking up, side by side</li>
+                            <li>How the radar reads you without touching you</li>
+                        </ul>
+                        <span class="btn btn--amber">Read the science <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></span>
+                    </div>
+                    <div class="sci-door-media">
+                        <img src="images/luna-latest/science-lab-door.jpg" width="900" height="900" alt="Lunawake on a nightstand in a dark bedroom, with its sensing field drawn as soft arcs" loading="lazy" decoding="async">
+                        <span class="sci-door-note">Concept visualization</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- 05 · ALL-DAY SLEEP COACH (Warm Oat #F6F3EC · Unified Single-Plane Ceramic-White Slabs) -->
+        <section class="band band--oat" id="coach" aria-labelledby="coach-heading">
             <div class="shell">
                 <div class="section-head">
                     <div>
                         <p class="eyebrow">All-day sleep coach</p>
                         <h2 id="coach-heading">Other sleep trackers stop at sunrise. Luna doesn’t.</h2>
                     </div>
-                    <p class="lead">Contactless tracking that keeps reading, Wi-Fi or not. Each morning, Luna tells you what it noticed and one thing to try tonight. When your sleep window opens, a gentle nudge to wind down. And whenever a question comes up, just ask.</p>
+                    <p class="lead">A read of your night each morning, a nudge when it’s time to wind down, and answers whenever you ask.</p>
                 </div>
 
                 <!-- 5A · Ask Luna -->
@@ -1133,8 +1112,8 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                     <div class="ask-copy">
                         <p class="eyebrow">Ask Luna, anytime</p>
                         <h3>A sleep coach who knows how you actually live.</h3>
-                        <p class="lead">Your best sleep isn’t someone else’s rulebook. It’s built on how you already live, night after night. Luna learns that, and answers in the moment, smart and gentle, always on your side.</p>
-                        <p class="lead" style="margin-top:12px;">You ask when it comes up. She replies from your own nights, in plain words, with one small next step, informed by CBT-I research. Luna’s AI coaching uses credits only when you ask — a generous amount of AI coaching credits is included with every Lunawake and never expires, while everything that runs on your device and your own sleep data stays free for good. No subscription.</p>
+                        <p class="lead lw-info-host">She replies from your own nights, in plain words, with one small next step, informed by CBT-I research.<span class="lw-info"><button type="button" class="lw-info-btn" aria-expanded="false" aria-label="What is CBT-I">i</button><span class="lw-info-pop" role="note">CBT-I is Cognitive Behavioral Therapy for Insomnia. Luna’s sleep education is informed by published CBT-I research and is not clinical therapy.</span></span></p>
+                        <p class="meta" style="margin-top:16px;">A generous amount of AI coaching credits is included. They never expire. No subscription.</p>
                     </div>
                     <div class="ceramic-slab ask-card" data-chat-tabs>
                         <div class="ask-tabs" role="tablist" aria-label="Sample Ask Luna questions">
@@ -1180,7 +1159,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                         <div>
                             <p class="eyebrow">Your night, read for you</p>
                             <h3>Not a score to chase. A read you can act on.</h3>
-                            <p class="lead">Open the morning and your night is already laid out, piece by piece: a plain-language read, the shape of your sleep, and your breathing. Lunawake doesn’t hand you a grade. It highlights what stood out and one thing to try tonight—and lets you ask Luna whenever you want to go deeper.</p>
+                            <p class="lead">It highlights what stood out and one thing to try tonight.</p>
                         </div>
                         <div class="line-tabs" role="group" aria-label="Switch example night">
                             <button type="button" data-night-preset="steady" aria-pressed="true">Steady night</button>
@@ -1241,6 +1220,120 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                     <div class="night-foot">
                         <p class="meta">Illustrative app preview. Sleep stages are estimates, not a medical diagnosis. Averages reflect valid readings during detected sleep.</p>
                         <a class="link" href="privacy.html">What Lunawake records <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06 · RHYTHM DIAL + RHYTHM CHECK (Soft Linen #EDE9E0) -->
+        <section class="band band--linen" id="rhythm" aria-labelledby="rhythm-heading">
+            <div class="shell">
+                <div class="rhythm-grid">
+                    <div class="rhythm-copy">
+                        <p class="eyebrow">Why you feel the way you do</p>
+                        <h2 id="rhythm-heading">People who sleep well aren’t more disciplined. Their rhythm is simply in sync.</h2>
+                        <p class="lead lw-info-host">Lunawake shows you where you are in your daily rhythm, so you can work with it instead of against it.<span class="lw-info"><button type="button" class="lw-info-btn" aria-expanded="false" aria-label="More about your rhythm">i</button><span class="lw-info-pop" role="note">Your body keeps a rhythm all day, not just at night.</span></span></p>
+                    </div>
+                    <div class="dial-wrap" data-rhythm-clock>
+                        <button type="button" class="ctrl-orb ctrl-orb--light dial-corner-ctrl" data-dial-pause aria-label="Pause rhythm dial"><svg class="ico" data-ico-pause viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg><svg class="ico" data-ico-play viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M5 3.2L12.6 8 5 12.8z"/></svg></button>
+                        <div class="dial" role="group" aria-label="Explore six stages of a daily rhythm">
+                            <svg viewBox="0 0 420 420" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="lw-comet-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                        <stop offset="0%" stop-color="#D4A87C" stop-opacity="0"/>
+                                        <stop offset="52%" stop-color="#D4A87C" stop-opacity="0.46"/>
+                                        <stop offset="100%" stop-color="#D4A87C" stop-opacity="0.96"/>
+                                    </linearGradient>
+                                    <radialGradient id="lw-orb-glow" cx="50%" cy="50%" r="50%">
+                                        <stop offset="0%" stop-color="#D4A87C" stop-opacity="0.52"/>
+                                        <stop offset="100%" stop-color="#D4A87C" stop-opacity="0"/>
+                                    </radialGradient>
+                                </defs>
+                                <circle cx="210" cy="210" r="134" fill="none" stroke="rgba(33,30,27,0.10)" stroke-width="1.35"/>
+                                <g class="dial-comet" data-dial-comet>
+                                    <path d="M 101.6 131.2 A 134 134 0 0 1 210 76" fill="none" stroke="url(#lw-comet-grad)" stroke-width="2.8" stroke-linecap="round"/>
+                                    <circle cx="210" cy="76" r="12" fill="url(#lw-orb-glow)"/>
+                                    <circle cx="210" cy="76" r="4.6" fill="#D4A87C" stroke="#FCFBF7" stroke-width="1.5" data-dial-orb/>
+                                </g>
+                            </svg>
+                            <button type="button" class="dial-phase" data-phase="0" style="--x:50%;--y:7%" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16h16M7.5 16a4.5 4.5 0 0 1 9 0M12 6v3"/></svg><span>Awakening</span></button>
+                            <button type="button" class="dial-phase" data-phase="1" style="--x:89%;--y:29%" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg><span>Peak</span></button>
+                            <button type="button" class="dial-phase" data-phase="2" style="--x:89%;--y:71%" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10c2.5 5 5.5 7 8 7s5.5-2 8-7"/></svg><span>Dip</span></button>
+                            <button type="button" class="dial-phase" data-phase="3" style="--x:50%;--y:93%" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15c2.5-5 5.5-6.5 8-6.5s5.5 1.5 8 6.5"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor" stroke="none"/></svg><span>Rebound</span></button>
+                            <button type="button" class="dial-phase" data-phase="4" style="--x:11%;--y:71%" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10.25" y="4.5" width="3.5" height="15" rx="1.75"/><path d="M5.5 12h1.8M16.7 12h1.8"/></svg><span>Sleep window</span></button>
+                            <button type="button" class="dial-phase" data-phase="5" style="--x:11%;--y:29%" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.8 14.8A6.2 6.2 0 0 1 9.2 6.2a6.4 6.4 0 1 0 8.6 8.6z"/></svg><span>Sleep</span></button>
+                            <div class="dial-center" data-dial-center data-phase="3" aria-hidden="true">
+                                <strong class="dial-center-name" data-dial-name>Rebound</strong>
+                                <span class="dial-center-feel" data-dial-feel>A last lift before your window.</span>
+                            </div>
+                        </div>
+                        <div class="dial-readout" aria-live="polite">
+                            <span class="dial-time" data-dial-time>10:12 PM</span>
+                            <p class="dial-scene" data-dial-scene>You were tired by nine. Now it’s ten and you’re wide awake, and you can’t tell why.</p>
+                            <p class="dial-claim">That’s your <strong data-dial-claim>Rebound</strong>.</p>
+                            <p class="dial-example">Example rhythm. Your phase and timing are estimates based on your sleep schedule.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6B · RHYTHM CHECK (Play Once on Arrival · Unobstructed Center · Corner Hairline Pair) -->
+                <div class="sub-block rc-grid">
+                    <div class="rc-video" data-rc-player aria-label="Rhythm Check bedside button demo">
+                        <video data-rc-src="https://artifacts.lunawake.ai/ks/creator-summit/bedside-button-rhythm-check.mp4" poster="images/luna-latest/device-four-in-one-control.webp" playsinline muted preload="none"></video>
+                        <div class="rc-ctrls">
+                            <button type="button" class="ctrl-orb ctrl-orb--dark" data-rc-mute aria-pressed="true" aria-label="Unmute video"><svg class="ico" data-ico-muted viewBox="0 0 16 16" aria-hidden="true"><path d="M7.5 3.8L4.4 6.2H2v3.6h2.4l3.1 2.4V3.8zM10.5 6l3.5 4M14 6l-3.5 4"/></svg><svg class="ico" data-ico-sound viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M7.5 3.8L4.4 6.2H2v3.6h2.4l3.1 2.4V3.8zM10.4 5.8a3.2 3.2 0 0 1 0 4.4M12.5 3.8a6 6 0 0 1 0 8.4"/></svg></button>
+                            <button type="button" class="ctrl-orb ctrl-orb--dark" data-rc-toggle aria-label="Play Rhythm Check demo"><svg class="ico" data-ico-play viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2L12.6 8 5 12.8z"/></svg><svg class="ico" data-ico-pause viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M5.5 3.5v9M10.5 3.5v9"/></svg></button>
+                        </div>
+                    </div>
+                    <div class="rc-copy" data-bct-interactive>
+                        <p class="eyebrow">Rhythm Check</p>
+                        <h3>Rhythm used to be a theory. With Lunawake, you can feel it in the moment.</h3>
+                        <p class="lead">Press the button on the base for two seconds to hear your current body state, what it’s good for, and how long it lasts.</p>
+                        <div class="bct-bare">
+                            <div class="bct-track-wrap" role="group" aria-label="Select a phase on your daily rhythm bar">
+                                <div class="bct-bar" aria-hidden="true">
+                                    <span class="bct-seg" style="width:10%;background:var(--lw-ph-wake)"></span>
+                                    <span class="bct-seg" style="width:22%;background:var(--lw-ph-peak)"></span>
+                                    <span class="bct-seg" style="width:18%;background:var(--lw-ph-dip)"></span>
+                                    <span class="bct-seg" style="width:12%;background:var(--lw-ph-rebound)"></span>
+                                    <span class="bct-seg" style="width:10%;background:var(--lw-ph-window)"></span>
+                                    <span class="bct-seg" style="width:28%;background:var(--lw-ph-sleep)"></span>
+                                    <span class="bct-sep" style="left:10%"></span>
+                                    <span class="bct-sep" style="left:32%"></span>
+                                    <span class="bct-sep" style="left:50%"></span>
+                                    <span class="bct-sep" style="left:62%"></span>
+                                    <span class="bct-sep" style="left:72%"></span>
+                                </div>
+                                <span class="bct-marker" data-bct-marker style="left:56%"></span>
+                                <button type="button" class="bct-hit" data-bct-idx="0" style="left:0%;width:10%" aria-pressed="false" aria-label="Awakening"></button>
+                                <button type="button" class="bct-hit" data-bct-idx="1" style="left:10%;width:22%" aria-pressed="false" aria-label="Peak"></button>
+                                <button type="button" class="bct-hit" data-bct-idx="2" style="left:32%;width:18%" aria-pressed="false" aria-label="Dip"></button>
+                                <button type="button" class="bct-hit" data-bct-idx="3" style="left:50%;width:12%" aria-pressed="true" aria-label="Rebound"></button>
+                                <button type="button" class="bct-hit" data-bct-idx="4" style="left:62%;width:10%" aria-pressed="false" aria-label="Sleep window"></button>
+                                <button type="button" class="bct-hit" data-bct-idx="5" style="left:72%;width:28%" aria-pressed="false" aria-label="Sleep"></button>
+                            </div>
+                            <div class="bct-ticks" aria-hidden="true">
+                                <span style="left:0%">7 AM</span>
+                                <span style="left:32%;transform:translateX(-50%)">2 PM</span>
+                                <span style="left:56%;transform:translateX(-50%)">10 PM</span>
+                                <span style="left:72%;transform:translateX(-50%)">11 PM</span>
+                                <span style="right:0">7 AM</span>
+                            </div>
+                            <div class="rc-live-row" aria-live="polite">
+                                <button type="button" class="hold-orb" data-rc-hold aria-label="Press and hold to try Rhythm Check">
+                                    <svg viewBox="0 0 72 72" aria-hidden="true"><circle class="hold-track" cx="36" cy="36" r="34"/><circle class="hold-ring" cx="36" cy="36" r="34"/></svg>
+                                    <span data-rc-hold-label>Hold</span>
+                                </button>
+                                <div>
+                                    <div class="rc-readout-phase"><span class="rc-readout-dot" data-bct-dot></span><span data-bct-name>Rebound</span><span class="rc-readout-time" data-bct-clock>10:12 PM</span></div>
+                                    <p class="rc-readout-cue" data-bct-cue>Dim the room now so you catch your 11:05 PM sleep window.</p>
+                                </div>
+                            </div>
+                            <div class="rc-bedtime">
+                                <span>Bedtime reminder</span>
+                                <p>When your sleep window opens, Luna gives you a gentle nudge to start winding down.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -1331,20 +1424,20 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                     </div>
                     <div class="health-copy">
                         <p class="eyebrow">Works with Apple Health</p>
-                        <h3>Keep your watch. Bring the sleep you’ve already tracked.</h3>
-                        <p class="lead">Connect Apple Health in one tap. The nights you’ve already logged come across, and Luna reads them and makes them make sense. On the nightstand, Lunawake adds what no wearable can: your whole night with nothing on you, and light and sound that follow your sleep.</p>
+                        <h3>Bring the sleep you’ve already tracked.</h3>
+                        <p class="lead">Connect Apple Health in one tap, and Luna reads the nights you’ve already logged.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 07 · SLEEP TOWN (100vw Full-Bleed Midnight Mural + Floating Theo Letter) -->
+        <!-- 08 · SLEEP TOWN (100vw Full-Bleed Midnight Mural + Floating Theo Letter) -->
         <section class="band band--night" id="sleep-town" aria-labelledby="town-heading">
             <div class="shell">
                 <div class="town-head">
                     <p class="eyebrow">Sleep Town</p>
                     <h2 id="town-heading">Welcome to Sleep Town.</h2>
-                    <p class="lead">A whole street that knows how you sleep. Your pattern stops being a chart and becomes a place: a moonlit row where the lights are still on, and you’re the one who just moved in.</p>
+                    <p class="lead">A town inside the app, where your sleep pattern becomes a house and your neighbour is a real person who sleeps like you.</p>
                 </div>
             </div>
 
@@ -1380,28 +1473,25 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                 <div class="town-beats">
                     <div>
                         <span class="town-k">You get a home</span>
-                        <h3>Your animal, your own front door.</h3>
-                        <p>Once your nights settle into a pattern, you’re matched to a sleep animal, an Owl, a Capybara, a Cat. That animal becomes the house that’s yours on the street, shaped like the place it would curl up to sleep.</p>
+                        <details><summary><h3>Your animal, your own front door.</h3></summary><p>Once your nights settle into a pattern, you’re matched to a sleep animal, an Owl, a Capybara, a Cat. That animal becomes the house that’s yours on the street, shaped like the place it would curl up to sleep.</p></details>
                     </div>
                     <div>
                         <span class="town-k">You get a neighbour</span>
-                        <h3>Someone who sleeps just like you, right next door.</h3>
-                        <p>The house beside yours belongs to the one who shares your <em>why</em>, your pattern’s closest match. They keep you company through the late hours and nudge you along, with Luna’s plan behind every word. You’re never the only one awake.</p>
+                        <details><summary><h3>Someone who sleeps just like you, right next door.</h3></summary><p>The house beside yours belongs to the one who shares your <em>why</em>, your pattern’s closest match. They keep you company through the late hours and nudge you along, with Luna’s plan behind every word. You’re never the only one awake.</p></details>
                     </div>
                     <div>
                         <span class="town-k">You bring your people</span>
-                        <h3>Invite the ones you love onto your street.</h3>
-                        <p>Family, a partner, a far-away friend, each with their own Lunawake, can move in nearby. You watch over one another’s nights, quietly, from your own beds.</p>
+                        <details><summary><h3>Invite the ones you love onto your street.</h3></summary><p>Family, a partner, a far-away friend, each with their own Lunawake, can move in nearby. You watch over one another’s nights, quietly, from your own beds.</p></details>
                     </div>
                 </div>
                 <div class="town-close">
                     <b>No scores. No streaks. Just a street where someone always gets it.</b>
-                    <span>Write at night; a letter comes back by morning. Luna gives the guidance; your neighbour keeps you company.</span>
+                    <span>Write at night; a letter comes back by morning.</span>
                 </div>
             </div>
         </section>
 
-        <!-- 08 · FINISHES (100vw Flagship 42/58 Edge-to-Edge Studio Split) -->
+        <!-- 09 · FINISHES (100vw Flagship 42/58 Edge-to-Edge Studio Split) -->
         <section class="finish-band" id="finishes" aria-labelledby="finishes-heading">
             <div class="finish-bleed">
                 <div class="finish-copy">
@@ -1425,68 +1515,6 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                 <figure class="finish-stage">
                     <img data-finish-img src="images/luna-latest/by001-render-moonstone-full-body-light-sweep.webp" width="1254" height="1254" alt="Lunawake in Moonstone finish" loading="lazy" decoding="async">
                 </figure>
-            </div>
-        </section>
-
-        <!-- 09 · SLEEP LAB (Scale First + One Night Up Close + Science Entry Card) -->
-        <section class="band band--linen" id="sleep-lab" aria-labelledby="lab-heading">
-            <div class="shell">
-                <div class="section-head">
-                    <div>
-                        <p class="eyebrow">Sleep Lab</p>
-                        <h2 id="lab-heading">Tested against the sleep lab’s reference.</h2>
-                    </div>
-                    <div>
-                        <p class="lead">Polysomnography, or PSG, is how hospital sleep labs score a night, and it takes a night of wires. Lunawake sat on the nightstand, right beside it.</p>
-                    </div>
-                </div>
-
-                <div class="lab-facts">
-                    <div class="psg-stat"><b>30,000<i>+</i></b><span>hours of sleep recordings for pre-training.</span></div>
-                    <div class="psg-stat"><b>100<i>+</i></b><span>lab nights of our own, side by side with PSG.</span></div>
-                    <div class="psg-stat"><b>2 labs</b><span>a university sleep lab and a hospital sleep-medicine center.</span></div>
-                </div>
-                <p class="meta lab-facts-note">Tested in ordinary bedrooms, not only in the lab.</p>
-
-                <div class="lab-night">
-                    <h3>One night, up close.</h3>
-                    <div class="psg-stat-band">
-                        <div>
-                            <span class="lab-tag">Breathing rate · one example night</span>
-                            <div class="psg-stat">
-                                <b>91<i>%</i></b>
-                                <span>of this night, Lunawake stayed within <strong>3 breaths/min</strong> of the lab’s chest belt, usually within a single breath.</span>
-                            </div>
-                        </div>
-                        <p class="meta" style="justify-self:end;">One line is the lab’s chest belt. The other is Lunawake, from the nightstand.</p>
-                    </div>
-
-                    <figure class="ceramic-slab psg-plate" data-psg-plate>
-                        <div class="psg-desktop">
-                            <div class="psg-axis"><img src="https://artifacts.lunawake.ai/ks/charts/br-alignment-night-a-axis.svg" width="66" height="546" alt="Respiration rate axis" loading="lazy" decoding="async"></div>
-                            <div class="psg-plot"><img src="https://artifacts.lunawake.ai/ks/charts/br-alignment-night-a.svg" width="1054" height="546" alt="Full-night PSG respiratory belt and Lunawake alignment chart" loading="lazy" decoding="async"></div>
-                        </div>
-                        <img class="psg-mobile" src="https://artifacts.lunawake.ai/ks/charts/br-alignment-night-a-m.svg" width="640" height="612" alt="Full-night PSG respiratory belt and Lunawake alignment chart" loading="lazy" decoding="async">
-                        <figcaption>Single-night signal comparison (1 participant · valid paired windows only; gaps reflect excluded high-movement periods) · Not a diagnostic measurement. Early exploratory result; wider validation is still ongoing. Lunawake is a wellness product, not a medical device.</figcaption>
-                    </figure>
-                </div>
-
-                <a class="sci-door" href="science.html">
-                    <div class="sci-door-copy">
-                        <span class="sci-door-tag">Inside the study · ongoing</span>
-                        <h3>See the sleep lab, and every chart.</h3>
-                        <ul>
-                            <li>How a night in the lab is recorded</li>
-                            <li>Falling asleep, overnight and waking up, side by side</li>
-                            <li>How the radar reads you without touching you</li>
-                        </ul>
-                        <span class="btn btn--amber">Read the science <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></span>
-                    </div>
-                    <div class="sci-door-media">
-                        <img src="images/luna-latest/science-lab-door.jpg" width="900" height="900" alt="Lunawake on a nightstand in a dark bedroom, with its sensing field drawn as soft arcs" loading="lazy" decoding="async">
-                        <span class="sci-door-note">Concept visualization</span>
-                    </div>
-                </a>
             </div>
         </section>
 
@@ -1523,8 +1551,13 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                 <p class="eyebrow">Reserve today</p>
                 <h2 id="cta-heading">Bring home a steadier sleep rhythm.</h2>
                 <a class="btn btn--dark" href="https://reserve.hellolunawake.com/" target="_blank" rel="noopener noreferrer">Reserve for $9 <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a>
-                <p class="meta">$249 until Jan 5 · Refundable anytime · No subscription</p>
-                <p class="meta" style="margin-top:6px;">Already in mass production — Kickstarter Feb 16 · First US/CA batch ships Late Feb (some early backers receive theirs during the campaign)</p>
+                <p class="meta cta-offer-meta"><span>$9 locks $249 until Jan 5</span><span class="meta-dot" aria-hidden="true"> · </span><span>Refundable anytime · No subscription</span></p>
+                <div class="lab-pillars reserve-steps">
+                    <div><span>01 · Today</span><p>$9 locks the $249 price until Jan 5. Retail is $399.</p></div>
+                    <div><span>02 · Feb 16</span><p>Order at $249 on Kickstarter, and your $9 comes back.</p></div>
+                    <div><span>03 · Zero risk</span><p>Change your mind? Your $9 is refunded automatically.</p></div>
+                </div>
+                <p class="meta cta-ship-meta">Already in mass production — first US/CA batch starts shipping Late Feb 2027 (some early backers receive theirs during Kickstarter); other regions follow in March 2027.</p>
             </div>
         </section>
     </main>
@@ -1889,7 +1922,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                 if (light) light.classList.toggle('is-playing', playing && visible.has(light));
                 if (wind) wind.classList.toggle('is-playing', playing && visible.has(wind));
                 videos.forEach((v) => {
-                    if (playing && visible.has(v)) { load(v); if (v.paused) v.play().catch(() => {}); }
+                    if (playing && visible.has(v)) { load(v); if (v.paused && !v.ended) v.play().catch(() => {}); }
                     else v.pause();
                 });
             };
@@ -2323,6 +2356,34 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                 });
             }
         }
+
+        // 11. Inline Info Popovers (Offline / CBT-I / Rhythm) & Feature Video Play-Once Fade-Back
+        const closeAllInfo = (except) => {
+            document.querySelectorAll('.lw-info.is-open').forEach((n) => {
+                if (n === except) return;
+                n.classList.remove('is-open');
+                const b = n.querySelector('.lw-info-btn');
+                if (b) b.setAttribute('aria-expanded', 'false');
+            });
+        };
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest && e.target.closest('.lw-info-btn');
+            if (btn) {
+                const box = btn.parentNode;
+                const open = !box.classList.contains('is-open');
+                closeAllInfo(box);
+                box.classList.toggle('is-open', open);
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                e.preventDefault();
+                return;
+            }
+            if (!(e.target.closest && e.target.closest('.lw-info-pop'))) closeAllInfo(null);
+        });
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllInfo(null); });
+        document.querySelectorAll('[data-feature-video]').forEach((v) => {
+            v.addEventListener('ended', () => v.classList.remove('is-ready'));
+            v.addEventListener('playing', () => v.classList.add('is-ready'));
+        });
 
         document.querySelectorAll('[data-year]').forEach((el) => el.textContent = new Date().getFullYear());
     })();

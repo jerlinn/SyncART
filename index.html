@@ -559,14 +559,14 @@ p, figcaption small { text-wrap: pretty; }
 .lab-night h3 { margin-bottom: 28px; }
 .lab-tag { display: block; font-family: var(--font-mono); font-size: var(--text-micro); font-weight: var(--weight-medium); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--lw-ink-3); margin-bottom: 12px; }
 .sci-door { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); margin-top: clamp(28px, 3.4vw, 44px); border-radius: var(--r-slab); overflow: hidden; background: var(--lw-night); color: var(--lw-light); text-decoration: none; }
-.sci-door-copy { padding: clamp(30px, 3.8vw, 52px); display: flex; flex-direction: column; align-items: flex-start; }
+.sci-door-copy { position: relative; z-index: 2; padding: clamp(30px, 3.8vw, 52px); display: flex; flex-direction: column; align-items: flex-start; background: var(--lw-night); }
 .sci-door-tag { font-family: var(--font-mono); font-size: var(--text-micro); font-weight: var(--weight-medium); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--lw-amber); margin-bottom: 14px; }
 .sci-door h3 { color: var(--lw-light); }
 .sci-door ul { list-style: none; margin: 22px 0 30px; padding: 0; display: grid; gap: 10px; }
 .sci-door li { position: relative; padding-left: 18px; font-size: var(--text-body-sm); line-height: var(--leading-compact); color: var(--lw-light-2); }
 .sci-door li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 8px; height: 1px; background: var(--lw-amber); }
 .sci-door .btn { margin-top: auto; }
-.sci-door-media { position: relative; min-height: 280px; background: var(--lw-night-1); }
+.sci-door-media { position: relative; min-height: 280px; background: var(--lw-night-1); overflow: hidden; }
 .sci-door-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% 50%; transition: transform 0.9s var(--ease); }
 .sci-door:hover .sci-door-media img { transform: scale(1.03); }
 .sci-door-media::after { content: ""; position: absolute; inset: -1px; background: linear-gradient(90deg, var(--lw-night) 4%, rgba(20, 18, 16, 0) 28%); pointer-events: none; }
@@ -770,6 +770,30 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
 .swatch-btn { width: 44px; height: 44px; }
 .footer-nav a, .footer-bottom a { min-height: 44px; }
 .ask-copy .lead + .lead { margin-top: 16px !important; padding-top: 14px; border-top: 1px solid var(--lw-line); font-size: var(--text-body-sm); line-height: var(--leading-body); color: var(--lw-ink-3); }
+.coach-opener { display: grid; grid-template-columns: minmax(0, 0.46fr) minmax(0, 0.54fr); gap: clamp(28px, 5vw, 72px); align-items: center; margin-bottom: clamp(52px, 6vw, 84px); }
+.coach-opener-copy h2 { max-width: 15ch; }
+.coach-opener-copy .lead { margin-top: 18px; }
+.coach-opener-media { border-radius: var(--r-slab); overflow: hidden; aspect-ratio: 3 / 2; background: var(--lw-oat); box-shadow: 0 22px 54px -34px rgba(33, 30, 27, 0.18); }
+.coach-opener-media img { width: 100%; height: 100%; object-fit: cover; }
+.ask-grid { padding-top: clamp(40px, 5vw, 64px); border-top: 1px solid var(--lw-line); }
+.ask-more { margin-top: 18px; border-top: 1px solid var(--lw-line); border-bottom: 1px solid var(--lw-line); }
+.ask-more summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 10px 0; font-size: var(--text-ui); font-weight: var(--weight-medium); color: var(--lw-ink-2); }
+.ask-more summary::-webkit-details-marker { display: none; }
+.ask-more summary::after { content: "+"; flex: 0 0 auto; font-family: var(--font-mono); font-size: 16px; line-height: 1; color: var(--lw-ink-3); }
+.ask-more[open] summary::after { content: "\2013"; }
+.ask-more p { padding: 0 0 14px; font-size: var(--text-body-sm); line-height: var(--leading-body); color: var(--lw-ink-3); }
+@media (max-width: 900px) {
+.coach-opener { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-bottom: 36px; }
+.coach-opener-copy { display: contents; }
+.coach-opener-head { order: 0; }
+.coach-opener-media { order: 1; border-radius: 18px; }
+.coach-opener-copy .lead { order: 2; margin-top: 0; }
+.ask-grid { padding-top: 32px; gap: 20px; }
+.ask-copy { display: contents; }
+.ask-copy-main { order: 0; }
+.ask-card { order: 1; }
+.ask-more { order: 2; margin-top: 4px; }
+}
 .telem-btn { min-height: 54px; border: 1px solid rgba(33, 30, 27, 0.09); background: rgba(33, 30, 27, 0.018); transition: background 0.2s ease, border-color 0.2s ease; }
 .telem-btn:hover { background: rgba(33, 30, 27, 0.045); border-color: rgba(33, 30, 27, 0.16); }
 .telem-btn[aria-pressed="true"] { background: rgba(33, 30, 27, 0.075); border-color: rgba(33, 30, 27, 0.26); }
@@ -1171,21 +1195,31 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
         <!-- 05 · ALL-DAY SLEEP COACH (Soft Linen #EDE9E0 · Unified Single-Plane Ceramic-White Slabs) -->
         <section class="band band--linen" id="coach" aria-labelledby="coach-heading">
             <div class="shell">
-                <div class="section-head">
-                    <div>
-                        <p class="eyebrow">All-day sleep coach</p>
-                        <h2 id="coach-heading">Other sleep trackers stop at sunrise. Luna doesn’t.</h2>
+                <div class="coach-opener">
+                    <div class="coach-opener-copy">
+                        <div class="coach-opener-head">
+                            <p class="eyebrow">All-day sleep coach</p>
+                            <h2 id="coach-heading">Other sleep trackers stop at sunrise. Luna doesn’t.</h2>
+                        </div>
+                        <p class="lead">Contactless tracking that keeps reading, Wi&#8209;Fi or not. Each morning, Luna tells you what it noticed and one thing to try tonight. When your sleep window opens, a gentle nudge to wind down. And whenever a question comes up, just ask.</p>
                     </div>
-                    <p class="lead">Contactless tracking that keeps reading, Wi-Fi or not. Each morning, Luna tells you what it noticed and one thing to try tonight. When your sleep window opens, a gentle nudge to wind down. And whenever a question comes up, just ask.</p>
+                    <figure class="coach-opener-media">
+                        <img src="images/luna-latest/morning-stretch.webp" width="1600" height="1067" alt="Waking up rested in warm morning light beside Lunawake on the nightstand" loading="lazy" decoding="async">
+                    </figure>
                 </div>
 
                 <!-- 5A · Ask Luna -->
                 <div class="ask-grid">
                     <div class="ask-copy">
-                        <p class="eyebrow">Ask Luna, anytime</p>
-                        <h3>A sleep coach who knows how you actually live.</h3>
-                        <p class="lead">Your best sleep isn’t someone else’s rulebook. It’s built on how you already live, night after night. Luna learns that, and answers in the moment, smart and gentle, always on your side.</p>
-                        <p class="lead" style="margin-top:12px;">You ask when it comes up. She replies from your own nights, in plain words, with one small next step, informed by CBT-I research. Luna’s AI coaching uses credits only when you ask — a generous amount of AI coaching credits is included with every Lunawake and never expires, while everything that runs on your device and your own sleep data stays free for good. No subscription.</p>
+                        <div class="ask-copy-main">
+                            <p class="eyebrow">Ask Luna, anytime</p>
+                            <h3>A sleep coach who knows how you actually live.</h3>
+                            <p class="lead">Your best sleep isn’t someone else’s rulebook. It’s built on how you already live, night after night. Luna learns that, and answers in the moment, smart and gentle, always on your side.</p>
+                        </div>
+                        <details class="ask-more">
+                            <summary>How CBT-I coaching &amp; included credits work · No&nbsp;subscription</summary>
+                            <p>You ask when it comes up. She replies from your own nights, in plain words, with one small next step, informed by CBT-I research. Luna’s AI coaching uses credits only when you ask — a generous amount of AI coaching credits is included with every Lunawake and never expires, while everything that runs on your device and your own sleep data stays free for good. No subscription.</p>
+                        </details>
                     </div>
                     <div class="ceramic-slab ask-card" data-chat-tabs>
                         <div class="ask-tabs" role="tablist" aria-label="Sample Ask Luna questions">

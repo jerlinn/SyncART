@@ -18,11 +18,11 @@ Key facts:
 - Smart Wake: a soft glow ten minutes before the alarm; the alarm starts at the time the user sets. It does not pick a wake time from sleep stages or movement.
 - Offline: after a one-time Wi-Fi setup, alarms, light, sound, and overnight recording keep running on the device without a connection. Sleep reports, Luna, and updates need a connection. The device has no battery; after a power cut it needs to reconnect to recover the time.
 - Four devices in one: contactless sleep tracker, wind-down speaker, adaptive bedside light, and sunrise alarm — plus an AI sleep coach.
-- Pricing: one-time hardware purchase, no subscription and no monthly or annual fee. Nothing you own gets locked: everything that runs on the device and your own sleep data (sleep reports, sleep stages, Sleep Pattern, Luna's diary, Luna Notice, and trends) is free for good, and can be copied as clean plain text from any night's report with Copy for AI or connected to the AI assistant you already use through read-only Lunawake MCP. Luna's AI coaching runs on AI with an operating cost, so it uses credits only when you ask; a generous amount of non-expiring AI coaching credits is included with each device. Credit purchases are not available yet; if you run low, your device, data, and reports keep working the same and you can contact support@lunawake.ai. Optional coaching bundles may be offered later for heavy users, never required for your device or sleep data.
+- Pricing: one-time hardware purchase, no subscription and no monthly fee. Included with your device: core bedside features, sleep tracking, Rhythm Check (bedside rhythm cues), your sleep reports, Sleep Pattern (your personal sleep profile), Sleep Town (our nightly companion street), and data export (including Copy for AI and read-only Lunawake MCP for your own AI). Credits are used only when you Ask Luna, our sleep coach, a question; starter credits come with each device with no monthly reset. Credits are not sold separately yet; if you run out, nothing else stops working and you can email support@lunawake.ai. Optional packs may come later, and you only buy them if you want them.
 - Designed for one sleeper closest to the device; reliable multi-person separation is not a supported capability.
 - Testing: built on 30,000+ hours of sleep recordings for pre-training, contact-free sensing is being evaluated side by side against technician-scored polysomnography (PSG) across 100+ lab nights at a university sleep lab and a hospital sleep-medicine center. This work is ongoing and no diagnostic accuracy figure is claimed.
 - Category: consumer wellness product. Not a medical device; not intended to diagnose, treat, or prevent disease. Luna's coaching draws on CBT-I methods and does not diagnose.
-- Status: pre-launch. Already in mass production. Launching on Kickstarter on February 16, 2027 — first US/CA batch starts shipping late February 2027 (some early backers will receive theirs while the campaign is live; other regions follow in March 2027). Reserve at https://reserve.hellolunawake.com/
+- Status: pre-launch. Already in mass production. Launching on Kickstarter on February 16, 2027 — warehouse stocked late February 2027, US delivery expected late March to early April 2027 (Canada, UK, EU, Australia, and Hong Kong from April 2027). Reserve at https://reserve.hellolunawake.com/
 
 ## The Luna App
 
@@ -34,7 +34,7 @@ Key facts:
 
 ## Pages
 - [Home](https://hellolunawake.com/): product overview — the Bedroom Autopilot, the device, bedside sensing and privacy, the AI sleep coach, finishes, and FAQ
-- [Reserve](https://reserve.hellolunawake.com/): the $9 reservation page for Lunawake's $249 Super Early Bird offer (until Jan 5) ahead of the February 16, 2027 Kickstarter launch
+- [Reserve](https://reserve.hellolunawake.com/): the refundable $9 reservation page to lock $249 Super Early Bird pricing ahead of the February 16, 2027 Kickstarter launch
 - [Science](https://hellolunawake.com/science.html): how the bedside radar reads the night and how it is being tested against technician-scored polysomnography in the sleep lab — method, footage, early signal windows, and stated boundaries
 - [About](https://hellolunawake.com/about.html): why Lunawake is building a calmer, privacy-first bedside sleep system
 - [Support / FAQ](https://hellolunawake.com/support.html): product questions, data deletion and download requests, refunds and billing, and bug reports — contact [support@lunawake.ai](mailto:support@lunawake.ai)

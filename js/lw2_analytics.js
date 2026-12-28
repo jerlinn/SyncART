@@ -1,7 +1,7 @@
 (() => {
     'use strict';
     const storageKey = 'lunawake.analytics-disabled.v1';
-    const measurementId = 'G-2S831D89BL';
+    const measurementId = 'G-FTMLEPC0XV';
     const clarityId = 'yi1tshme1g';
     const production = ['hellolunawake.com', 'www.hellolunawake.com'].includes(location.hostname);
     const privacyControl = navigator.globalPrivacyControl === true;

@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <!-- LunaWake v5: B&O-Informed Monumental Luxury Hardware × Warm Nocturnal Sanctuary -->
+    <!-- Lunawake v5: B&O-Informed Monumental Luxury Hardware × Warm Nocturnal Sanctuary -->
     <meta name="theme-color" content="#141210">
-    <meta name="description" content="LunaWake is The Smart Sleep System: contactless bedside sleep tracker, adaptive light, wind-down speaker, sunrise alarm, and an AI sleep coach grounded in CBT-I. Reserve for $9.">
+    <meta name="description" content="Lunawake is The Smart Sleep System: contactless bedside sleep tracker, adaptive light, wind-down speaker, sunrise alarm, and an AI sleep coach grounded in CBT-I. Reserve for $9.">
     <link rel="canonical" href="https://hellolunawake.com/">
     <link rel="alternate" type="text/plain" href="https://hellolunawake.com/llms.txt" title="llms.txt">
     <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-    <title>LunaWake — A sleep tracker, plus a lot more.</title>
+    <title>Lunawake — A sleep tracker, plus a lot more.</title>
     <link rel="dns-prefetch" href="https://cdn.shopify.com">
     <link rel="dns-prefetch" href="https://artifacts.lunawake.ai">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -586,6 +586,31 @@ p, figcaption small { text-wrap: pretty; }
 .faq-plus { width: 14px; height: 14px; flex: 0 0 auto; stroke: var(--lw-ink-3); stroke-width: 1.25; stroke-linecap: round; fill: none; transition: transform 0.25s var(--ease), stroke 0.25s ease; }
 .faq-list details[open] .faq-plus { transform: rotate(45deg); stroke: var(--lw-ink); }
 .faq-list details p { padding: 0 0 22px; font-size: var(--text-body-sm); line-height: var(--leading-body); color: var(--lw-ink-2); max-width: 60ch; }
+        .faq-body { padding: 0 0 22px; max-width: 62ch; }
+        .faq-list .faq-body p { padding: 0 0 12px; font-size: var(--text-body-sm); line-height: var(--leading-body); color: var(--lw-ink-2); }
+        .faq-list .faq-body p:last-child { padding-bottom: 0; }
+        .faq-list .faq-body strong { color: var(--lw-ink); font-weight: var(--weight-medium); }
+        .faq-list .faq-body a { color: var(--lw-amber-ink); text-decoration: underline; text-underline-offset: 2px; }
+        .faq-bullets { list-style: none; padding: 0 0 12px; margin: 0; display: grid; gap: 10px; }
+        .faq-bullets:last-child { padding-bottom: 0; }
+        .faq-bullets li { position: relative; padding-left: 16px; font-size: var(--text-body-sm); line-height: var(--leading-body); color: var(--lw-ink-2); }
+        .faq-bullets li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 5px; height: 5px; border-radius: 50%; background: var(--lw-amber-ink); opacity: 0.65; }
+        .faq-persona-intro { font-size: 13px !important; color: var(--lw-ink-3) !important; padding-bottom: 10px !important; }
+        .faq-personas { display: grid; gap: 8px; margin: 2px 0 14px; }
+        .faq-list .faq-persona { border: 1px solid var(--lw-line) !important; border-radius: 14px; background: rgba(255, 255, 255, 0.72); overflow: hidden; }
+        .faq-list .faq-persona summary { padding: 13px 16px; min-height: 46px; font-size: 14.5px; font-weight: var(--weight-medium); color: var(--lw-ink); gap: 12px; }
+        .faq-persona-chev { width: 12px; height: 12px; flex: 0 0 auto; stroke: var(--lw-ink-3); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; fill: none; transition: transform 0.22s var(--ease), stroke 0.22s ease; }
+        .faq-list .faq-persona[open] .faq-persona-chev { transform: rotate(180deg); stroke: var(--lw-ink); }
+        .faq-list .faq-persona p { padding: 0 16px 15px !important; font-size: 14px !important; line-height: 1.6; color: var(--lw-ink-2); }
+        .faq-persona-foot { font-size: 13.5px !important; color: var(--lw-ink-3) !important; }
+        .faq-qmark { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-left: 6px; border-radius: 50%; border: 1px solid rgba(140, 90, 30, 0.35); background: rgba(228, 197, 147, 0.22); color: var(--lw-amber-ink); font-size: 12px; font-weight: 600; line-height: 1; cursor: pointer; vertical-align: middle; position: relative; transition: background 0.18s ease, border-color 0.18s ease; }
+        .faq-qmark::after { content: ""; position: absolute; inset: -11px; }
+        .faq-qmark:hover, .faq-qmark[aria-expanded="true"] { background: rgba(228, 197, 147, 0.42); border-color: var(--lw-amber-ink); }
+        .faq-tip { margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; background: rgba(255, 255, 255, 0.84); border: 1px solid var(--lw-line); font-size: 13.5px; line-height: 1.55; color: var(--lw-ink-2); }
+        .faq-sources { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--lw-line); max-width: 62ch; }
+        .faq-sources-title { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--lw-ink-3); font-weight: 600; margin-bottom: 10px; }
+        .faq-sources-list { margin: 0 0 12px 18px; padding: 0; display: grid; gap: 6px; font-size: 12.5px; line-height: 1.55; color: var(--lw-ink-3); }
+        .faq-sources-disc { font-size: 12.5px; line-height: 1.55; color: var(--lw-ink-3); }
 .cta-box { max-width: 680px; text-align: center; }
 .cta-box .btn { margin-top: 30px; }
 .cta-box .meta { margin-top: 16px; }
@@ -742,6 +767,10 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
 .lab-pillars { margin-top: 28px; gap: 18px; }
 .faq-list summary { padding: 15px 0; font-size: var(--text-body); }
 .faq-list details p { padding: 0 0 16px; font-size: var(--text-body-sm); }
+            .faq-body { padding: 0 0 18px; }
+            .hero-offer-line--ship { white-space: normal !important; flex-wrap: wrap !important; justify-content: center !important; row-gap: 4px !important; }
+            .faq-list .faq-persona summary { padding: 12px 14px; font-size: 14px; }
+            .faq-list .faq-persona p { padding: 0 14px 14px !important; font-size: 13.5px !important; }
 .site-footer { padding: 52px 0 32px; }
 .footer-top { padding-bottom: 28px; gap: 22px; }
 .ceramic-slab { padding: 20px; border-radius: 20px; }
@@ -842,7 +871,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
 .hero-device-tile span { font-size: 12.5px; line-height: 1.32; color: rgba(248, 245, 238, 0.90); text-wrap: balance; }
 .hero-offer-note { display: flex; flex-direction: column; gap: 5px; margin-top: 16px; }
 .hero-offer-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.hero-offer-line--ship { color: rgba(228, 197, 147, 0.92); }
+.hero-offer-line--ship { color: rgba(228, 197, 147, 0.92); ; flex-wrap: wrap; justify-content: center; row-gap: 4px; max-width: 100%; }
 .hero-offer-sep { opacity: 0.55; }
 
 /* 3C · CBT-I Grounding Card */
@@ -977,7 +1006,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
 .hero-devices { gap: 5px; }
 .hero-device-tile { padding: 10px 3px 9px; }
 .hero-device-tile span { font-size: 10.5px; }
-.hero-offer-line--ship { font-size: 9.8px; gap: 4px; }
+.hero-offer-line--ship { font-size: 9.8px; gap: 4px; ; flex-wrap: wrap; justify-content: center; row-gap: 4px; max-width: 100%; }
 .cbti-stat b { font-size: 21px; }
 .pattern-mask { grid-template-columns: 84px minmax(0, 1fr); gap: 10px; }
 }
@@ -991,8 +1020,8 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
         }());
     </script>
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="LunaWake">
-    <meta property="og:title" content="LunaWake — A sleep tracker, plus a lot more.">
+    <meta property="og:site_name" content="Lunawake">
+    <meta property="og:title" content="Lunawake — A sleep tracker, plus a lot more.">
     <meta property="og:description" content="The Smart Sleep System: contactless sleep tracker, adaptive light, wind-down speaker, sunrise alarm, and an AI sleep coach grounded in CBT-I. Reserve for $9 (free eye mask by Jan 5).">
     <meta property="og:url" content="https://hellolunawake.com/">
     <meta property="og:image" content="https://hellolunawake.com/images/night.jpg">
@@ -1004,11 +1033,11 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
         {
           "@type": "Organization",
           "@id": "https://hellolunawake.com/#organization",
-          "name": "LunaWake",
+          "name": "Lunawake",
           "url": "https://hellolunawake.com/",
           "logo": "https://hellolunawake.com/images/combinelogo.png",
           "email": "hello@hellolunawake.com",
-          "description": "LunaWake is The Smart Sleep System: a contactless sleep tracker, adaptive light, wind-down speaker, sunrise alarm, and an AI sleep coach grounded in CBT-I.",
+          "description": "Lunawake is The Smart Sleep System: a contactless sleep tracker, adaptive light, wind-down speaker, sunrise alarm, and an AI sleep coach grounded in CBT-I.",
           "sameAs": [
             "https://www.instagram.com/lunawake.ai/",
             "https://www.facebook.com/profile.php?id=61584180002104"
@@ -1023,14 +1052,14 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
         {
           "@type": "WebSite",
           "@id": "https://hellolunawake.com/#website",
-          "name": "LunaWake",
+          "name": "Lunawake",
           "url": "https://hellolunawake.com/",
           "publisher": { "@id": "https://hellolunawake.com/#organization" }
         },
         {
           "@type": "Product",
           "@id": "https://hellolunawake.com/#product",
-          "name": "LunaWake Smart Sleep System",
+          "name": "Lunawake Smart Sleep System",
           "brand": { "@id": "https://hellolunawake.com/#organization" },
           "category": "Sleep Tracker & Bedside Sleep System",
           "image": [
@@ -1047,25 +1076,171 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
           }
         },
         {
-          "@type": "FAQPage",
-          "@id": "https://hellolunawake.com/#faq",
-          "mainEntity": [
-            { "@type": "Question", "name": "Do I need to wear anything?", "acceptedAnswer": { "@type": "Answer", "text": "No. LunaWake is a bedside system, with no ring, watch, or sensor on your body." } },
-            { "@type": "Question", "name": "Is LunaWake just a speaker?", "acceptedAnswer": { "@type": "Answer", "text": "It’s more than a speaker. LunaWake brings four devices into one: a contactless sleep tracker, an adaptive light, a wind-down speaker, and a sunrise alarm, paired with an AI sleep coach." } },
-            { "@type": "Question", "name": "Is Rhythm Check just a script?", "acceptedAnswer": { "@type": "Answer", "text": "No. What you hear depends on your own sleep and where your rhythm is today." } },
-            { "@type": "Question", "name": "Does LunaWake use a camera?", "acceptedAnswer": { "@type": "Answer", "text": "No. LunaWake has no camera. Its radar senses motion such as breathing and movement, never images. The microphone is used only for passive room sound and snore detection, with no speech recognition and no voice assistant. Flip the physical privacy switch and the radar and microphone stop sensing at the hardware level." } },
-            { "@type": "Question", "name": "What does it measure?", "acceptedAnswer": { "@type": "Answer", "text": "Sleep stages, movement, breathing, and snoring, plus room temperature, humidity and light. The device turns these into sleep data locally. After each night, the record is encrypted and uploaded to create your sleep stages, morning read, and trends. It is not a medical diagnostic system." } },
-            { "@type": "Question", "name": "Does LunaWake work offline?", "acceptedAnswer": { "@type": "Answer", "text": "For the essentials, yes, after a one-time Wi-Fi setup. Alarms, light, sound, and overnight recording keep running on the device, and records upload once you are back online. Sleep reports, Luna, and updates need a connection. LunaWake has no battery, so after a power cut it needs to reconnect to recover the time and your alarm. For an important morning, set a backup alarm." } },
-            { "@type": "Question", "name": "Is it a medical device?", "acceptedAnswer": { "@type": "Answer", "text": "No. LunaWake is a consumer wellness product. It does not diagnose, treat, or prevent any condition. Side-by-side comparison with PSG, at a university sleep lab and a hospital sleep-medicine center, is ongoing, with 100+ lab nights so far." } },
-            { "@type": "Question", "name": "Why does LunaWake cost what it costs?", "acceptedAnswer": { "@type": "Answer", "text": "It’s a contactless sleep tracker, an adaptive light, a wind-down speaker, and a sunrise alarm in one bedside object, with an AI sleep coach on top. It is a one-time purchase, and device features and your sleep data don’t need a subscription." } },
-            { "@type": "Question", "name": "Is there a subscription?", "acceptedAnswer": { "@type": "Answer", "text": "No ($0 / month). There are no monthly or annual fees, and nothing you own gets locked. Everything that runs on your device and your own sleep data (including sleep reports, sleep stages, Sleep Pattern, Rhythm Check, and trends) is free for good, and you can connect your data to the AI assistant you already use through read-only MCP. Ask Luna uses credits only when you ask. Every LunaWake comes with a generous amount of non-expiring AI coaching credits. Credit purchases are not available yet; if you run low, your device, data, and reports keep working exactly the same, and you can reach out to support@lunawake.ai. We may offer optional coaching bundles later for heavy users, but your device and your data will never require a subscription." } },
-            { "@type": "Question", "name": "Is my data mine?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Your sleep data belongs to you. We don’t sell it, use it for advertising, or use it to train AI models. You can ask for an export or deletion at any time by emailing support@lunawake.ai. In-app export and deletion are in development." } },
-            { "@type": "Question", "name": "Can I use the Luna App without the device?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. You can start with the sleep data you already have in Apple Health, so Luna can coach you from day one. LunaWake on the nightstand adds what no wearable can: your whole night with nothing on you, light and sound that follow your sleep, and Rhythm Check." } },
-            { "@type": "Question", "name": "Will it wake my partner?", "acceptedAnswer": { "@type": "Answer", "text": "Light and sound are shared in the room, like any bedside clock. The wake-up is a slow warm sunrise with sound starting low. In a shared bed, the radar tracks the sleeper closest to the device. You can also turn the alarm off and use LunaWake just for wind-down and sleep tracking." } },
-            { "@type": "Question", "name": "Can it help with insomnia or sleep apnea?", "acceptedAnswer": { "@type": "Answer", "text": "LunaWake is a wellness product, not a medical device. It doesn’t diagnose or treat any condition, and your doctor’s guidance comes first. What it does is take care of your room: light, sound, a dark night, and a gentle wake." } },
-            { "@type": "Question", "name": "When can I get one?", "acceptedAnswer": { "@type": "Answer", "text": "LunaWake launches on Kickstarter on February 16, 2027. Because we have already entered mass production, our first US and Canada batch starts shipping late February 2027 (some early backers will receive theirs while the campaign is live; other regions follow in March 2027). Reserve for $9 today to lock Super Early Bird access on Kickstarter (refundable anytime), plus a free Night Explorer eye mask when you reserve by Jan 5." } }
-          ]
-        }
+  "@type": "FAQPage",
+  "@id": "https://hellolunawake.com/#faq",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Lunawake a speaker? Or a sleep tracker?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We started with one goal: a sleep tracker that lets you truly rest. No watch, no ring, nothing on you. So Lunawake began as a contactless sleep tracker that reads your night accurately from the bedside. The more we studied sleep, the more we saw that accurate, real-time data could do much more than score your night: Your room follows your sleep. The light and the sound playing from Lunawake dim as you drift off, and fade to off once you're asleep. You wake up gently. A sunrise glow and a soft alarm wake you at a lighter moment in your sleep. You find your rhythm. Night after night, your data shows your natural ups and downs. Luna, our sleep coach, turns them into suggestions you can actually do, to help steady your days and nights. That's why we call Lunawake a sleep tracker, plus a lot more. Small steps that fit your life, kept up over time. We believe that's how you start feeling better, day and night."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I already wear an Apple Watch or Oura. Why would I need this?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Your watch manages your day. Lunawake takes care of the night. Put your watch on the charger at bedtime, so it's full for tomorrow, and sleep with nothing on your wrist while Lunawake tracks your night. Your watch data comes in through Apple Health, so Luna, our sleep coach, sees your whole day and night, and looks after your rhythm around the clock."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How accurate is Lunawake's sleep tracking?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We test Lunawake night by night against hospital sleep studies (PSG), the clinical standard that wearables themselves are measured against. Its sleep model learned from more than 30,000 hours of sleep data, and we've compared it with PSG over more than 100 lab nights at 2 institutions. In those side-by-side nights, 91% of its breathing-rate readings were within 3 breaths per minute of PSG. And because our sleep research keeps going, Lunawake keeps getting more precise through software updates, on the device you already own."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can Lunawake tell if I'm awake in bed, or just lying still?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Lunawake knows you're there by your breathing, so reading or scrolling without moving won't make it think the room is empty. To decide you've fallen asleep, it waits for your breathing to settle into a steady rhythm and your body to stop shifting. A few quiet minutes with your eyes closed don't count as sleep. And whenever you press the round button, what you choose wins."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it safe to have radar next to my bed all night?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Lunawake's 60 GHz radar transmits about 10 milliwatts, roughly 1/20 of a phone and about a tenth of a home Wi-Fi router. Every Lunawake ships FCC certified and CE marked. At a typical bedside distance, it's estimated at more than 4,000 times below the FCC and EU safety limits for continuous, all-day exposure."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it have a camera? Does it record me? Can I turn sensing off?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lunawake was made to sleep beside you, so privacy is built into the hardware. Camera: none. Lunawake can't see you, and never will. Radar: picks up movement and breathing as signals. It has no lens, so it can't see your face or form an image of you or your room. Microphone: checks how noisy your room is and whether you're snoring. Both are worked out on the device as they happen. Lunawake keeps only the result, like the times you snored, and never saves the sound itself. It doesn't recognize speech, there's no voice assistant, and it isn't waiting for a wake word. Privacy Switch: on top of the device. Slide it down and the radar and microphone stop at the hardware level. No app or update can turn them back on. Only you can, by sliding it back up. Your data: raw radar signals never leave the device, and each night's results are encrypted before upload. We never sell your data, use it for ads, or use it to train AI models. Export or delete it anytime."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How is Lunawake different from the sleep score my tracker gives me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A typical tracker gives you a sleep score the morning after. Lunawake tracks your sleep and works through the night, so you can sleep without a worry. The light and sound playing from Lunawake respond to your sleep: they dim as you drift off, fade to off once you're asleep, and a sunrise wakes you at a lighter moment. Then Luna, our sleep coach, gives you practical suggestions to act on, so you feel more rested going forward. A Morning Read might say: \"You fell asleep about 40 minutes later on nights you were on your phone after 11. Tonight, try putting it down when your Sleep Window opens at 10:50.\" Or: \"Your wake-up time drifted by 50 minutes this week. Tomorrow, try getting up within 30 minutes of your usual time, even after a late night.\" Or: \"Your second wind hit around 10 PM three nights in a row. Try dimming the room at 9:45.\" (Examples.) You'll still see your numbers, for reference. What matters is how you feel tomorrow."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does Lunawake track?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sleep timing: when you actually fall asleep and wake up. Over time this sets your Sleep Window, the time sleep comes easiest for you. Sleep stages: light, deep and REM. How well you slept, beyond how long. Breathing rate: one of the steadiest signs of how calm your night was. A shift often follows a late workout, a drink or a stressful day. Resting heart rate: measured in the calmest part of your night. A rising trend can mean your body wants more recovery. Body movement: restless or settled. Together with your breathing, it shows Lunawake when you're drifting off: you shift less, and your breathing slows and settles. So the light and sound dim with you, then fade to off once you're asleep. The next morning, Lunawake wakes you gently at a lighter moment. Snoring: when and for how long you snored. It's picked up on the device as it happens, and only the timing is kept, never the sound. HRV: not measured by the device. If you wear an Apple Watch, your HRV comes in through Apple Health. Luna, our sleep coach, reads all of it together and turns it into one practical step for you."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does \"rhythm\" actually mean? Why does it matter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "What it is. Your energy isn't flat all day. It rises and falls in a pattern that repeats, day after day. Lunawake reads it in six stages: Awakening, Peak, Dip, Rebound, Sleep Window and Sleep. That pattern is your rhythm, and everyone has one. What off rhythm feels like. The heavy head at 3 PM. Being wide awake at 10 PM when you meant to wind down. Waking up groggy after a full eight hours. Why it matters. When you know where you are, you can work with it: Put your hardest work in your Peak. Save easy tasks for the Dip, instead of fighting it with another coffee. Dim the room during your Rebound, so the second wind doesn't keep you up. Go to bed when your Sleep Window opens, when sleep comes easiest. Do that day after day and things just get easier. You've always had a rhythm. Now we can sense it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does Lunawake help my rhythm?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In three ways. It tells you where you are right now, so you can adjust in the moment. It reminds you when your Sleep Window opens, the most important time of day for your rhythm. And it wakes you at a lighter moment, so your morning starts on rhythm."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Rhythm Check actually know my body, or is it a script?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "It reads your own pattern: when you actually fell asleep and woke up, how long you slept, and how your days usually run. It's an estimate, and it gets sharper over your first 7 to 14 nights."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What would Lunawake do for someone like me?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "You're busy, and your body gets whatever's left: Meetings back to back, lunch at your desk, and you only notice you're running on empty when it's too late. Lunawake lets you check in with yourself in seconds. Before a big afternoon, Ask Luna on your phone: \"How's my energy right now?\" Luna, our sleep coach, estimates it from your sleep and your usual pattern: \"You're heading into your Dip. Do the review now and save the hard decision for after 4.\" At home, press and hold Rhythm Check for 2 seconds. Knowing when you're sharp means your best hours go where they count, and the slumps stop catching you off guard. You don't really have sleep problems: You sleep fine, mostly. You'd just like evenings and mornings to take less effort. Lunawake is the bedside that handles the small things: your playlist plays from Lunawake and fades to off once you're asleep, the light dims on its own, no lamp to reach for, no timer to set. Mornings start with a sunrise instead of a blaring alarm, at a lighter moment in your sleep. And on the off days everyone has, you'll know why, and what to try. You stay up late, but have to be up early: Your energy comes alive at 10 PM, and your alarm doesn't care. Lunawake helps you wake up more rested. Rhythm Check tells you when that late burst is your Rebound, so you dim the room instead of starting something new. A bedtime reminder lets you know when your Sleep Window opens. In the morning, the sunrise starts before your alarm and Lunawake wakes you at a lighter moment, so the early start feels less like a jolt. Luna helps you move your wind-down earlier, a little at a time. Some nights, you just don't sleep well: You lie awake, check the time, and count the hours left. Lunawake makes those nights easier. Play something calming from Lunawake, and it fades to off once you're asleep. Wake up at 3 AM and a low light shows the way, no bright lamp, no phone. Ask Luna, even then, for one small step based on CBT-I methods. And in the morning, no bad grade. Just one thing to try tonight. Which sleep animal are you? Find out in the app on day one."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does \"grounded in CBT-I\" mean? Can Lunawake help with insomnia or sleep apnea?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "CBT-I is the approach major sleep medicine guidelines recommend first. It's backed by decades of clinical research, and it works through everyday habits, not pills. Luna, our sleep coach, builds its suggestions on CBT-I's core methods: a steady wake-up time, a Sleep Window that fits the sleep you actually get, and a real wind-down. Lunawake makes them easy to keep, night after night. It's coaching for better habits, not medical treatment: Lunawake doesn't diagnose or treat insomnia, sleep apnea or any other condition. If you're worried about your sleep, talk to your doctor."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "I share a bed. Will it track the right person, and wake my partner?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Who it tracks. Lunawake tracks the sleeper closest to the device, calibrated for 50–100 cm from that sleeper. Put it on your side of the bed, facing your chest. Your partner's sleep. Light and sound are shared by the room, so Lunawake is designed to stay gentle. At night, they fade to off once you're asleep. In the morning, Lunawake wakes you gently by design: the sunrise starts as a faint glow and brightens slowly, and the alarm starts quietly, so you wake up gradually, without a jolt for either of you. There's nothing to set up. Once you're up, press the round button on the base to stop it. Still worried about disturbing your partner? Turn the alarm off and use tracking only."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "We both want to use Lunawake. How does that work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Get one for each side, like a pair of speakers. Each Lunawake tracks the person sleeping closest to it, so you each get your own night, your own rhythm and your own coaching. Then meet up in Sleep Town in the app, where you each become your sleep animal, with your own home, and look out for each other."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Why does Lunawake cost what it costs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lunawake is four bedside devices in one, plus Luna, our sleep coach, for one price with no subscription. One device to buy, set up and keep on your nightstand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a subscription? What are credits, and what if I run out?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No subscription, and no hidden fees. You pay $0 a month, for good, for everything the device does, sleep tracking, Rhythm Check and your daily Morning Read. Credits are used only when you Ask Luna, our sleep coach, a question. 10,000 come with your Lunawake and never expire. That's about a year of normal use (each question uses credits based on how much Luna has to work through; a quick check-in uses a few, a deep look at your past month uses more). If you run out, more are available in the app. You only buy them if you want to, and nothing else stops working."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Lunawake real? When and where does it ship?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Lunawake is already in mass production. By late Feb 2027, while the campaign is still running, our warehouse will be stocked and ready for the final steps before delivery. We expect to deliver to backers in the US from late March to early April 2027, and to Canada, the UK, the EU, Australia and Hong Kong from April 2027."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work with Android?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The Lunawake app works on both iPhone and Android, and every order ships on the schedule announced on Kickstarter, whichever phone you use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about warranty and returns?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Every Lunawake comes with a 1-year limited warranty. If it arrives damaged or something goes wrong with the hardware, contact us and we'll repair or replace it. We also honor every return right your local consumer laws give you. Questions anytime: a real person answers at support@lunawake.ai."
+      }
+    }
+  ]
+}
       ]
     }
     </script>
@@ -1117,7 +1292,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
             <div class="hero-media">
                 <picture>
                     <source type="image/webp" srcset="images/luna-latest/hero-follow-room-1280.webp 1280w, images/luna-latest/hero-follow-room-1920.webp 1920w, images/luna-latest/hero-follow-room-2880.webp 2880w" sizes="100vw">
-                    <img src="images/luna-latest/hero-follow-room-1920.jpg" srcset="images/luna-latest/hero-follow-room-1280.jpg 1280w, images/luna-latest/hero-follow-room-1920.jpg 1920w, images/luna-latest/hero-follow-room-2880.jpg 2880w" sizes="100vw" width="2880" height="1620" alt="LunaWake glowing on a bedside table in a quiet bedroom at night" fetchpriority="high" decoding="async">
+                    <img src="images/luna-latest/hero-follow-room-1920.jpg" srcset="images/luna-latest/hero-follow-room-1280.jpg 1280w, images/luna-latest/hero-follow-room-1920.jpg 1920w, images/luna-latest/hero-follow-room-2880.jpg 2880w" sizes="100vw" width="2880" height="1620" alt="Lunawake glowing on a bedside table in a quiet bedroom at night" fetchpriority="high" decoding="async">
                 </picture>
             </div>
             <div class="shell hero-inner">
@@ -1151,7 +1326,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                     </div>
                     <div class="hero-offer-note">
                         <span class="hero-offer-line hero-offer-line--gift"><span>Free eye mask when you reserve by Jan&nbsp;5</span><span class="hero-offer-sep hero-offer-sep--desktop" aria-hidden="true">·</span><span>Refundable anytime</span></span>
-                        <span class="hero-offer-line hero-offer-line--ship"><span>In mass production</span><span class="hero-offer-sep" aria-hidden="true">·</span><span>Kickstarter Feb&nbsp;16</span><span class="hero-offer-sep" aria-hidden="true">·</span><span>Ships late&nbsp;Feb</span></span>
+                        <span class="hero-offer-line hero-offer-line--ship"><span>In mass production · Kickstarter Feb&nbsp;16</span><span class="hero-offer-sep hero-offer-sep--desktop" aria-hidden="true">·</span><span>US delivers late&nbsp;Mar–early&nbsp;Apr</span></span>
                     </div>
                 </div>
             </div>
@@ -1162,11 +1337,11 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
             <div class="shell">
                 <div class="film-prelude">
                     <h2 id="film-heading">Drift off easy, wake up rested.</h2>
-                    <p class="lead">LunaWake finds your sleep window and responds to your night.</p>
+                    <p class="lead">Lunawake finds your sleep window and responds to your night.</p>
                 </div>
             </div>
-            <div class="film-bleed" data-film aria-label="LunaWake brand film: click to watch with sound">
-                <video preload="none" playsinline muted loop data-film-src="https://cdn.shopify.com/videos/c/o/v/dab967ca90a54576b0b17ffe36940779.mp4" poster="images/luna-latest/video-posters/brand-film-poster.webp" aria-label="LunaWake brand film: one night from wind-down to morning"></video>
+            <div class="film-bleed" data-film aria-label="Lunawake brand film: click to watch with sound">
+                <video preload="none" playsinline muted loop data-film-src="https://cdn.shopify.com/videos/c/o/v/dab967ca90a54576b0b17ffe36940779.mp4" poster="images/luna-latest/video-posters/brand-film-poster.webp" aria-label="Lunawake brand film: one night from wind-down to morning"></video>
                 <div class="film-ctrls">
                     <button type="button" class="ctrl-orb ctrl-orb--dark" data-film-sound aria-label="Watch full film with sound"><svg class="ico" data-ico-muted viewBox="0 0 16 16" aria-hidden="true"><path d="M7.5 3.8L4.4 6.2H2v3.6h2.4l3.1 2.4V3.8zM10.5 6l3.5 4M14 6l-3.5 4"/></svg><svg class="ico" data-ico-sound viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M7.5 3.8L4.4 6.2H2v3.6h2.4l3.1 2.4V3.8zM10.4 5.8a3.2 3.2 0 0 1 0 4.4M12.5 3.8a6 6 0 0 1 0 8.4"/></svg></button>
                     <button type="button" class="ctrl-orb ctrl-orb--dark" data-film-pause aria-label="Pause film preview"><svg class="ico" data-ico-pause viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg><svg class="ico" data-ico-play viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M5 3.2L12.6 8 5 12.8z"/></svg></button>
@@ -1189,8 +1364,8 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                     <div class="rhythm-copy">
                         <p class="eyebrow">Why you feel the way you do</p>
                         <h2 id="rhythm-heading">People who sleep well aren’t more disciplined. Their rhythm is simply in sync.</h2>
-                        <p class="lead">Your body keeps a rhythm all day, not just at night. LunaWake shows you where you are in it, so you can work with it instead of against it.</p>
-                        <a class="link" href="#how-it-works">See how LunaWake follows your night <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5v9M3.5 8L7 11.5 10.5 8"/></svg></a>
+                        <p class="lead">Your body keeps a rhythm all day, not just at night. Lunawake shows you where you are in it, so you can work with it instead of against it.</p>
+                        <a class="link" href="#how-it-works">See how Lunawake follows your night <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2.5v9M3.5 8L7 11.5 10.5 8"/></svg></a>
                     </div>
                     <div class="dial-wrap" data-rhythm-clock>
                         <button type="button" class="ctrl-orb ctrl-orb--light dial-corner-ctrl" data-dial-pause aria-label="Pause rhythm dial"><svg class="ico" data-ico-pause viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9"/></svg><svg class="ico" data-ico-play viewBox="0 0 16 16" aria-hidden="true" hidden><path d="M5 3.2L12.6 8 5 12.8z"/></svg></button>
@@ -1316,7 +1491,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                         </div>
                     </div>
                     <div class="cbti-foot">
-                        <span>Trauer et al., Annals of Internal Medicine (2015), CBT-I vs. control. These studies evaluated CBT-I methods, not LunaWake. LunaWake is a general wellness product, not clinical therapy.</span>
+                        <span>Trauer et al., Annals of Internal Medicine (2015), CBT-I vs. control. These studies evaluated CBT-I methods, not Lunawake. Lunawake is a general wellness product, not clinical therapy.</span>
                         <a href="https://pubmed.ncbi.nlm.nih.gov/26054060/" target="_blank" rel="noopener noreferrer">PubMed review ↗</a>
                     </div>
                 </div>
@@ -1329,10 +1504,10 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                 <div class="section-head">
                     <div>
                         <p class="eyebrow">Four devices, in one.</p>
-                        <h2 id="bedside-heading">You just sleep. LunaWake handles the rest.</h2>
+                        <h2 id="bedside-heading">You just sleep. Lunawake handles the rest.</h2>
                     </div>
                     <div class="ritual-head-right">
-                        <p class="lead">LunaWake senses, understands, and responds. Set your cues once, and it takes the night from there.</p>
+                        <p class="lead">Lunawake senses, understands, and responds. Set your cues once, and it takes the night from there.</p>
                         <div class="ritual-nav">
                             <button type="button" class="ctrl-orb ctrl-orb--light" data-ritual-prev aria-label="Previous essential" disabled><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5"/></svg></button>
                             <button type="button" class="ctrl-orb ctrl-orb--light" data-ritual-next aria-label="Next essential"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"/></svg></button>
@@ -1351,13 +1526,13 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                 </figure>
                 <figure class="ritual-card">
                     <div class="ritual-media ritual-light-scene" data-feature-light>
-                        <img src="images/luna-latest/adaptive-light-bedroom.webp" srcset="images/luna-latest/adaptive-light-bedroom-960.webp 960w, images/luna-latest/adaptive-light-bedroom.webp 1600w" sizes="(max-width: 900px) 84vw, 42vw" width="1600" height="1066" alt="Warm LunaWake light on the bedroom wall" loading="lazy" decoding="async">
+                        <img src="images/luna-latest/adaptive-light-bedroom.webp" srcset="images/luna-latest/adaptive-light-bedroom-960.webp 960w, images/luna-latest/adaptive-light-bedroom.webp 1600w" sizes="(max-width: 900px) 84vw, 42vw" width="1600" height="1066" alt="Warm Lunawake light on the bedroom wall" loading="lazy" decoding="async">
                         <img class="ritual-light-off" src="images/luna-latest/adaptive-light-bedroom-off.webp" srcset="images/luna-latest/adaptive-light-bedroom-off-960.webp 960w, images/luna-latest/adaptive-light-bedroom-off.webp 1600w" sizes="(max-width: 900px) 84vw, 42vw" width="1600" height="1066" alt="" aria-hidden="true" loading="lazy" decoding="async">
                     </div>
                     <figcaption><span>02 · Adaptive Light</span><strong>Warm light, without the overhead glare.</strong><small>It comes on softly when you get into bed and turns off once you’re asleep. Step up at night, and a low bedside glow lights your way without reaching for your phone.</small></figcaption>
                 </figure>
                 <figure class="ritual-card">
-                    <div class="ritual-media ritual-wind-scene" data-feature-wind><img class="ritual-wind-img" src="images/luna-latest/routine-wind-down.webp" srcset="images/luna-latest/routine-wind-down-960.webp 960w, images/luna-latest/routine-wind-down.webp 1600w" sizes="(max-width: 900px) 84vw, 42vw" width="1600" height="1067" alt="Settling into bed beside LunaWake" loading="lazy" decoding="async"></div>
+                    <div class="ritual-media ritual-wind-scene" data-feature-wind><img class="ritual-wind-img" src="images/luna-latest/routine-wind-down.webp" srcset="images/luna-latest/routine-wind-down-960.webp 960w, images/luna-latest/routine-wind-down.webp 1600w" sizes="(max-width: 900px) 84vw, 42vw" width="1600" height="1067" alt="Settling into bed beside Lunawake" loading="lazy" decoding="async"></div>
                     <figcaption><span>03 · Wind-Down Speaker</span><strong>Your own music, then quiet.</strong><small>Play your music, a podcast, anything over Bluetooth, or built-in sounds. It eases down as you drift off and turns off once you’re asleep.</small></figcaption>
                 </figure>
                 <figure class="ritual-card">
@@ -1377,7 +1552,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                         <h2>Tested against the sleep lab’s reference.</h2>
                     </div>
                     <div>
-                        <p class="lead">Polysomnography (PSG) is how hospital sleep labs score a night, with a night of wires. LunaWake sat on the nightstand right beside it.</p>
+                        <p class="lead">Polysomnography (PSG) is how hospital sleep labs score a night, with a night of wires. Lunawake sat on the nightstand right beside it.</p>
                     </div>
                 </div>
 
@@ -1395,19 +1570,19 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                             <span class="lab-tag">Breathing rate · one example night</span>
                             <div class="psg-stat">
                                 <b>91<i>%</i></b>
-                                <span>of this night, LunaWake stayed within <strong>3 breaths/min</strong> of the lab’s chest belt, usually within a single breath.</span>
+                                <span>of this night, Lunawake stayed within <strong>3 breaths/min</strong> of the lab’s chest belt, usually within a single breath.</span>
                             </div>
                         </div>
-                        <p class="meta" style="justify-self:end;">One line is the lab’s chest belt. The other is LunaWake, from the nightstand.</p>
+                        <p class="meta" style="justify-self:end;">One line is the lab’s chest belt. The other is Lunawake, from the nightstand.</p>
                     </div>
 
                     <figure class="ceramic-slab psg-plate" data-psg-plate>
                         <div class="psg-desktop">
                             <div class="psg-axis"><img src="https://artifacts.lunawake.ai/ks/charts/br-alignment-night-a-axis.svg" width="66" height="546" alt="Respiration rate axis" loading="lazy" decoding="async"></div>
-                            <div class="psg-plot"><img src="https://artifacts.lunawake.ai/ks/charts/br-alignment-night-a.svg" width="1054" height="546" alt="Full-night PSG respiratory belt and LunaWake alignment chart" loading="lazy" decoding="async"></div>
+                            <div class="psg-plot"><img src="https://artifacts.lunawake.ai/ks/charts/br-alignment-night-a.svg" width="1054" height="546" alt="Full-night PSG respiratory belt and Lunawake alignment chart" loading="lazy" decoding="async"></div>
                         </div>
-                        <img class="psg-mobile" src="https://artifacts.lunawake.ai/ks/charts/br-alignment-night-a-m.svg" width="640" height="612" alt="Full-night PSG respiratory belt and LunaWake alignment chart" loading="lazy" decoding="async">
-                        <figcaption>Single-night signal comparison (1 participant · valid paired windows only; gaps reflect excluded high-movement periods) · Not a diagnostic measurement. Early exploratory result; wider validation is still ongoing. LunaWake is a wellness product, not a medical device.</figcaption>
+                        <img class="psg-mobile" src="https://artifacts.lunawake.ai/ks/charts/br-alignment-night-a-m.svg" width="640" height="612" alt="Full-night PSG respiratory belt and Lunawake alignment chart" loading="lazy" decoding="async">
+                        <figcaption>Single-night signal comparison (1 participant · valid paired windows only; gaps reflect excluded high-movement periods) · Not a diagnostic measurement. Early exploratory result; wider validation is still ongoing. Lunawake is a wellness product, not a medical device.</figcaption>
                     </figure>
 
                     <div class="accuracy-jump">
@@ -1419,7 +1594,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
             <!-- 4C · Hardware Privacy Switch (Numbered Ledger) -->
             <div class="hw-bleed" id="hardware">
                 <div class="hw-bleed-media">
-                    <img src="images/luna-latest/device-four-in-one-control.webp" width="1600" height="1067" alt="A finger touching the top of a warmly lit LunaWake device" loading="lazy" decoding="async">
+                    <img src="images/luna-latest/device-four-in-one-control.webp" width="1600" height="1067" alt="A finger touching the top of a warmly lit Lunawake device" loading="lazy" decoding="async">
                 </div>
                 <div class="hw-bleed-copy">
                     <p class="eyebrow">The object in the room</p>
@@ -1454,7 +1629,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
             <!-- 4D · Works with Apple Health (Moved here as Section A proof) -->
             <div class="shell health-band">
                 <div class="health-grid">
-                    <div class="health-visual" data-health-vis aria-label="Apple Health imports sleep history into LunaWake">
+                    <div class="health-visual" data-health-vis aria-label="Apple Health imports sleep history into Lunawake">
                         <div class="ios-node">
                             <div class="ios-icon ios-icon--apple" aria-hidden="true">
                                 <svg viewBox="0 0 40 40">
@@ -1483,12 +1658,12 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                             <div class="ios-icon ios-icon--luna" aria-hidden="true">
                                 <img src="images/luna-latest/lunawake-app-icon.png" loading="lazy" decoding="async" alt="" width="180" height="180">
                             </div>
-                            <span>LunaWake</span>
+                            <span>Lunawake</span>
                         </div>
                     </div>
                     <div class="health-copy">
                         <p class="eyebrow">Works with Apple Health</p>
-                        <h3>Keep your watch for the day. Let LunaWake take the night.</h3>
+                        <h3>Keep your watch for the day. Let Lunawake take the night.</h3>
                         <div class="health-dn">
                             <div class="health-dn-col">
                                 <strong>Day</strong>
@@ -1497,7 +1672,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                             </div>
                             <div class="health-dn-col health-dn-col--night">
                                 <strong>Night</strong>
-                                <small>LunaWake</small>
+                                <small>Lunawake</small>
                                 <p>Your whole night with nothing on you, plus light and sound that follow your sleep.</p>
                             </div>
                         </div>
@@ -1506,7 +1681,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
 
                 <!-- 4E · Section A Conversion Bar -->
                 <div class="conv-band conv-band--pad">
-                    <h3>Four devices. One LunaWake. Nothing to wear.</h3>
+                    <h3>Four devices. One Lunawake. Nothing to wear.</h3>
                     <p class="conv-sub">Free eye mask when you reserve by Jan&nbsp;5. See Super Early Bird pricing on the next page.</p>
                     <a class="btn btn--dark" href="https://reserve.hellolunawake.com/" target="_blank" rel="noopener noreferrer">Reserve for $9 <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a>
                     <p class="meta">Refundable anytime · Locks Kickstarter launch access</p>
@@ -1547,7 +1722,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                         </ol>
                     </div>
                     <figure class="coach-opener-media">
-                        <img src="images/luna-latest/morning-stretch.webp" width="1600" height="1067" alt="Waking up rested in warm morning light beside LunaWake on the nightstand" loading="lazy" decoding="async">
+                        <img src="images/luna-latest/morning-stretch.webp" width="1600" height="1067" alt="Waking up rested in warm morning light beside Lunawake on the nightstand" loading="lazy" decoding="async">
                     </figure>
                 </div>
 
@@ -1617,7 +1792,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
 
                     <div class="night-foot">
                         <p class="meta">Illustrative app preview. Sleep stages are estimates, not a medical diagnosis. Averages reflect valid readings during detected sleep.</p>
-                        <a class="link" href="privacy.html">What LunaWake records <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a>
+                        <a class="link" href="privacy.html">What Lunawake records <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a>
                     </div>
                 </div>
 
@@ -1631,7 +1806,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                         </div>
                         <details class="ask-more">
                             <summary>How Ask Luna credits work · $0 / month</summary>
-                            <p><strong>$0 / month.</strong> Buy once. Device features, sleep tracking, Rhythm Check, sleep reports, and Read-Only MCP access stay free for good. Ask Luna, your on-demand AI sleep coach, uses credits only when you ask: every LunaWake includes a generous amount of non-expiring AI coaching credits. No subscription.</p>
+                            <p><strong>No subscription, and no hidden fees.</strong> You pay $0 a month, for good, for everything the device does, sleep tracking, Rhythm Check and your daily Morning Read. Credits are used only when you Ask Luna, our sleep coach, a question — 10,000 come with your Lunawake and never expire (about a year of normal use), with more available in the app.</p>
                         </details>
                     </div>
                     <div class="ceramic-slab ask-card" data-chat-tabs>
@@ -1674,8 +1849,8 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
 
                 <!-- 5C · Section C Conversion Bar -->
                 <div class="conv-band">
-                    <h3>Your sleep coach, Luna, comes with every LunaWake.</h3>
-                    <p class="conv-sub">Rhythm Check, sleep reports, and device features are free for good. Ask Luna includes non-expiring coaching credits with $0/month subscription.</p>
+                    <h3>Your sleep coach, Luna, comes with every Lunawake.</h3>
+                    <p class="conv-sub">Rhythm Check, Morning Read, sleep tracking, and device features are free for good. 10,000 Ask Luna credits included (never expire), $0/month subscription.</p>
                     <a class="btn btn--dark" href="https://reserve.hellolunawake.com/" target="_blank" rel="noopener noreferrer">Reserve for $9 <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a>
                     <p class="meta">Refundable anytime · Free eye mask when you reserve by Jan&nbsp;5</p>
                 </div>
@@ -1689,7 +1864,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                     <div class="pattern-copy">
                         <p class="eyebrow">Sleep Pattern</p>
                         <h2 id="pattern-heading">Meet your sleep pattern.</h2>
-                        <p class="lead">Sync Apple Health or answer a few quick questions in the app for a day-one match, then let 7 to 14 nights with LunaWake refine it.</p>
+                        <p class="lead">Sync Apple Health or answer a few quick questions in the app for a day-one match, then let 7 to 14 nights with Lunawake refine it.</p>
                         <div class="pattern-index" role="group" aria-label="Choose a sleep pattern" data-pattern-pills>
                             <button type="button" data-p="0" aria-pressed="true">Owl</button>
                             <button type="button" data-p="1" aria-pressed="false">Lark</button>
@@ -1718,7 +1893,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                         </ul>
                         <div class="pattern-bottom">
                             <div>
-                                <span class="p-lbl">Where LunaWake starts</span>
+                                <span class="p-lbl">Where Lunawake starts</span>
                                 <span class="p-act" data-p-action>A steady dawn</span>
                                 <span data-p-start>A steady wake time, with light that builds before your alarm.</span>
                             </div>
@@ -1731,7 +1906,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                             <span class="nx-art" data-p-mask-art role="img" aria-label="Owl Night Explorer eye mask in Deep Blue"></span>
                             <div>
                                 <span class="pattern-mask-eyebrow" data-p-mask-title>Your Owl mask · Deep Blue</span>
-                                <p class="pattern-mask-copy">Free with your LunaWake when you reserve by Jan&nbsp;5.</p>
+                                <p class="pattern-mask-copy">Free with your Lunawake when you reserve by Jan&nbsp;5.</p>
                                 <a class="link pattern-mask-link" href="https://reserve.hellolunawake.com/" target="_blank" rel="noopener noreferrer">Reserve for $9 <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7h9M8 3.5L11.5 7 8 10.5"/></svg></a>
                             </div>
                         </div>
@@ -1808,10 +1983,10 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                             </div>
                             <svg class="town-plus" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg>
                         </summary>
-                        <p>Family, a partner, or a far-away friend with LunaWake can move in nearby. You watch over one another’s nights, quietly, from your own beds.</p>
+                        <p>Family, a partner, or a far-away friend with Lunawake can move in nearby. You watch over one another’s nights, quietly, from your own beds.</p>
                     </details>
                 </div>
-                <p class="town-app-note">Discover your sleep animal in the Luna app before your LunaWake arrives.</p>
+                <p class="town-app-note">Discover your sleep animal in the Luna app before your Lunawake arrives.</p>
                 <div class="town-close">
                     <b>No scores. No streaks. Just a street where someone always gets it.</b>
                     <span>Write at night; a letter comes back by morning. Luna gives the guidance; your neighbor keeps you company.</span>
@@ -1825,8 +2000,8 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                 <div class="finish-copy">
                     <p class="eyebrow">Choose your finish</p>
                     <h2 id="finishes-heading">A quieter kind of color.</h2>
-                    <p class="lead">Three finishes, one LunaWake. Select a finish to see it up close.</p>
-                    <div class="swatches" role="group" aria-label="Choose a LunaWake finish">
+                    <p class="lead">Three finishes, one Lunawake. Select a finish to see it up close.</p>
+                    <div class="swatches" role="group" aria-label="Choose a Lunawake finish">
                         <button type="button" class="swatch-btn" data-finish="sandstone" aria-pressed="false" aria-label="Sandstone (Warm Oat)"><span style="background:#D8CEC0"></span></button>
                         <button type="button" class="swatch-btn" data-finish="moonstone" aria-pressed="true" aria-label="Moonstone (Grey)"><span style="background:#C2C1BE"></span></button>
                         <button type="button" class="swatch-btn" data-finish="midnight" aria-pressed="false" aria-label="Midnight (Charcoal)"><span style="background:#2A2827"></span></button>
@@ -1837,11 +2012,11 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                     </div>
                     <div class="finish-actions">
                         <a class="btn btn--dark" href="https://reserve.hellolunawake.com/" target="_blank" rel="noopener noreferrer">Reserve for $9 <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a>
-                        <span class="meta">Free eye mask when you reserve by Jan&nbsp;5 · First US/CA batch ships late&nbsp;Feb (others Mar&nbsp;2027)</span>
+                        <span class="meta">Free eye mask when you reserve by Jan&nbsp;5 · Warehouse stocked late&nbsp;Feb · US delivers late&nbsp;Mar–early&nbsp;Apr (others Apr&nbsp;2027)</span>
                     </div>
                 </div>
                 <figure class="finish-stage">
-                    <img data-finish-img src="images/luna-latest/by001-render-moonstone-full-body-light-sweep.webp" width="1254" height="1254" alt="LunaWake in Moonstone finish" loading="lazy" decoding="async">
+                    <img data-finish-img src="images/luna-latest/by001-render-moonstone-full-body-light-sweep.webp" width="1254" height="1254" alt="Lunawake in Moonstone finish" loading="lazy" decoding="async">
                 </figure>
             </div>
         </section>
@@ -1861,7 +2036,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                         <span class="btn btn--amber">Read the science <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></span>
                     </div>
                     <div class="sci-door-media">
-                        <img src="images/luna-latest/lab-bedside.webp" width="1440" height="1165" alt="LunaWake glowing softly on a bedside table beside a pillow in a dark bedroom" loading="lazy" decoding="async">
+                        <img src="images/luna-latest/lab-bedside.webp" width="1440" height="1165" alt="Lunawake glowing softly on a bedside table beside a pillow in a dark bedroom" loading="lazy" decoding="async">
                     </div>
                 </a>
             </div>
@@ -1873,23 +2048,103 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                 <div>
                     <p class="eyebrow">Questions, answered</p>
                     <h2 id="faq-heading">Start with the important ones.</h2>
-                    <p class="lead" style="margin-top:16px;">Clarity matters. Here is what LunaWake is designed to do, and where we are still learning.</p>
+                    <p class="lead" style="margin-top:16px;">Clarity matters. Here is what Lunawake is designed to do, how it works beside your bed, and where the line is.</p>
                 </div>
-                <div class="faq-list">
-                    <details open><summary>Do I need to wear anything?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><p>No. LunaWake is a bedside system, with no ring, watch, or sensor on your body.</p></details>
-                    <details><summary>Is LunaWake just a speaker?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><p>It’s more than a speaker. LunaWake brings four devices into one: a contactless sleep tracker, an adaptive light, a wind-down speaker, and a sunrise alarm, paired with an AI sleep coach.</p></details>
-                    <details><summary>Is Rhythm Check just a script?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><p>No. What you hear depends on your own sleep and where your rhythm is today.</p></details>
-                    <details><summary>Does LunaWake use a camera?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><p>No. LunaWake has no camera. Its radar senses motion such as breathing and movement, never images. The microphone is used only for passive room sound and snore detection, with no speech recognition and no voice assistant. Flip the physical privacy switch and the radar and microphone stop sensing at the hardware level.</p></details>
-                    <details><summary>What does it measure?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><p>Sleep stages, movement, breathing, and snoring, plus room temperature, humidity and light. The device turns these into sleep data locally. After each night, the record is encrypted and uploaded to create your sleep stages, morning read, and trends. It is not a medical diagnostic system.</p></details>
-                    <details><summary>Does LunaWake work offline?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><p>For the essentials, yes, after a one-time Wi-Fi setup. Alarms, light, sound, and overnight recording keep running on the device, and records upload once you are back online. Sleep reports, Luna, and updates need a connection. LunaWake has no battery, so after a power cut it needs to reconnect to recover the time and your alarm. For an important morning, set a backup alarm.</p></details>
-                    <details><summary>Is it a medical device?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><p>No. LunaWake is a consumer wellness product. It does not diagnose, treat, or prevent any condition. Side-by-side comparison with PSG, at a university sleep lab and a hospital sleep-medicine center, is ongoing, with 100+ lab nights so far.</p></details>
-                    <details><summary>Why does LunaWake cost what it costs?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><p>It’s a contactless sleep tracker, an adaptive light, a wind-down speaker, and a sunrise alarm in one bedside object, with an AI sleep coach on top. It is a one-time purchase, and device features and your sleep data don’t need a subscription.</p></details>
-                    <details><summary>Is there a subscription?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><p>No ($0 / month). There are no monthly or annual fees, and nothing you own gets locked. Everything that runs on your device and your own sleep data (including sleep reports, sleep stages, Sleep Pattern, Rhythm Check, and trends) is free for good, and you can connect your data to the AI assistant you already use through read-only MCP. Ask Luna uses credits only when you ask. Every LunaWake comes with a generous amount of non-expiring AI coaching credits. Credit purchases are not available yet; if you run low, your device, data, and reports keep working exactly the same, and you can reach out to <a href="mailto:support@lunawake.ai">support@lunawake.ai</a>. We may offer optional coaching bundles later for heavy users, but your device and your data will never require a subscription.</p></details>
-                    <details><summary>Is my data mine?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><p>Yes. Your sleep data belongs to you. We don’t sell it, use it for advertising, or use it to train AI models. You can ask for an export or deletion at any time by emailing <a href="mailto:support@lunawake.ai">support@lunawake.ai</a>. In-app export and deletion are in development.</p></details>
-                    <details><summary>Can I use the Luna App without the device?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><p>Yes. You can start with the sleep data you already have in Apple Health, so Luna can coach you from day one. LunaWake on the nightstand adds what no wearable can: your whole night with nothing on you, light and sound that follow your sleep, and Rhythm Check.</p></details>
-                    <details><summary>Will it wake my partner?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><p>Light and sound are shared in the room, like any bedside clock. The wake-up is a slow warm sunrise with sound starting low. In a shared bed, the radar tracks the sleeper closest to the device. You can also turn the alarm off and use LunaWake just for wind-down and sleep tracking.</p></details>
-                    <details><summary>Can it help with insomnia or sleep apnea?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><p>LunaWake is a wellness product, not a medical device. It doesn’t diagnose or treat any condition, and your doctor’s guidance comes first. What it does is take care of your room: light, sound, a dark night, and a gentle wake.</p></details>
-                    <details><summary>When can I get one?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><p>LunaWake launches on Kickstarter on February 16, 2027. Because we have already entered mass production, our first US and Canada batch starts shipping late February 2027 (some early backers will receive theirs while the campaign is live; other regions follow in March 2027). <a href="https://reserve.hellolunawake.com/" target="_blank" rel="noopener noreferrer">Reserve for $9</a> today to lock Super Early Bird access on Kickstarter (refundable anytime), plus a free Night Explorer eye mask when you reserve by Jan&nbsp;5.</p></details>
+                <div>
+                    <div class="faq-list">
+                    <details open><summary>Is Lunawake a speaker? Or a sleep tracker?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><p>We started with one goal: a sleep tracker that lets you truly rest. No watch, no ring, nothing on you. So Lunawake began as a contactless sleep tracker that reads your night accurately from the bedside.</p>
+        <p>The more we studied sleep, the more we saw that accurate, real-time data could do much more than score your night:</p>
+        <ul class="faq-bullets">
+          <li><strong>Your room follows your sleep.</strong> The light and the sound playing from Lunawake dim as you drift off, and fade to off once you’re asleep.</li>
+          <li><strong>You wake up gently.</strong> A sunrise glow and a soft alarm wake you at a lighter moment in your sleep.</li>
+          <li><strong>You find your rhythm.</strong> Night after night, your data shows your natural ups and downs. Luna, our sleep coach, turns them into suggestions you can actually do, to help steady your days and nights.</li>
+        </ul>
+        <p>That’s why we call Lunawake a sleep tracker, plus a lot more. Small steps that fit your life, kept up over time. We believe that’s how you start feeling better, day and night.</p></div></details>
+                    <details><summary>I already wear an Apple Watch or Oura. Why would I need this?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><p>Your watch manages your day. Lunawake takes care of the night. Put your watch on the charger at bedtime, so it’s full for tomorrow, and sleep with nothing on your wrist while Lunawake tracks your night. Your watch data comes in through Apple Health, so Luna, our sleep coach, sees your whole day and night, and looks after your rhythm around the clock.</p></div></details>
+                    <details><summary>How accurate is Lunawake’s sleep tracking?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><p>We test Lunawake night by night against hospital sleep studies (PSG), the clinical standard that wearables themselves are measured against. Its sleep model learned from more than 30,000 hours of sleep data, and we’ve compared it with PSG over more than 100 lab nights at 2 institutions. In those side-by-side nights, 91% of its breathing-rate readings were within 3 breaths per minute of PSG. And because our sleep research keeps going, Lunawake keeps getting more precise through software updates, on the device you already own.</p></div></details>
+                    <details><summary>Can Lunawake tell if I’m awake in bed, or just lying still?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><p>Yes. Lunawake knows you’re there by your breathing, so reading or scrolling without moving won’t make it think the room is empty. To decide you’ve fallen asleep, it waits for your breathing to settle into a steady rhythm and your body to stop shifting. A few quiet minutes with your eyes closed don’t count as sleep. And whenever you press the round button, what you choose wins.</p></div></details>
+                    <details><summary>Is it safe to have radar next to my bed all night?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><p>Yes. Lunawake’s 60 GHz radar transmits about 10 milliwatts, roughly 1/20 of a phone and about a tenth of a home Wi&#8209;Fi router. Every Lunawake ships FCC certified and CE marked. At a typical bedside distance, it’s estimated at more than 4,000 times below the FCC and EU safety limits for continuous, all-day exposure.</p></div></details>
+                    <details><summary>Does it have a camera? Does it record me? Can I turn sensing off?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><p>Lunawake was made to sleep beside you, so privacy is built into the hardware.</p>
+        <ul class="faq-bullets">
+          <li><strong>Camera:</strong> none. Lunawake can’t see you, and never will.</li>
+          <li><strong>Radar:</strong> picks up movement and breathing as signals. It has no lens, so it can’t see your face or form an image of you or your room.</li>
+          <li><strong>Microphone:</strong> checks how noisy your room is and whether you’re snoring. Both are worked out on the device as they happen. Lunawake keeps only the result, like the times you snored, and never saves the sound itself. It doesn’t recognize speech, there’s no voice assistant, and it isn’t waiting for a wake word.</li>
+          <li><strong>Privacy Switch:</strong> on top of the device. Slide it down and the radar and microphone stop at the hardware level. No app or update can turn them back on. Only you can, by sliding it back up.</li>
+          <li><strong>Your data:</strong> raw radar signals never leave the device, and each night’s results are encrypted before upload. We never sell your data, use it for ads, or use it to train AI models. Export or delete it anytime.</li>
+        </ul></div></details>
+                    <details><summary>How is Lunawake different from the sleep score my tracker gives me?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><p>A typical tracker gives you a sleep score the morning after.</p>
+        <p>Lunawake tracks your sleep and works through the night, so you can sleep without a worry. The light and sound playing from Lunawake respond to your sleep: they dim as you drift off, fade to off once you’re asleep, and a sunrise wakes you at a lighter moment.</p>
+        <p>Then Luna, our sleep coach, gives you practical suggestions to act on, so you feel more rested going forward. A Morning Read might say: “You fell asleep about 40 minutes later on nights you were on your phone after 11. Tonight, try putting it down when your Sleep Window opens at 10:50.”</p>
+        <p>Or: “Your wake-up time drifted by 50 minutes this week. Tomorrow, try getting up within 30 minutes of your usual time, even after a late night.”</p>
+        <p>Or: “Your second wind hit around 10 PM three nights in a row. Try dimming the room at 9:45.” (Examples.)</p>
+        <p>You’ll still see your numbers, for reference. What matters is how you feel tomorrow.</p></div></details>
+                    <details><summary>What does Lunawake track?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><ul class="faq-bullets">
+          <li><strong>Sleep timing:</strong> when you actually fall asleep and wake up. Over time this sets your Sleep Window, the time sleep comes easiest for you.</li>
+          <li><strong>Sleep stages:</strong> light, deep and REM. How well you slept, beyond how long.</li>
+          <li><strong>Breathing rate:</strong> one of the steadiest signs of how calm your night was. A shift often follows a late workout, a drink or a stressful day.</li>
+          <li><strong>Resting heart rate:</strong> measured in the calmest part of your night. A rising trend can mean your body wants more recovery.</li>
+          <li><strong>Body movement:</strong> restless or settled. Together with your breathing, it shows Lunawake when you’re drifting off: you shift less, and your breathing slows and settles. So the light and sound dim with you, then fade to off once you’re asleep. The next morning, Lunawake wakes you gently at a lighter moment.</li>
+          <li><strong>Snoring:</strong> when and for how long you snored. It’s picked up on the device as it happens, and only the timing is kept, never the sound.</li>
+          <li><strong>HRV:</strong> not measured by the device. If you wear an Apple Watch, your HRV comes in through Apple Health.</li>
+        </ul>
+        <p>Luna, our sleep coach, reads all of it together and turns it into one practical step for you.</p></div></details>
+                    <details><summary>What does “rhythm” actually mean? Why does it matter?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><p><strong>What it is.</strong> Your energy isn’t flat all day. It rises and falls in a pattern that repeats, day after day. Lunawake reads it in six stages: Awakening, Peak, Dip, Rebound, Sleep Window and Sleep. That pattern is your rhythm, and everyone has one.</p>
+        <p><strong>What off rhythm feels like.</strong> The heavy head at 3 PM. Being wide awake at 10 PM when you meant to wind down. Waking up groggy after a full eight hours.</p>
+        <p><strong>Why it matters.</strong> When you know where you are, you can work with it:</p>
+        <ul class="faq-bullets">
+          <li>Put your hardest work in your Peak.</li>
+          <li>Save easy tasks for the Dip, instead of fighting it with another coffee.</li>
+          <li>Dim the room during your Rebound, so the second wind doesn’t keep you up.</li>
+          <li>Go to bed when your Sleep Window opens, when sleep comes easiest.</li>
+        </ul>
+        <p>Do that day after day and things just get easier. You’ve always had a rhythm. Now we can sense it.</p></div></details>
+                    <details><summary>How does Lunawake help my rhythm?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><p>In three ways. It tells you where you are right now, so you can adjust in the moment. It reminds you when your Sleep Window opens, the most important time of day for your rhythm. And it wakes you at a lighter moment, so your morning starts on rhythm.</p></div></details>
+                    <details><summary>Does Rhythm Check actually know my body, or is it a script?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><p>It reads your own pattern: when you actually fell asleep and woke up, how long you slept, and how your days usually run. It’s an estimate, and it gets sharper over your first 7 to 14 nights.</p></div></details>
+                    <details><summary>What would Lunawake do for someone like me?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><p class="faq-persona-intro">Pick the one that sounds most like you:</p>
+        <div class="faq-personas">
+          <details class="faq-persona" open>
+            <summary><span>You’re busy, and your body gets whatever’s left</span><svg class="faq-persona-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.2L6 7.8l3.5-3.6"/></svg></summary>
+            <p>Meetings back to back, lunch at your desk, and you only notice you’re running on empty when it’s too late. Lunawake lets you check in with yourself in seconds. Before a big afternoon, Ask Luna on your phone: “How’s my energy right now?” Luna, our sleep coach, estimates it from your sleep and your usual pattern: “You’re heading into your Dip. Do the review now and save the hard decision for after 4.” At home, press and hold Rhythm Check for 2 seconds. Knowing when you’re sharp means your best hours go where they count, and the slumps stop catching you off guard.</p>
+          </details>
+          <details class="faq-persona">
+            <summary><span>You don’t really have sleep problems</span><svg class="faq-persona-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.2L6 7.8l3.5-3.6"/></svg></summary>
+            <p>You sleep fine, mostly. You’d just like evenings and mornings to take less effort. Lunawake is the bedside that handles the small things: your playlist plays from Lunawake and fades to off once you’re asleep, the light dims on its own, no lamp to reach for, no timer to set. Mornings start with a sunrise instead of a blaring alarm, at a lighter moment in your sleep. And on the off days everyone has, you’ll know why, and what to try.</p>
+          </details>
+          <details class="faq-persona">
+            <summary><span>You stay up late, but have to be up early</span><svg class="faq-persona-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.2L6 7.8l3.5-3.6"/></svg></summary>
+            <p>Your energy comes alive at 10 PM, and your alarm doesn’t care. Lunawake helps you wake up more rested. Rhythm Check tells you when that late burst is your Rebound, so you dim the room instead of starting something new. A bedtime reminder lets you know when your Sleep Window opens. In the morning, the sunrise starts before your alarm and Lunawake wakes you at a lighter moment, so the early start feels less like a jolt. Luna helps you move your wind-down earlier, a little at a time.</p>
+          </details>
+          <details class="faq-persona">
+            <summary><span>Some nights, you just don’t sleep well</span><svg class="faq-persona-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.2L6 7.8l3.5-3.6"/></svg></summary>
+            <p>You lie awake, check the time, and count the hours left. Lunawake makes those nights easier. Play something calming from Lunawake, and it fades to off once you’re asleep. Wake up at 3 AM and a low light shows the way, no bright lamp, no phone. Ask Luna, even then, for one small step based on CBT-I methods. And in the morning, no bad grade. Just one thing to try tonight.</p>
+          </details>
+        </div>
+        <p class="faq-persona-foot">Which sleep animal are you? Find out in the app on day one.</p></div></details>
+                    <details><summary>What does “grounded in CBT-I” mean? Can Lunawake help with insomnia or sleep apnea?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><p>CBT-I is the approach major sleep medicine guidelines recommend first. It’s backed by decades of clinical research, and it works through everyday habits, not pills. Luna, our sleep coach, builds its suggestions on CBT-I’s core methods: a steady wake-up time, a Sleep Window that fits the sleep you actually get, and a real wind-down. Lunawake makes them easy to keep, night after night. It’s coaching for better habits, not medical treatment: Lunawake doesn’t diagnose or treat insomnia, sleep apnea or any other condition. If you’re worried about your sleep, talk to your doctor. (<a href="#faq-sources">See Sources below</a>.)</p></div></details>
+                    <details><summary>I share a bed. Will it track the right person, and wake my partner?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><p><strong>Who it tracks.</strong> Lunawake tracks the sleeper closest to the device, calibrated for 50–100 cm from that sleeper. Put it on your side of the bed, facing your chest.</p>
+        <p><strong>Your partner’s sleep.</strong> Light and sound are shared by the room, so Lunawake is designed to stay gentle. At night, they fade to off once you’re asleep. In the morning, Lunawake wakes you gently by design: the sunrise starts as a faint glow and brightens slowly, and the alarm starts quietly, so you wake up gradually, without a jolt for either of you. There’s nothing to set up. Once you’re up, press the round button on the base to stop it.</p>
+        <p>Still worried about disturbing your partner? Turn the alarm off and use tracking only.</p></div></details>
+                    <details><summary>We both want to use Lunawake. How does that work?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><p>Get one for each side, like a pair of speakers. Each Lunawake tracks the person sleeping closest to it, so you each get your own night, your own rhythm and your own coaching. Then meet up in Sleep Town in the app, where you each become your sleep animal, with your own home, and look out for each other.</p></div></details>
+                    <details><summary>Why does Lunawake cost what it costs?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><p>Lunawake is four bedside devices in one, plus Luna, our sleep coach, for one price with no subscription. One device to buy, set up and keep on your nightstand.</p></div></details>
+                    <details><summary>Is there a subscription? What are credits, and what if I run out?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><p>No subscription, and no hidden fees. You pay $0 a month, for good, for everything the device does, sleep tracking, Rhythm Check and your daily Morning Read.</p>
+        <p><strong>Credits</strong> are used only when you Ask Luna, our sleep coach, a question. 10,000 come with your Lunawake and never expire. That’s about a year of normal use<button type="button" class="faq-qmark" aria-label="What does about a year mean?" aria-expanded="false" data-faq-tip-btn>?</button></p>
+        <div class="faq-tip" hidden data-faq-tip>Each question uses credits based on how much Luna has to work through. A quick check-in uses a few, a deep look at your past month uses more. So how long 10,000 credits last depends on how you use Luna.</div>
+        <p><strong>If you run out,</strong> more are available in the app. You only buy them if you want to, and nothing else stops working.</p></div></details>
+                    <details><summary>Is Lunawake real? When and where does it ship?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><p>Yes. Lunawake is already in mass production. By late Feb 2027, while the campaign is still running, our warehouse will be stocked and ready for the final steps before delivery. We expect to deliver to backers in the US from late March to early April 2027, and to Canada, the UK, the EU, Australia and Hong Kong from April 2027.</p></div></details>
+                    <details><summary>Does it work with Android?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><p>Yes. The Lunawake app works on both iPhone and Android, and every order ships on the schedule announced on Kickstarter, whichever phone you use.</p></div></details>
+                    <details><summary>What about warranty and returns?<svg class="faq-plus" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10"/></svg></summary><div class="faq-body"><p>Every Lunawake comes with a 1-year limited warranty. If it arrives damaged or something goes wrong with the hardware, contact us and we’ll repair or replace it. We also honor every return right your local consumer laws give you. Questions anytime: a real person answers at <a href="mailto:support@lunawake.ai">support@lunawake.ai</a>.</p></div></details>
+                    </div>
+
+  <div class="faq-sources" id="faq-sources">
+    <p class="faq-sources-title">Sources &amp; disclaimer</p>
+    <ol class="faq-sources-list">
+      <li>Qaseem A, et al. Management of Chronic Insomnia Disorder in Adults: A Clinical Practice Guideline From the American College of Physicians. <em>Annals of Internal Medicine</em>, 2016;165(2):125–133.</li>
+      <li>Edinger JD, et al. Behavioral and psychological treatments for chronic insomnia disorder in adults: an American Academy of Sleep Medicine clinical practice guideline. <em>Journal of Clinical Sleep Medicine</em>, 2021;17(2):255–262.</li>
+      <li>Trauer JM, et al. Cognitive Behavioral Therapy for Chronic Insomnia: A Systematic Review and Meta-analysis. <em>Annals of Internal Medicine</em>, 2015. Average results across 20 clinical trials of CBT-I. These studies did not test Lunawake.</li>
+    </ol>
+    <p class="faq-sources-disc">Lunawake is a wellness product, not a medical device. It is not intended to diagnose, treat, cure, or prevent any disease. Individual results vary.</p>
+  </div>
+
                 </div>
             </div>
         </section>
@@ -1909,13 +2164,13 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                         <p>Order on Kickstarter with the same email. Your $9 deposit is refunded separately after the campaign.</p>
                     </li>
                     <li>
-                        <span>03 · Late Feb</span>
-                        <p>First US/CA batch ships late Feb 2027 (others Mar 2027). Change your mind anytime for a full $9 refund.</p>
+                        <span>03 · Late Mar–Apr</span>
+                        <p>Warehouse stocked late Feb 2027. US delivers late Mar–early Apr 2027 (CA, UK, EU, AU, HK in April 2027). Change your mind anytime for a full $9 refund.</p>
                     </li>
                 </ol>
                 <a class="btn btn--dark" href="https://reserve.hellolunawake.com/" target="_blank" rel="noopener noreferrer">Reserve for $9 <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a>
                 <p class="meta">Refundable anytime · Free eye mask when you reserve by Jan&nbsp;5</p>
-                <p class="meta" style="margin-top:6px;">Already in mass production. Kickstarter Feb&nbsp;16 · First US/CA batch ships late&nbsp;Feb (some early backers receive theirs during the campaign).</p>
+                <p class="meta" style="margin-top:6px;">Already in mass production · Warehouse stocked late&nbsp;Feb 2027 · US delivers late&nbsp;Mar–early&nbsp;Apr 2027 · CA, UK, EU, AU, HK in April&nbsp;2027.</p>
             </div>
         </section>
     </main>
@@ -1937,9 +2192,9 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                     <a href="https://artifacts.lunawake.ai/mcp.md" target="_blank" rel="noopener noreferrer">Agent MCP <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a>
                 </nav>
             </div>
-            <p class="footer-disclaimer">LunaWake is a general wellness product, not a medical device. It is not intended to diagnose, treat, cure, or prevent any disease. Sleep-lab comparisons are ongoing algorithm research, not clinical trials. Our sleep education is informed by published CBT-I (Cognitive Behavioral Therapy for Insomnia) research and is not clinical therapy. Features shown reflect current development and may evolve prior to shipping.</p>
+            <p class="footer-disclaimer">Lunawake is a general wellness product, not a medical device. It is not intended to diagnose, treat, cure, or prevent any disease. Sleep-lab comparisons are ongoing algorithm research, not clinical trials. Our sleep education is informed by published CBT-I (Cognitive Behavioral Therapy for Insomnia) research and is not clinical therapy. Features shown reflect current development and may evolve prior to shipping.</p>
             <div class="footer-bottom lw2-footer-bottom">
-                <span>© <span data-year>2026</span> LunaWake</span>
+                <span>© <span data-year>2026</span> Lunawake</span>
                 <a href="https://www.instagram.com/lunawake.ai/" target="_blank" rel="noopener noreferrer">Instagram <svg class="ico ico-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 10L10 4M5 4h5v5"/></svg></a>
             </div>
         </div>
@@ -2194,7 +2449,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
                 { name: 'Dip', clock: '2:40 PM', pos: 41, color: '#9E978E', cue: 'Skip the late coffee. A 10-minute walk lifts it cleanly.' },
                 { name: 'Rebound', clock: '10:12 PM', pos: 56, color: '#D4A87C', cue: 'Dim the room now so you catch your 11:05\u00A0PM sleep window.' },
                 { name: 'Sleep window', clock: '11:05 PM', pos: 67, color: '#C67D47', cue: 'Start wind-down light and sound now before the window slips.' },
-                { name: 'Sleep', clock: '3:00 AM', pos: 86, color: '#4A5489', cue: 'Stay off bright screens. LunaWake keeps the room quiet.' }
+                { name: 'Sleep', clock: '3:00 AM', pos: 86, color: '#4A5489', cue: 'Stay off bright screens. Lunawake keeps the room quiet.' }
             ];
             let cur = 3, holdTimer = null;
             const hits = Array.from(bct.querySelectorAll('[data-bct-idx]'));
@@ -2632,7 +2887,7 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
             document.querySelectorAll('[data-finish]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
             document.querySelector('[data-finish-name]').textContent = f.name;
             document.querySelector('[data-finish-detail]').textContent = f.detail;
-            fImg.src = f.src; fImg.alt = `LunaWake in ${f.name} finish`;
+            fImg.src = f.src; fImg.alt = `Lunawake in ${f.name} finish`;
             b.blur();
         }));
 
@@ -2724,6 +2979,19 @@ section[id], .sub-block[id] { scroll-margin-top: 62px; }
 
         document.querySelectorAll('[data-year]').forEach((el) => el.textContent = new Date().getFullYear());
     })();
+    </script>
+    <script>
+      document.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-faq-tip-btn]");
+        if (!btn) return;
+        e.preventDefault();
+        var body = btn.closest(".faq-body");
+        var tip = body && body.querySelector("[data-faq-tip]");
+        if (!tip) return;
+        var open = !tip.hidden;
+        tip.hidden = open;
+        btn.setAttribute("aria-expanded", String(!open));
+      });
     </script>
 </body>
 </html>

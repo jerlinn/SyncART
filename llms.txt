@@ -36,6 +36,8 @@ Key facts:
 - [Home](https://hellolunawake.com/): product overview — the Bedroom Autopilot, the device, bedside sensing and privacy, the AI sleep coach, finishes, and FAQ
 - [Contactless Sleep Tracker](https://hellolunawake.com/contactless-sleep-tracker/): how Lunawake's non-wearable 60 GHz bedside radar sleep monitor works without a camera or monthly subscription, with stated sleep-lab boundaries
 - [Rhythm Management](https://hellolunawake.com/rhythm-management/): how Lunawake's 2-second hardware Rhythm Check delivers real-time, screen-free circadian rhythm management across six daily body-clock phases and Sleep Window cues
+- [Sunrise Alarm Clock](https://hellolunawake.com/sunrise-alarm-clock/): adaptive bedside light, built-in and Bluetooth wind-down speaker with Auto-off after sleep, and a predictable T−10 min sunrise alarm at your set wake time
+- [AI Sleep Coach](https://hellolunawake.com/ai-sleep-coach/): Luna, our AI sleep coach and sleep management app with Apple Health integration, actionable sleep insights, Sleep Pattern, open data export, and $0 monthly subscription
 - [Reserve](https://reserve.hellolunawake.com/): the refundable $9 reservation page to lock $249 Super Early Bird pricing ahead of the February 16, 2027 Kickstarter launch
 - [Science](https://hellolunawake.com/science.html): how the bedside radar reads the night and how it is being tested against technician-scored polysomnography in the sleep lab — method, footage, early signal windows, and stated boundaries
 - [About](https://hellolunawake.com/about.html): why Lunawake is building a calmer, privacy-first bedside sleep system

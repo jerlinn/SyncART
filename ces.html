@@ -450,12 +450,17 @@ body.force-tv #mobile-shell{display:none}
   50%{opacity:.78;transform:scale(1.12);box-shadow:0 0 0 7px rgba(244,180,108,0)}
 }
 
-/* Layout B: Cropped Studio Duo Photo + Elevated Tilted Sleep Town Postcard + Slender Editorial Copy */
+/* Layout B: Unified Studio Duo + Elevated Connected Sleep Town Postcard + Right Editorial Copy */
 .tv-slide.layout-duo{
   display:grid;
   grid-template-columns:auto 1fr;
   align-items:center;
-  gap:clamp(44px, 4vw, 76px);
+  gap:clamp(46px, 4.2vw, 80px);
+}
+.duo-stage-wrap{
+  position:relative;
+  flex-shrink:0;
+  margin-top:clamp(54px, 6.4vh, 84px);
 }
 .duo-photo-card{
   position:relative;
@@ -466,7 +471,6 @@ body.force-tv #mobile-shell{display:none}
   overflow:hidden;
   background:#F2EFEA;
   box-shadow:0 32px 96px rgba(0,0,0,.72);
-  flex-shrink:0;
 }
 .duo-photo-img{
   width:100%;
@@ -484,30 +488,31 @@ body.force-tv #mobile-shell{display:none}
   0%{transform:scale(1.005)}
   100%{transform:scale(1.04)}
 }
+.town-postcard{
+  position:absolute;
+  top:clamp(-182px, -16.4vh, -146px);
+  right:clamp(-162px, -8.5vw, -118px);
+  z-index:4;
+  width:clamp(242px, 16.8vw, 322px);
+  padding:8px 8px 28px;
+  border-radius:12px;
+  background:#F6F2EA;
+  box-shadow:
+    0 28px 64px rgba(0,0,0,.58),
+    0 8px 22px rgba(0,0,0,.32),
+    0 0 0 1px rgba(255,255,255,.35) inset;
+  transform:rotate(3.6deg);
+  transform-origin:center center;
+}
 .duo-copy-col{
   position:relative;
   z-index:3;
   display:flex;
   flex-direction:column;
   justify-content:center;
-  gap:clamp(28px, 3.6vh, 46px);
   min-width:0;
   max-width:480px;
-  padding-bottom:clamp(12px, 1.8vh, 26px);
-}
-.town-postcard{
-  position:relative;
-  width:min(100%, clamp(260px, 20vw, 376px));
-  padding:8px 8px 28px;
-  border-radius:12px;
-  background:#F6F2EA;
-  box-shadow:
-    0 32px 72px rgba(0,0,0,.64),
-    0 10px 24px rgba(0,0,0,.38),
-    0 0 0 1px rgba(255,255,255,.35) inset;
-  transform:translateY(clamp(-42px, -3.8vh, -26px)) rotate(2.8deg);
-  transform-origin:center center;
-  align-self:flex-start;
+  margin-top:clamp(108px, 13.5vh, 176px);
 }
 .town-postcard-media{
   position:relative;
@@ -891,10 +896,10 @@ button.go{background:#FAF6F2;color:#0B0908;border:0;border-radius:11px;padding:0
 
       <!-- 04 · Sleep Together, Miles Apart. -->
       <article class="tv-slide layout-duo" data-slide="3" data-type="image" data-duration="9.0">
-        <div class="duo-photo-card">
-          <img class="duo-photo-img" data-file="hero-duo-apple.jpg" alt="Moonstone and Midnight Lunawake pair facing each other on warm white studio backdrop">
-        </div>
-        <div class="duo-copy-col">
+        <div class="duo-stage-wrap">
+          <div class="duo-photo-card">
+            <img class="duo-photo-img" data-file="hero-duo-apple.jpg" alt="Moonstone and Midnight Lunawake pair facing each other on warm white studio backdrop">
+          </div>
           <figure class="town-postcard">
             <div class="town-postcard-media">
               <img class="town-postcard-img" data-file="sleep-town-16x9.jpg" alt="Sleep Town overnight companion street">
@@ -904,6 +909,8 @@ button.go{background:#FAF6F2;color:#0B0908;border:0;border-radius:11px;padding:0
               <span class="town-postcard-stamp"><span class="town-postcard-dot" aria-hidden="true"></span>07:00</span>
             </figcaption>
           </figure>
+        </div>
+        <div class="duo-copy-col">
           <div class="duo-copy-text">
             <h2 class="story-headline">One for you.<br><em>One for family.</em></h2>
             <p class="story-body">One bedroom glows. One already sleeps.</p>

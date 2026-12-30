@@ -4,40 +4,613 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0B0908">
-<meta name="robots" content="noindex, follow">
-<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
-<link rel="canonical" href="https://hellolunawake.com/ces">
 <title>Lunawake · CES 2027 Booth 63552</title>
-<meta name="description" content="Reads your breath. Guides your sleep. Bedside AI sleep coach with nothing to wear, no camera, and no subscription.">
+<meta name="description" content="Zero subscription. Data with purpose. Bedside AI sleep coach with nothing to wear, no camera, and a physical privacy switch.">
 <meta property="og:title" content="Lunawake · CES 2027 Booth 63552">
-<meta property="og:description" content="Early Bird access, official socials, press kit, and direct contact.">
+<meta property="og:description" content="Zero subscription. Data with purpose. Launch access, official socials, and direct CES 2027 booth contact.">
 <meta property="og:url" content="https://hellolunawake.com/ces">
-<meta property="og:image" content="https://hellolunawake.com/images/night.jpg">
-<meta name="twitter:card" content="summary_large_image">
 <style>
 :root{
   --bg:#0B0908;
+  --bg-deep:#080706;
   --card:#161210;
   --card-hi:#1E1814;
-  --line:rgba(224,162,100,.22);
+  --surface:#141210;
+  --surface-hi:#1C1916;
+  --line:rgba(224,162,100,.24);
   --line-soft:rgba(255,255,255,.09);
+  --line-faint:rgba(255,255,255,.055);
   --ink:#FAF6F2;
   --soft:#D4CBC2;
-  --muted:rgba(247,242,234,.64);
+  --muted:rgba(247,242,234,.62);
+  --faint:rgba(247,242,234,.40);
   --amber:#E8A866;
   --amber-hi:#F4B46C;
+  --amber-soft:rgba(232,168,102,.11);
   --amber-ink:#0B0908;
+  --ease-apple:cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-stage:380ms;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{
   min-height:100%;
-  background:radial-gradient(125% 48% at 82% 0%,rgba(224,162,100,.19),transparent 62%),var(--bg);
+  background:radial-gradient(125% 48% at 82% 0%,rgba(224,162,100,.16),transparent 62%),var(--bg);
   color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",sans-serif;
   line-height:1.45;
   -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
 }
-main{
+
+/* ==========================================================================
+   DUAL-MODE ROUTING (TV / Landscape >= 1024px vs Mobile / Portrait QR Hub)
+   ========================================================================== */
+#tv-shell{display:none}
+#mobile-shell{display:block}
+
+@media (min-width:1024px) and (min-aspect-ratio:4/3){
+  body:not(.force-mobile) #tv-shell{display:grid}
+  body:not(.force-mobile) #mobile-shell{display:none}
+  body:not(.force-mobile){
+    overflow:hidden;
+    height:100vh;
+    background:
+      radial-gradient(75% 70% at 86% 8%, rgba(232,168,102,.09), transparent 62%),
+      radial-gradient(50% 60% at 14% 96%, rgba(232,168,102,.05), transparent 64%),
+      var(--bg-deep);
+  }
+}
+body.force-tv{
+  overflow:hidden;
+  height:100vh;
+  background:
+    radial-gradient(75% 70% at 86% 8%, rgba(232,168,102,.09), transparent 62%),
+    radial-gradient(50% 60% at 14% 96%, rgba(232,168,102,.05), transparent 64%),
+    var(--bg-deep);
+}
+body.force-tv #tv-shell{display:grid}
+body.force-tv #mobile-shell{display:none}
+
+/* ==========================================================================
+   TV EXHIBITION STAGE (16:9 Architectural Split: Left Directory + Right Stage)
+   ========================================================================== */
+#tv-shell{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  grid-template-columns:minmax(390px, 32%) 1fr;
+  gap:clamp(44px, 4.8vw, 88px);
+  padding:clamp(36px, 4.8vh, 62px) clamp(44px, 4.6vw, 84px);
+  overflow:hidden;
+}
+
+#tv-shell::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.025;
+  background-image:radial-gradient(rgba(255,255,255,.7) 0.5px, transparent 0.5px);
+  background-size:28px 28px;
+}
+
+/* ---------- LEFT RAIL: Borderless Editorial Spine + 4 Hooks + Bare QR ---------- */
+.tv-rail{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:0;
+  gap:clamp(24px, 3vh, 36px);
+}
+
+.tv-head{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.tv-brand-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.tv-brand{
+  display:inline-flex;
+  align-items:center;
+  gap:11px;
+  color:var(--ink);
+  text-decoration:none;
+  font-size:clamp(21px, 1.4vw, 26px);
+  font-weight:500;
+  letter-spacing:-.025em;
+}
+.tv-booth-pill{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:clamp(11px, 0.76vw, 13px);
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--faint);
+  white-space:nowrap;
+}
+.tv-thesis{
+  font-size:clamp(14.5px, 0.98vw, 17.5px);
+  font-weight:400;
+  color:var(--muted);
+  letter-spacing:-.01em;
+}
+.tv-thesis em{
+  font-style:normal;
+  color:var(--amber-hi);
+}
+
+/* 4-Headline Borderless Editorial Directory */
+.dir-list{
+  display:flex;
+  flex-direction:column;
+  gap:clamp(18px, 2.8vh, 34px);
+  flex:1;
+  justify-content:center;
+  min-height:0;
+}
+.dir-item{
+  position:relative;
+  appearance:none;
+  width:100%;
+  text-align:left;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  padding:clamp(8px, 1.1vh, 14px) 0 clamp(14px, 1.6vh, 20px);
+  color:var(--ink);
+  cursor:pointer;
+  outline:none;
+  transition:
+    opacity var(--dur-stage) var(--ease-apple),
+    transform var(--dur-stage) var(--ease-apple);
+}
+.dir-item:focus{outline:none}
+.dir-item:focus-visible .dir-title{color:var(--amber-hi)}
+.dir-item:hover .dir-title{color:rgba(250,246,242,.82)}
+.dir-item.is-active{
+  transform:translateX(6px);
+}
+.dir-item-top{
+  display:flex;
+  align-items:baseline;
+  gap:16px;
+}
+.dir-num{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:clamp(13px, 0.9vw, 15.5px);
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.1em;
+  color:rgba(247,242,234,.26);
+  transition:color var(--dur-stage) var(--ease-apple);
+  flex-shrink:0;
+}
+.dir-item.is-active .dir-num{color:var(--amber-hi)}
+.dir-title{
+  font-size:clamp(22px, 1.82vw, 33px);
+  font-weight:300;
+  letter-spacing:-.028em;
+  line-height:1.14;
+  color:rgba(250,246,242,.38);
+  transition:color var(--dur-stage) var(--ease-apple);
+}
+.dir-item.is-active .dir-title{
+  color:#FFFFFF;
+  font-weight:400;
+}
+.dir-track{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:1.5px;
+  background:rgba(255,255,255,.07);
+  transition:background var(--dur-stage) var(--ease-apple);
+}
+.dir-item.is-active .dir-track{background:rgba(255,255,255,.12)}
+.dir-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg, #D99652, #F4C084);
+  transform-origin:left center;
+  will-change:width;
+}
+
+/* Bottom-Left Bare QR Anchor (Zero outer box) */
+.tv-qr-card{
+  display:flex;
+  align-items:center;
+  gap:clamp(16px, 1.4vw, 22px);
+  padding:0;
+  background:transparent;
+  border:0;
+}
+.tv-qr-frame{
+  width:clamp(100px, 6.2vw, 120px);
+  height:clamp(100px, 6.2vw, 120px);
+  flex-shrink:0;
+  border-radius:0;
+  overflow:visible;
+  background:transparent;
+  box-shadow:none;
+}
+.tv-qr-svg{
+  display:block;
+  width:100%;
+  height:100%;
+}
+.tv-qr-meta{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  min-width:0;
+}
+.tv-qr-title{
+  font-size:clamp(15px, 1.05vw, 18.5px);
+  font-weight:500;
+  letter-spacing:-.015em;
+  color:var(--ink);
+  line-height:1.22;
+}
+.tv-qr-fact{
+  font-size:clamp(12.5px, 0.84vw, 14px);
+  color:var(--muted);
+  line-height:1.35;
+}
+.tv-qr-url{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:clamp(11.5px, 0.75vw, 13px);
+  color:var(--faint);
+  letter-spacing:.02em;
+}
+
+/* ---------- RIGHT STAGE: Seamless Open Gallery Canvas (Zero outer box) ---------- */
+.tv-stage{
+  position:relative;
+  z-index:2;
+  min-width:0;
+  min-height:0;
+  background:transparent;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+  overflow:visible;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Whisper-quiet borderless staff controls (top-right) */
+.tv-status-bar{
+  position:absolute;
+  top:0;
+  right:0;
+  z-index:12;
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+.tv-chip-btn{
+  appearance:none;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  padding:4px 2px;
+  border-radius:0;
+  border:0;
+  background:transparent;
+  color:rgba(247,242,234,.42);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  cursor:pointer;
+  outline:none;
+  transition:color 220ms var(--ease-apple);
+}
+.tv-chip-btn:hover{
+  color:var(--ink);
+}
+.tv-dot{
+  width:6px;
+  height:6px;
+  border-radius:999px;
+  background:#3CB178;
+  opacity:.85;
+}
+.tv-chip-btn.is-paused .tv-dot{
+  background:var(--amber);
+}
+
+/* Slide Stack */
+.tv-slides{
+  position:relative;
+  flex:1;
+  min-height:0;
+}
+.tv-slide{
+  position:absolute;
+  inset:0;
+  padding:0;
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(10px);
+  pointer-events:none;
+  transition:
+    opacity var(--dur-stage) var(--ease-apple),
+    transform var(--dur-stage) var(--ease-apple),
+    visibility 0s linear var(--dur-stage);
+}
+.tv-slide.is-active{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
+  pointer-events:auto;
+  transition:
+    opacity var(--dur-stage) var(--ease-apple),
+    transform var(--dur-stage) var(--ease-apple),
+    visibility 0s linear 0s;
+}
+
+/* Layout A: 9:16 Portrait Video + Open-Air Editorial Typography */
+.tv-slide.layout-portrait{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  align-items:center;
+  gap:clamp(36px, 4vw, 72px);
+}
+.media-portrait-shell{
+  position:relative;
+  height:calc(100vh - clamp(76px, 9.8vh, 128px));
+  max-height:920px;
+  aspect-ratio:9 / 16;
+  border-radius:22px;
+  overflow:hidden;
+  background:#050504;
+  border:0;
+  box-shadow:0 32px 96px rgba(0,0,0,.72);
+  flex-shrink:0;
+}
+.media-portrait-shell video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.video-timecode{
+  position:absolute;
+  right:16px;
+  bottom:16px;
+  padding:4px 9px;
+  border-radius:999px;
+  background:rgba(11,9,8,.52);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11px;
+  font-variant-numeric:tabular-nums;
+  color:rgba(250,246,242,.74);
+}
+
+/* Editorial Story Column (Open air, 6m+ readable) */
+.story-col{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:clamp(20px, 2.8vh, 32px);
+  max-width:620px;
+}
+.story-headline{
+  font-size:clamp(42px, 3.65vw, 68px);
+  font-weight:300;
+  letter-spacing:-.032em;
+  line-height:1.05;
+  color:#FFFFFF;
+  text-wrap:balance;
+}
+.story-headline em{
+  font-style:normal;
+  color:var(--amber-hi);
+}
+.story-body{
+  font-size:clamp(20px, 1.52vw, 27px);
+  font-weight:300;
+  line-height:1.45;
+  color:var(--soft);
+  max-width:30ch;
+}
+.booth-cue{
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  margin-top:8px;
+  padding:0;
+  border-radius:0;
+  background:transparent;
+  border:0;
+  color:var(--amber-hi);
+  font-size:clamp(14px, 0.98vw, 17px);
+  font-weight:400;
+  letter-spacing:-.005em;
+  align-self:flex-start;
+}
+.booth-cue-dot{
+  width:8px;
+  height:8px;
+  border-radius:999px;
+  background:var(--amber-hi);
+  animation:pulseGlow 2.4s ease-in-out infinite;
+}
+@keyframes pulseGlow{
+  0%,100%{opacity:1;transform:scale(1);box-shadow:0 0 0 0 rgba(244,180,108,.45)}
+  50%{opacity:.78;transform:scale(1.12);box-shadow:0 0 0 7px rgba(244,180,108,0)}
+}
+
+/* Layout B: 16:9 Landscape Showcase (Sleep Town Diorama) */
+.tv-slide.layout-landscape{
+  display:grid;
+  grid-template-rows:minmax(0, 1.48fr) auto;
+  gap:clamp(26px, 3vh, 38px);
+  padding-top:clamp(34px, 4vh, 44px);
+  align-items:stretch;
+}
+.media-landscape-shell{
+  position:relative;
+  width:100%;
+  min-height:0;
+  border-radius:22px;
+  overflow:hidden;
+  background:#0D0F16;
+  border:0;
+  box-shadow:0 32px 96px rgba(0,0,0,.68);
+}
+.media-landscape-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 42%;
+  display:block;
+  filter:brightness(.76) saturate(.94);
+  transform:scale(1.11) translate3d(0%, -1.4%, 0);
+  will-change:transform;
+}
+.tv-slide.is-active .media-landscape-img{
+  animation:kenBurnsTown 9.5s ease-in-out forwards;
+}
+@keyframes kenBurnsTown{
+  0%{transform:scale(1.11) translate3d(0.6%, -1.4%, 0)}
+  100%{transform:scale(1.16) translate3d(-1.4%, -2.0%, 0)}
+}
+.media-landscape-shell::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(46% 52% at 24% 88%, rgba(244,180,108,.24), transparent 72%),
+    linear-gradient(180deg, rgba(8,7,6,.22) 0%, transparent 26%, rgba(8,7,6,.36) 72%, rgba(8,7,6,.72) 100%);
+}
+.town-hero-duo{
+  position:absolute;
+  left:clamp(26px, 3vw, 56px);
+  bottom:clamp(-10px, -0.8vh, -4px);
+  z-index:2;
+  display:flex;
+  align-items:flex-end;
+  pointer-events:none;
+}
+.town-hero-unit{
+  display:block;
+  object-fit:contain;
+  filter:drop-shadow(0 22px 36px rgba(0,0,0,.78));
+}
+.town-hero-front{
+  height:clamp(290px, 40vh, 430px);
+  position:relative;
+  z-index:2;
+}
+.town-hero-back{
+  height:clamp(245px, 34vh, 365px);
+  margin-left:clamp(-54px, -4.4vw, -36px);
+  margin-bottom:clamp(10px, 1.3vh, 18px);
+  opacity:.95;
+  position:relative;
+  z-index:1;
+}
+.town-letter{
+  position:absolute;
+  right:clamp(22px, 2.2vw, 38px);
+  bottom:clamp(20px, 2.4vh, 34px);
+  z-index:3;
+  width:clamp(300px, 26vw, 410px);
+  padding:clamp(18px, 2vh, 26px) clamp(20px, 1.8vw, 28px);
+  border-radius:14px;
+  background:#F4F0E1;
+  color:#1D1A17;
+  box-shadow:0 24px 56px rgba(0,0,0,.62), 0 2px 10px rgba(0,0,0,.35);
+  border:1px solid rgba(58,53,46,.14);
+  transform:rotate(-1.1deg);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.town-letter-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding-bottom:8px;
+  border-bottom:1px solid rgba(29,26,23,.12);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:10.5px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#7A6E62;
+}
+.town-letter-stamp{
+  color:#3657D6;
+  font-weight:600;
+}
+.town-letter-body{
+  font-size:clamp(15px, 1.05vw, 18.5px);
+  line-height:1.48;
+  color:#231F1B;
+  letter-spacing:-.01em;
+}
+.town-letter-sign{
+  font-size:12.5px;
+  color:#6D6257;
+  text-align:right;
+}
+.landscape-badge{
+  position:absolute;
+  left:18px;
+  bottom:16px;
+  z-index:2;
+  padding:6px 12px;
+  border-radius:999px;
+  background:rgba(11,9,8,.68);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.14);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:rgba(250,246,242,.84);
+}
+.landscape-story{
+  display:grid;
+  grid-template-columns:1.08fr 1fr;
+  gap:clamp(22px, 2.5vw, 44px);
+  align-items:start;
+}
+.landscape-story-left{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.landscape-story-left .story-headline{
+  font-size:clamp(30px, 2.5vw, 46px);
+}
+.landscape-story-right{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.landscape-story-right .story-body{
+  font-size:clamp(15.5px, 1.08vw, 19px);
+  max-width:none;
+}
+
+/* ==========================================================================
+   MOBILE QR HUB (100% Preserved from Production hellolunawake.com/ces)
+   ========================================================================== */
+#mobile-shell main{
   max-width:440px;
   margin:0 auto;
   padding:20px 18px 34px;
@@ -50,7 +623,7 @@ main{
 .pill{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;letter-spacing:.1em;color:var(--amber);border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap;background:rgba(224,162,100,.06)}
 .hero{padding-top:2px}
 .kicker{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;letter-spacing:.15em;color:var(--amber);text-transform:uppercase;margin-bottom:8px}
-h1{font-size:31px;font-weight:300;letter-spacing:-.03em;line-height:1.10;margin-bottom:10px}
+#mobile-shell h1{font-size:31px;font-weight:300;letter-spacing:-.03em;line-height:1.10;margin-bottom:10px}
 .h1-top{color:var(--soft)}
 .h1-top em{font-style:normal;color:#D49A62}
 .h1-bot{color:#FFFFFF}
@@ -76,8 +649,8 @@ h1{font-size:31px;font-weight:300;letter-spacing:-.03em;line-height:1.10;margin-
 .btn-sub{font-size:12.5px;opacity:.84}
 .btn-secondary .btn-sub{color:var(--muted);opacity:1}
 
-/* Interactive Digital Card — Social & Links Grid */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile-wide{grid-column:1 / -1}
 .tile{
   display:flex;align-items:center;gap:10px;min-width:0;
   text-decoration:none;color:var(--ink);
@@ -96,24 +669,83 @@ h1{font-size:31px;font-weight:300;letter-spacing:-.03em;line-height:1.10;margin-
 .tile-name{display:block;font-size:13.5px;font-weight:500;color:var(--ink);line-height:1.2}
 .tile-handle{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 
-/* Contact & Interactive vCard Actions */
 .contact-card{
   background:var(--card);border:1px solid var(--line-soft);
-  border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;
+  border-radius:16px;padding:15px;display:flex;flex-direction:column;gap:12px;
 }
 .contact-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.contact-mail{font-size:13.5px;color:var(--ink);text-decoration:none;font-weight:500}
+.contact-person{font-size:15.5px;font-weight:600;letter-spacing:-.015em;color:var(--ink);line-height:1.25}
+.contact-role{font-size:12px;font-weight:400;color:var(--amber);margin-left:6px}
+.contact-mail{display:inline-block;font-size:13px;color:var(--soft);text-decoration:none;font-weight:400;margin-top:3px}
 .contact-note{font-size:11.5px;color:var(--muted);margin-top:2px}
-.contact-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.contact-btns{display:flex;flex-direction:column;gap:9px}
 .mini-btn{
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  border-radius:11px;padding:10px 12px;font-size:12.5px;font-weight:500;
+  width:100%;min-height:44px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border-radius:11px;padding:10px 14px;font-size:13.5px;font-weight:500;
   text-decoration:none;cursor:pointer;border:1px solid var(--line);
-  background:rgba(224,162,100,.09);color:var(--amber-hi);
+  background:rgba(224,162,100,.10);color:var(--amber-hi);
   font-family:inherit;
 }
-.mini-btn.ghost{background:rgba(255,255,255,.03);border-color:var(--line-soft);color:var(--ink)}
-.mini-btn:active{transform:scale(.98)}
+.mini-btn:active{transform:scale(.985)}
+
+.partner-card{
+  background:linear-gradient(180deg,rgba(228,182,123,.07) 0%,var(--card) 55%);
+  border:1px solid rgba(228,182,123,.32);
+  border-radius:16px;
+  padding:16px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.partner-head{display:flex;flex-direction:column;gap:4px}
+.partner-eyebrow{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);
+}
+.partner-title{font-size:18px;font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.2}
+.partner-sub{font-size:12.5px;color:var(--muted);line-height:1.45}
+.p-form{display:flex;flex-direction:column;gap:10px}
+.p-field{display:flex;flex-direction:column;gap:5px}
+.p-label{
+  font-size:12px;font-weight:500;color:var(--soft);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.p-req{color:var(--amber);font-size:11px;font-weight:500}
+.p-opt{color:rgba(247,242,234,.42);font-size:11px;font-weight:400}
+.p-input,.p-textarea{
+  width:100%;min-height:46px;
+  background:#120F0D;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:11px;
+  padding:11px 13px;
+  color:var(--ink);
+  font-family:inherit;
+  font-size:16px;
+  line-height:1.35;
+  outline:none;
+  transition:border-color .15s ease;
+}
+.p-textarea{min-height:74px;resize:vertical}
+.p-input::placeholder,.p-textarea::placeholder{color:rgba(247,242,234,.36);font-size:14.5px}
+.p-input:focus,.p-textarea:focus{border-color:var(--amber)}
+.p-submit{
+  width:100%;min-height:48px;
+  background:linear-gradient(135deg,#F0B272,#D99A58);
+  color:var(--amber-ink);
+  border:0;border-radius:12px;
+  padding:12px 16px;
+  font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em;
+  cursor:pointer;
+  transition:transform .12s ease,opacity .15s ease;
+}
+.p-submit:active{transform:scale(.985)}
+.p-submit:disabled{opacity:.65;cursor:default}
+.p-status{font-size:12.5px;line-height:1.45;min-height:18px;color:#39E59A}
+.p-status.err{color:#FF8C7A}
+.p-fallback{
+  display:none;margin-top:2px;
+  font-size:12.5px;color:var(--amber-hi);text-decoration:underline;
+}
+.p-fallback.on{display:inline-block}
 
 .rescue{border-top:1px solid var(--line-soft);padding-top:14px}
 details summary{list-style:none;cursor:pointer;font-size:13px;color:var(--amber);display:flex;align-items:center;justify-content:space-between;padding:2px 0}
@@ -126,15 +758,205 @@ button.go{background:#FAF6F2;color:#0B0908;border:0;border-radius:11px;padding:0
 .msg{font-size:12px;color:#39E59A;min-height:16px}
 .kiosk-bar{display:none;margin-top:8px;padding:10px 12px;border-radius:12px;background:#1A1614;border:1px solid var(--line);font-size:12px;color:var(--amber);justify-content:space-between;align-items:center}
 .kiosk-bar.on{display:flex}
-footer{
+#mobile-shell footer{
   display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
   gap:8px 12px;font-size:11.5px;color:rgba(247,242,234,.46);
   padding-top:2px;text-align:center;
 }
-footer a{color:inherit;text-decoration:none}
+#mobile-shell footer a{color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
+
+<!-- ========================================================================
+     16:9 CES 2027 EXHIBITION TV MODE (Auto-loop + Instant Booth Staff Control)
+     ======================================================================== -->
+<section id="tv-shell" aria-label="Lunawake CES 2027 Exhibition Showcase">
+  <aside class="tv-rail">
+    <header class="tv-head">
+      <div class="tv-brand-row">
+        <a class="tv-brand" href="https://hellolunawake.com/" target="_blank" rel="noopener">
+          <svg width="32" height="27" viewBox="20 20 69 53" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="tvG0" x1="90" y1="29" x2="59" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#FD975A"/><stop offset="1" stop-color="#F34444"/></linearGradient>
+              <linearGradient id="tvG1" x1="22" y1="57" x2="47" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#FD975A"/><stop offset="1" stop-color="#F34444"/></linearGradient>
+            </defs>
+            <path d="M73.1 69.8C62.7 66.5 55.4 56.3 56.6 44.6 57.6 33.9 66.1 25.1 76.7 23.5c2.8-.4 5.4-.3 8 .2.7.1 1.2.9 1 1.6L74.7 68.8c-.2.7-.9 1.2-1.6 1z" fill="url(#tvG0)"/>
+            <path d="M35.7 69.8c10.9-3.4 18.4-14.5 16.2-26.9-1.7-9.8-9.7-17.7-19.6-19.2-2.8-.4-5.4-.4-8 .1-.7.1-1.2.9-1 1.6L34 68.8c.2.7.9 1.2 1.7 1z" fill="url(#tvG1)"/>
+          </svg>
+          <span>Lunawake</span>
+        </a>
+      </div>
+      <p class="tv-thesis"><em>Zero Subscription.</em> Data With Purpose.</p>
+    </header>
+
+    <nav class="dir-list" id="tv-dir" aria-label="Exhibition highlights">
+      <button class="dir-item is-active" type="button" data-index="0">
+        <div class="dir-item-top">
+          <span class="dir-num">01</span>
+          <span class="dir-title">Stop Wearing Sleep.</span>
+        </div>
+        <div class="dir-track"><div class="dir-fill"></div></div>
+      </button>
+
+      <button class="dir-item" type="button" data-index="1">
+        <div class="dir-item-top">
+          <span class="dir-num">02</span>
+          <span class="dir-title">Check Your Rhythm.</span>
+        </div>
+        <div class="dir-track"><div class="dir-fill"></div></div>
+      </button>
+
+      <button class="dir-item" type="button" data-index="2">
+        <div class="dir-item-top">
+          <span class="dir-num">03</span>
+          <span class="dir-title">Auto-Off. Real Off Switch.</span>
+        </div>
+        <div class="dir-track"><div class="dir-fill"></div></div>
+      </button>
+
+      <button class="dir-item" type="button" data-index="3">
+        <div class="dir-item-top">
+          <span class="dir-num">04</span>
+          <span class="dir-title">Sleep Together, Miles Apart.</span>
+        </div>
+        <div class="dir-track"><div class="dir-fill"></div></div>
+      </button>
+    </nav>
+
+    <div class="tv-qr-card">
+      <div class="tv-qr-frame">
+        <svg xmlns="http://www.w3.org/2000/svg" class="tv-qr-svg" aria-label="QR code to hellolunawake.com/ces" viewBox="0 0 39.40 39.40">
+  <rect width="39.40" height="39.40" fill="none"/>
+  <g fill="#F4ECE2">
+    <circle cx="11.700" cy="3.700" r="0.415"/><circle cx="12.700" cy="3.700" r="0.415"/><circle cx="13.700" cy="3.700" r="0.415"/><circle cx="17.700" cy="3.700" r="0.415"/><circle cx="19.700" cy="3.700" r="0.415"/><circle cx="20.700" cy="3.700" r="0.415"/><circle cx="21.700" cy="3.700" r="0.415"/><circle cx="23.700" cy="3.700" r="0.415"/><circle cx="24.700" cy="3.700" r="0.415"/><circle cx="26.700" cy="3.700" r="0.415"/><circle cx="27.700" cy="3.700" r="0.415"/><circle cx="11.700" cy="4.700" r="0.415"/><circle cx="17.700" cy="4.700" r="0.415"/><circle cx="21.700" cy="4.700" r="0.415"/><circle cx="22.700" cy="4.700" r="0.415"/><circle cx="24.700" cy="4.700" r="0.415"/><circle cx="25.700" cy="4.700" r="0.415"/><circle cx="27.700" cy="4.700" r="0.415"/><circle cx="11.700" cy="5.700" r="0.415"/><circle cx="12.700" cy="5.700" r="0.415"/><circle cx="13.700" cy="5.700" r="0.415"/><circle cx="14.700" cy="5.700" r="0.415"/><circle cx="16.700" cy="5.700" r="0.415"/><circle cx="17.700" cy="5.700" r="0.415"/><circle cx="18.700" cy="5.700" r="0.415"/><circle cx="19.700" cy="5.700" r="0.415"/><circle cx="20.700" cy="5.700" r="0.415"/><circle cx="21.700" cy="5.700" r="0.415"/><circle cx="24.700" cy="5.700" r="0.415"/><circle cx="25.700" cy="5.700" r="0.415"/><circle cx="26.700" cy="5.700" r="0.415"/><circle cx="27.700" cy="5.700" r="0.415"/><circle cx="15.700" cy="6.700" r="0.415"/><circle cx="16.700" cy="6.700" r="0.415"/><circle cx="17.700" cy="6.700" r="0.415"/><circle cx="18.700" cy="6.700" r="0.415"/><circle cx="19.700" cy="6.700" r="0.415"/><circle cx="22.700" cy="6.700" r="0.415"/><circle cx="23.700" cy="6.700" r="0.415"/><circle cx="25.700" cy="6.700" r="0.415"/><circle cx="26.700" cy="6.700" r="0.415"/><circle cx="27.700" cy="6.700" r="0.415"/><circle cx="14.700" cy="7.700" r="0.415"/><circle cx="15.700" cy="7.700" r="0.415"/><circle cx="16.700" cy="7.700" r="0.415"/><circle cx="18.700" cy="7.700" r="0.415"/><circle cx="20.700" cy="7.700" r="0.415"/><circle cx="23.700" cy="7.700" r="0.415"/><circle cx="11.700" cy="8.700" r="0.415"/><circle cx="12.700" cy="8.700" r="0.415"/><circle cx="16.700" cy="8.700" r="0.415"/><circle cx="17.700" cy="8.700" r="0.415"/><circle cx="18.700" cy="8.700" r="0.415"/><circle cx="22.700" cy="8.700" r="0.415"/><circle cx="23.700" cy="8.700" r="0.415"/><circle cx="25.700" cy="8.700" r="0.415"/><circle cx="26.700" cy="8.700" r="0.415"/><circle cx="27.700" cy="8.700" r="0.415"/><circle cx="11.700" cy="9.700" r="0.415"/><circle cx="13.700" cy="9.700" r="0.415"/><circle cx="15.700" cy="9.700" r="0.415"/><circle cx="17.700" cy="9.700" r="0.415"/><circle cx="19.700" cy="9.700" r="0.415"/><circle cx="21.700" cy="9.700" r="0.415"/><circle cx="23.700" cy="9.700" r="0.415"/><circle cx="25.700" cy="9.700" r="0.415"/><circle cx="27.700" cy="9.700" r="0.415"/><circle cx="11.700" cy="10.700" r="0.415"/><circle cx="12.700" cy="10.700" r="0.415"/><circle cx="14.700" cy="10.700" r="0.415"/><circle cx="18.700" cy="10.700" r="0.415"/><circle cx="19.700" cy="10.700" r="0.415"/><circle cx="21.700" cy="10.700" r="0.415"/><circle cx="22.700" cy="10.700" r="0.415"/><circle cx="24.700" cy="10.700" r="0.415"/><circle cx="25.700" cy="10.700" r="0.415"/><circle cx="26.700" cy="10.700" r="0.415"/><circle cx="5.700" cy="11.700" r="0.415"/><circle cx="6.700" cy="11.700" r="0.415"/><circle cx="7.700" cy="11.700" r="0.415"/><circle cx="9.700" cy="11.700" r="0.415"/><circle cx="11.700" cy="11.700" r="0.415"/><circle cx="13.700" cy="11.700" r="0.415"/><circle cx="14.700" cy="11.700" r="0.415"/><circle cx="15.700" cy="11.700" r="0.415"/><circle cx="17.700" cy="11.700" r="0.415"/><circle cx="19.700" cy="11.700" r="0.415"/><circle cx="20.700" cy="11.700" r="0.415"/><circle cx="23.700" cy="11.700" r="0.415"/><circle cx="25.700" cy="11.700" r="0.415"/><circle cx="26.700" cy="11.700" r="0.415"/><circle cx="27.700" cy="11.700" r="0.415"/><circle cx="28.700" cy="11.700" r="0.415"/><circle cx="31.700" cy="11.700" r="0.415"/><circle cx="32.700" cy="11.700" r="0.415"/><circle cx="33.700" cy="11.700" r="0.415"/><circle cx="3.700" cy="12.700" r="0.415"/><circle cx="4.700" cy="12.700" r="0.415"/><circle cx="5.700" cy="12.700" r="0.415"/><circle cx="6.700" cy="12.700" r="0.415"/><circle cx="7.700" cy="12.700" r="0.415"/><circle cx="8.700" cy="12.700" r="0.415"/><circle cx="13.700" cy="12.700" r="0.415"/><circle cx="16.700" cy="12.700" r="0.415"/><circle cx="18.700" cy="12.700" r="0.415"/><circle cx="19.700" cy="12.700" r="0.415"/><circle cx="22.700" cy="12.700" r="0.415"/><circle cx="24.700" cy="12.700" r="0.415"/><circle cx="26.700" cy="12.700" r="0.415"/><circle cx="28.700" cy="12.700" r="0.415"/><circle cx="29.700" cy="12.700" r="0.415"/><circle cx="32.700" cy="12.700" r="0.415"/><circle cx="33.700" cy="12.700" r="0.415"/><circle cx="35.700" cy="12.700" r="0.415"/><circle cx="4.700" cy="13.700" r="0.415"/><circle cx="5.700" cy="13.700" r="0.415"/><circle cx="7.700" cy="13.700" r="0.415"/><circle cx="9.700" cy="13.700" r="0.415"/><circle cx="11.700" cy="13.700" r="0.415"/><circle cx="12.700" cy="13.700" r="0.415"/><circle cx="14.700" cy="13.700" r="0.415"/><circle cx="15.700" cy="13.700" r="0.415"/><circle cx="17.700" cy="13.700" r="0.415"/><circle cx="19.700" cy="13.700" r="0.415"/><circle cx="20.700" cy="13.700" r="0.415"/><circle cx="21.700" cy="13.700" r="0.415"/><circle cx="22.700" cy="13.700" r="0.415"/><circle cx="23.700" cy="13.700" r="0.415"/><circle cx="24.700" cy="13.700" r="0.415"/><circle cx="28.700" cy="13.700" r="0.415"/><circle cx="29.700" cy="13.700" r="0.415"/><circle cx="30.700" cy="13.700" r="0.415"/><circle cx="32.700" cy="13.700" r="0.415"/><circle cx="34.700" cy="13.700" r="0.415"/><circle cx="4.700" cy="14.700" r="0.415"/><circle cx="5.700" cy="14.700" r="0.415"/><circle cx="6.700" cy="14.700" r="0.415"/><circle cx="8.700" cy="14.700" r="0.415"/><circle cx="12.700" cy="14.700" r="0.415"/><circle cx="13.700" cy="14.700" r="0.415"/><circle cx="14.700" cy="14.700" r="0.415"/><circle cx="15.700" cy="14.700" r="0.415"/><circle cx="16.700" cy="14.700" r="0.415"/><circle cx="17.700" cy="14.700" r="0.415"/><circle cx="19.700" cy="14.700" r="0.415"/><circle cx="20.700" cy="14.700" r="0.415"/><circle cx="21.700" cy="14.700" r="0.415"/><circle cx="22.700" cy="14.700" r="0.415"/><circle cx="23.700" cy="14.700" r="0.415"/><circle cx="24.700" cy="14.700" r="0.415"/><circle cx="25.700" cy="14.700" r="0.415"/><circle cx="26.700" cy="14.700" r="0.415"/><circle cx="27.700" cy="14.700" r="0.415"/><circle cx="32.700" cy="14.700" r="0.415"/><circle cx="33.700" cy="14.700" r="0.415"/><circle cx="3.700" cy="15.700" r="0.415"/><circle cx="5.700" cy="15.700" r="0.415"/><circle cx="7.700" cy="15.700" r="0.415"/><circle cx="8.700" cy="15.700" r="0.415"/><circle cx="9.700" cy="15.700" r="0.415"/><circle cx="14.700" cy="15.700" r="0.415"/><circle cx="24.700" cy="15.700" r="0.415"/><circle cx="28.700" cy="15.700" r="0.415"/><circle cx="30.700" cy="15.700" r="0.415"/><circle cx="35.700" cy="15.700" r="0.415"/><circle cx="6.700" cy="16.700" r="0.415"/><circle cx="7.700" cy="16.700" r="0.415"/><circle cx="8.700" cy="16.700" r="0.415"/><circle cx="10.700" cy="16.700" r="0.415"/><circle cx="11.700" cy="16.700" r="0.415"/><circle cx="12.700" cy="16.700" r="0.415"/><circle cx="25.700" cy="16.700" r="0.415"/><circle cx="26.700" cy="16.700" r="0.415"/><circle cx="29.700" cy="16.700" r="0.415"/><circle cx="30.700" cy="16.700" r="0.415"/><circle cx="33.700" cy="16.700" r="0.415"/><circle cx="35.700" cy="16.700" r="0.415"/><circle cx="3.700" cy="17.700" r="0.415"/><circle cx="5.700" cy="17.700" r="0.415"/><circle cx="7.700" cy="17.700" r="0.415"/><circle cx="9.700" cy="17.700" r="0.415"/><circle cx="10.700" cy="17.700" r="0.415"/><circle cx="11.700" cy="17.700" r="0.415"/><circle cx="13.700" cy="17.700" r="0.415"/><circle cx="14.700" cy="17.700" r="0.415"/><circle cx="25.700" cy="17.700" r="0.415"/><circle cx="27.700" cy="17.700" r="0.415"/><circle cx="28.700" cy="17.700" r="0.415"/><circle cx="31.700" cy="17.700" r="0.415"/><circle cx="32.700" cy="17.700" r="0.415"/><circle cx="34.700" cy="17.700" r="0.415"/><circle cx="3.700" cy="18.700" r="0.415"/><circle cx="4.700" cy="18.700" r="0.415"/><circle cx="5.700" cy="18.700" r="0.415"/><circle cx="6.700" cy="18.700" r="0.415"/><circle cx="12.700" cy="18.700" r="0.415"/><circle cx="13.700" cy="18.700" r="0.415"/><circle cx="24.700" cy="18.700" r="0.415"/><circle cx="25.700" cy="18.700" r="0.415"/><circle cx="28.700" cy="18.700" r="0.415"/><circle cx="30.700" cy="18.700" r="0.415"/><circle cx="32.700" cy="18.700" r="0.415"/><circle cx="33.700" cy="18.700" r="0.415"/><circle cx="34.700" cy="18.700" r="0.415"/><circle cx="3.700" cy="19.700" r="0.415"/><circle cx="5.700" cy="19.700" r="0.415"/><circle cx="6.700" cy="19.700" r="0.415"/><circle cx="8.700" cy="19.700" r="0.415"/><circle cx="9.700" cy="19.700" r="0.415"/><circle cx="10.700" cy="19.700" r="0.415"/><circle cx="11.700" cy="19.700" r="0.415"/><circle cx="12.700" cy="19.700" r="0.415"/><circle cx="13.700" cy="19.700" r="0.415"/><circle cx="26.700" cy="19.700" r="0.415"/><circle cx="30.700" cy="19.700" r="0.415"/><circle cx="31.700" cy="19.700" r="0.415"/><circle cx="34.700" cy="19.700" r="0.415"/><circle cx="35.700" cy="19.700" r="0.415"/><circle cx="4.700" cy="20.700" r="0.415"/><circle cx="6.700" cy="20.700" r="0.415"/><circle cx="7.700" cy="20.700" r="0.415"/><circle cx="8.700" cy="20.700" r="0.415"/><circle cx="12.700" cy="20.700" r="0.415"/><circle cx="13.700" cy="20.700" r="0.415"/><circle cx="26.700" cy="20.700" r="0.415"/><circle cx="27.700" cy="20.700" r="0.415"/><circle cx="29.700" cy="20.700" r="0.415"/><circle cx="35.700" cy="20.700" r="0.415"/><circle cx="3.700" cy="21.700" r="0.415"/><circle cx="6.700" cy="21.700" r="0.415"/><circle cx="7.700" cy="21.700" r="0.415"/><circle cx="8.700" cy="21.700" r="0.415"/><circle cx="9.700" cy="21.700" r="0.415"/><circle cx="10.700" cy="21.700" r="0.415"/><circle cx="12.700" cy="21.700" r="0.415"/><circle cx="25.700" cy="21.700" r="0.415"/><circle cx="28.700" cy="21.700" r="0.415"/><circle cx="29.700" cy="21.700" r="0.415"/><circle cx="31.700" cy="21.700" r="0.415"/><circle cx="33.700" cy="21.700" r="0.415"/><circle cx="34.700" cy="21.700" r="0.415"/><circle cx="3.700" cy="22.700" r="0.415"/><circle cx="8.700" cy="22.700" r="0.415"/><circle cx="10.700" cy="22.700" r="0.415"/><circle cx="11.700" cy="22.700" r="0.415"/><circle cx="12.700" cy="22.700" r="0.415"/><circle cx="14.700" cy="22.700" r="0.415"/><circle cx="24.700" cy="22.700" r="0.415"/><circle cx="26.700" cy="22.700" r="0.415"/><circle cx="27.700" cy="22.700" r="0.415"/><circle cx="29.700" cy="22.700" r="0.415"/><circle cx="30.700" cy="22.700" r="0.415"/><circle cx="31.700" cy="22.700" r="0.415"/><circle cx="32.700" cy="22.700" r="0.415"/><circle cx="33.700" cy="22.700" r="0.415"/><circle cx="34.700" cy="22.700" r="0.415"/><circle cx="35.700" cy="22.700" r="0.415"/><circle cx="4.700" cy="23.700" r="0.415"/><circle cx="5.700" cy="23.700" r="0.415"/><circle cx="6.700" cy="23.700" r="0.415"/><circle cx="8.700" cy="23.700" r="0.415"/><circle cx="9.700" cy="23.700" r="0.415"/><circle cx="25.700" cy="23.700" r="0.415"/><circle cx="28.700" cy="23.700" r="0.415"/><circle cx="29.700" cy="23.700" r="0.415"/><circle cx="30.700" cy="23.700" r="0.415"/><circle cx="31.700" cy="23.700" r="0.415"/><circle cx="32.700" cy="23.700" r="0.415"/><circle cx="34.700" cy="23.700" r="0.415"/><circle cx="35.700" cy="23.700" r="0.415"/><circle cx="3.700" cy="24.700" r="0.415"/><circle cx="4.700" cy="24.700" r="0.415"/><circle cx="5.700" cy="24.700" r="0.415"/><circle cx="6.700" cy="24.700" r="0.415"/><circle cx="10.700" cy="24.700" r="0.415"/><circle cx="12.700" cy="24.700" r="0.415"/><circle cx="13.700" cy="24.700" r="0.415"/><circle cx="18.700" cy="24.700" r="0.415"/><circle cx="19.700" cy="24.700" r="0.415"/><circle cx="21.700" cy="24.700" r="0.415"/><circle cx="27.700" cy="24.700" r="0.415"/><circle cx="32.700" cy="24.700" r="0.415"/><circle cx="33.700" cy="24.700" r="0.415"/><circle cx="34.700" cy="24.700" r="0.415"/><circle cx="35.700" cy="24.700" r="0.415"/><circle cx="3.700" cy="25.700" r="0.415"/><circle cx="5.700" cy="25.700" r="0.415"/><circle cx="7.700" cy="25.700" r="0.415"/><circle cx="9.700" cy="25.700" r="0.415"/><circle cx="12.700" cy="25.700" r="0.415"/><circle cx="13.700" cy="25.700" r="0.415"/><circle cx="15.700" cy="25.700" r="0.415"/><circle cx="21.700" cy="25.700" r="0.415"/><circle cx="24.700" cy="25.700" r="0.415"/><circle cx="25.700" cy="25.700" r="0.415"/><circle cx="30.700" cy="25.700" r="0.415"/><circle cx="32.700" cy="25.700" r="0.415"/><circle cx="33.700" cy="25.700" r="0.415"/><circle cx="34.700" cy="25.700" r="0.415"/><circle cx="3.700" cy="26.700" r="0.415"/><circle cx="5.700" cy="26.700" r="0.415"/><circle cx="6.700" cy="26.700" r="0.415"/><circle cx="7.700" cy="26.700" r="0.415"/><circle cx="8.700" cy="26.700" r="0.415"/><circle cx="10.700" cy="26.700" r="0.415"/><circle cx="12.700" cy="26.700" r="0.415"/><circle cx="14.700" cy="26.700" r="0.415"/><circle cx="15.700" cy="26.700" r="0.415"/><circle cx="16.700" cy="26.700" r="0.415"/><circle cx="18.700" cy="26.700" r="0.415"/><circle cx="19.700" cy="26.700" r="0.415"/><circle cx="21.700" cy="26.700" r="0.415"/><circle cx="22.700" cy="26.700" r="0.415"/><circle cx="24.700" cy="26.700" r="0.415"/><circle cx="25.700" cy="26.700" r="0.415"/><circle cx="27.700" cy="26.700" r="0.415"/><circle cx="31.700" cy="26.700" r="0.415"/><circle cx="32.700" cy="26.700" r="0.415"/><circle cx="33.700" cy="26.700" r="0.415"/><circle cx="34.700" cy="26.700" r="0.415"/><circle cx="3.700" cy="27.700" r="0.415"/><circle cx="6.700" cy="27.700" r="0.415"/><circle cx="8.700" cy="27.700" r="0.415"/><circle cx="9.700" cy="27.700" r="0.415"/><circle cx="11.700" cy="27.700" r="0.415"/><circle cx="12.700" cy="27.700" r="0.415"/><circle cx="15.700" cy="27.700" r="0.415"/><circle cx="16.700" cy="27.700" r="0.415"/><circle cx="21.700" cy="27.700" r="0.415"/><circle cx="22.700" cy="27.700" r="0.415"/><circle cx="27.700" cy="27.700" r="0.415"/><circle cx="28.700" cy="27.700" r="0.415"/><circle cx="29.700" cy="27.700" r="0.415"/><circle cx="30.700" cy="27.700" r="0.415"/><circle cx="31.700" cy="27.700" r="0.415"/><circle cx="11.700" cy="28.700" r="0.415"/><circle cx="16.700" cy="28.700" r="0.415"/><circle cx="17.700" cy="28.700" r="0.415"/><circle cx="18.700" cy="28.700" r="0.415"/><circle cx="19.700" cy="28.700" r="0.415"/><circle cx="22.700" cy="28.700" r="0.415"/><circle cx="23.700" cy="28.700" r="0.415"/><circle cx="27.700" cy="28.700" r="0.415"/><circle cx="31.700" cy="28.700" r="0.415"/><circle cx="33.700" cy="28.700" r="0.415"/><circle cx="35.700" cy="28.700" r="0.415"/><circle cx="11.700" cy="29.700" r="0.415"/><circle cx="12.700" cy="29.700" r="0.415"/><circle cx="13.700" cy="29.700" r="0.415"/><circle cx="16.700" cy="29.700" r="0.415"/><circle cx="17.700" cy="29.700" r="0.415"/><circle cx="18.700" cy="29.700" r="0.415"/><circle cx="19.700" cy="29.700" r="0.415"/><circle cx="21.700" cy="29.700" r="0.415"/><circle cx="22.700" cy="29.700" r="0.415"/><circle cx="23.700" cy="29.700" r="0.415"/><circle cx="25.700" cy="29.700" r="0.415"/><circle cx="26.700" cy="29.700" r="0.415"/><circle cx="27.700" cy="29.700" r="0.415"/><circle cx="29.700" cy="29.700" r="0.415"/><circle cx="31.700" cy="29.700" r="0.415"/><circle cx="32.700" cy="29.700" r="0.415"/><circle cx="33.700" cy="29.700" r="0.415"/><circle cx="34.700" cy="29.700" r="0.415"/><circle cx="11.700" cy="30.700" r="0.415"/><circle cx="14.700" cy="30.700" r="0.415"/><circle cx="17.700" cy="30.700" r="0.415"/><circle cx="19.700" cy="30.700" r="0.415"/><circle cx="21.700" cy="30.700" r="0.415"/><circle cx="22.700" cy="30.700" r="0.415"/><circle cx="26.700" cy="30.700" r="0.415"/><circle cx="27.700" cy="30.700" r="0.415"/><circle cx="31.700" cy="30.700" r="0.415"/><circle cx="32.700" cy="30.700" r="0.415"/><circle cx="33.700" cy="30.700" r="0.415"/><circle cx="34.700" cy="30.700" r="0.415"/><circle cx="35.700" cy="30.700" r="0.415"/><circle cx="12.700" cy="31.700" r="0.415"/><circle cx="21.700" cy="31.700" r="0.415"/><circle cx="22.700" cy="31.700" r="0.415"/><circle cx="24.700" cy="31.700" r="0.415"/><circle cx="25.700" cy="31.700" r="0.415"/><circle cx="27.700" cy="31.700" r="0.415"/><circle cx="28.700" cy="31.700" r="0.415"/><circle cx="29.700" cy="31.700" r="0.415"/><circle cx="30.700" cy="31.700" r="0.415"/><circle cx="31.700" cy="31.700" r="0.415"/><circle cx="34.700" cy="31.700" r="0.415"/><circle cx="35.700" cy="31.700" r="0.415"/><circle cx="14.700" cy="32.700" r="0.415"/><circle cx="16.700" cy="32.700" r="0.415"/><circle cx="18.700" cy="32.700" r="0.415"/><circle cx="19.700" cy="32.700" r="0.415"/><circle cx="20.700" cy="32.700" r="0.415"/><circle cx="21.700" cy="32.700" r="0.415"/><circle cx="22.700" cy="32.700" r="0.415"/><circle cx="23.700" cy="32.700" r="0.415"/><circle cx="28.700" cy="32.700" r="0.415"/><circle cx="31.700" cy="32.700" r="0.415"/><circle cx="32.700" cy="32.700" r="0.415"/><circle cx="33.700" cy="32.700" r="0.415"/><circle cx="34.700" cy="32.700" r="0.415"/><circle cx="11.700" cy="33.700" r="0.415"/><circle cx="12.700" cy="33.700" r="0.415"/><circle cx="13.700" cy="33.700" r="0.415"/><circle cx="14.700" cy="33.700" r="0.415"/><circle cx="15.700" cy="33.700" r="0.415"/><circle cx="16.700" cy="33.700" r="0.415"/><circle cx="18.700" cy="33.700" r="0.415"/><circle cx="19.700" cy="33.700" r="0.415"/><circle cx="21.700" cy="33.700" r="0.415"/><circle cx="26.700" cy="33.700" r="0.415"/><circle cx="28.700" cy="33.700" r="0.415"/><circle cx="29.700" cy="33.700" r="0.415"/><circle cx="32.700" cy="33.700" r="0.415"/><circle cx="33.700" cy="33.700" r="0.415"/><circle cx="11.700" cy="34.700" r="0.415"/><circle cx="12.700" cy="34.700" r="0.415"/><circle cx="14.700" cy="34.700" r="0.415"/><circle cx="19.700" cy="34.700" r="0.415"/><circle cx="22.700" cy="34.700" r="0.415"/><circle cx="28.700" cy="34.700" r="0.415"/><circle cx="29.700" cy="34.700" r="0.415"/><circle cx="30.700" cy="34.700" r="0.415"/><circle cx="32.700" cy="34.700" r="0.415"/><circle cx="33.700" cy="34.700" r="0.415"/><circle cx="11.700" cy="35.700" r="0.415"/><circle cx="12.700" cy="35.700" r="0.415"/><circle cx="15.700" cy="35.700" r="0.415"/><circle cx="18.700" cy="35.700" r="0.415"/><circle cx="19.700" cy="35.700" r="0.415"/><circle cx="21.700" cy="35.700" r="0.415"/><circle cx="23.700" cy="35.700" r="0.415"/><circle cx="24.700" cy="35.700" r="0.415"/><circle cx="25.700" cy="35.700" r="0.415"/><circle cx="26.700" cy="35.700" r="0.415"/><circle cx="27.700" cy="35.700" r="0.415"/><circle cx="28.700" cy="35.700" r="0.415"/><circle cx="29.700" cy="35.700" r="0.415"/><circle cx="32.700" cy="35.700" r="0.415"/><circle cx="34.700" cy="35.700" r="0.415"/>
+  </g>
+  <!-- Precision circular Nothing-style finder eyes (1:1:3:1:1 ISO ratio preserved) -->
+  <g>
+    <circle cx="6.700" cy="6.700" r="3.000" fill="none" stroke="#F4ECE2" stroke-width="1.04"/>
+    <circle cx="6.700" cy="6.700" r="1.480" fill="#E0A264"/>
+    <circle cx="32.700" cy="6.700" r="3.000" fill="none" stroke="#F4ECE2" stroke-width="1.04"/>
+    <circle cx="32.700" cy="6.700" r="1.480" fill="#E0A264"/>
+    <circle cx="6.700" cy="32.700" r="3.000" fill="none" stroke="#F4ECE2" stroke-width="1.04"/>
+    <circle cx="6.700" cy="32.700" r="1.480" fill="#E0A264"/>
+  </g>
+  <!-- Pure circular obsidian halo cradling the unaltered official LunaWake butterfly -->
+  <g>
+    <circle cx="19.700" cy="19.700" r="4.520" fill="#080706" stroke="none" stroke-width="0.22"/>
+    <defs>
+      <linearGradient id="lwG0_dot" x1="90.0184" y1="28.7206" x2="59.1414" y2="59.595" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#FD975A"/>
+        <stop offset="1" stop-color="#F34444"/>
+      </linearGradient>
+      <linearGradient id="lwG1_dot" x1="21.6977" y1="56.7308" x2="46.7713" y2="31.6593" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#FD975A"/>
+        <stop offset="1" stop-color="#F34444"/>
+      </linearGradient>
+    </defs>
+    <g transform="translate(14.417,15.192) scale(0.09694)">
+      <path d="M73.0991 69.7501C62.7237 66.4918 55.4106 56.3114 56.5712 44.6206C57.6339 33.9367 66.0796 25.0568 76.7067 23.5325C79.4613 23.1409 82.1461 23.2109 84.677 23.7003C85.4041 23.8402 85.8515 24.5953 85.6697 25.3085L74.7351 68.8132C74.5533 69.5404 73.7982 69.9879 73.0851 69.7641L73.0991 69.7501Z" fill="url(#lwG0_dot)"/>
+      <path d="M35.6667 69.75C46.5594 66.3099 54.0682 55.2345 51.9149 42.8026C50.2089 32.9577 42.1687 25.0986 32.2828 23.5744C29.5281 23.1548 26.8574 23.1968 24.3265 23.6443C23.5994 23.7701 23.1379 24.5253 23.3197 25.2525L34.0306 68.7851C34.2124 69.5123 34.9675 69.9598 35.6806 69.736L35.6667 69.75Z" fill="url(#lwG1_dot)"/>
+    </g>
+  </g>
+</svg>
+      </div>
+      <div class="tv-qr-meta">
+        <span class="tv-qr-title">Reserve · CES Offer</span>
+        <span class="tv-qr-url">hellolunawake.com/ces</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="tv-stage" id="tv-stage">
+    <div class="tv-status-bar">
+      <button id="tv-play-toggle" class="tv-chip-btn" type="button" title="Space to pause or resume">
+        <span class="tv-dot" aria-hidden="true"></span>
+        <span id="tv-play-label">Auto Loop</span>
+      </button>
+      <button id="tv-mute-toggle" class="tv-chip-btn" type="button" title="M to mute or unmute">
+        <span id="tv-mute-label">Muted</span>
+      </button>
+    </div>
+
+    <div class="tv-slides">
+      <!-- 01 · Stop Wearing Sleep -->
+      <article class="tv-slide layout-portrait is-active" data-slide="0" data-type="video" data-duration="40.8">
+        <div class="media-portrait-shell">
+          <video muted playsinline preload="none" data-file="01-bedside-coach.mp4"></video>
+          <span class="video-timecode" data-timecode>0:00 / 0:41</span>
+        </div>
+        <div class="story-col">
+          <h2 class="story-headline">Tracks from your nightstand. <em>$0/mo.</em></h2>
+          <p class="story-body">No ring. No watch. Light and sound fade out once you're asleep.</p>
+        </div>
+      </article>
+
+      <!-- 02 · Check Your Rhythm. -->
+      <article class="tv-slide layout-portrait" data-slide="1" data-type="video" data-duration="36.8">
+        <div class="media-portrait-shell">
+          <video muted playsinline preload="none" data-file="02-rhythm-check.mp4"></video>
+          <span class="video-timecode" data-timecode>0:00 / 0:37</span>
+        </div>
+        <div class="story-col">
+          <h2 class="story-headline">Know your sleep window <em>in 2 seconds.</em></h2>
+          <p class="story-body">Hold the base for a live rhythm cue—phone face down.</p>
+          <div class="booth-cue">
+            <span class="booth-cue-dot" aria-hidden="true"></span>
+            <span>Try it on the table beside you</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 · Auto-Off. Real Off Switch. -->
+      <article class="tv-slide layout-portrait" data-slide="2" data-type="video" data-duration="18.0">
+        <div class="media-portrait-shell">
+          <video muted playsinline preload="none" data-file="04-physical-privacy.mp4"></video>
+          <span class="video-timecode" data-timecode>0:00 / 0:18</span>
+        </div>
+        <div class="story-col">
+          <h2 class="story-headline">Fades out at sleep. <em>Physical off switch.</em></h2>
+          <p class="story-body">Light and sound turn off automatically once you're asleep. Slide the top switch anytime to stop radar and mic sensing.</p>
+          <div class="booth-cue">
+            <span class="booth-cue-dot" aria-hidden="true"></span>
+            <span>Flip the top switch on our live unit</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 · Sleep Together, Miles Apart. -->
+      <article class="tv-slide layout-landscape" data-slide="3" data-type="image" data-duration="9.0">
+        <div class="media-landscape-shell">
+          <img class="media-landscape-img" data-file="sleep-town-16x9.jpg" alt="Sleep Town overnight moonlit companion street">
+          <div class="town-hero-duo" aria-hidden="true">
+            <img class="town-hero-unit town-hero-front" data-file="unit-sandstone.png" alt="">
+            <img class="town-hero-unit town-hero-back" data-file="unit-charcoal.png" alt="">
+          </div>
+          <div class="town-letter" aria-label="Example overnight letter">
+            <div class="town-letter-head">
+              <span>Overnight Letter</span>
+              <span class="town-letter-stamp">7:00 AM</span>
+            </div>
+            <p class="town-letter-body">“Saw your light go out early last night. Kept two warm loaves by the window—hope today feels lighter.”</p>
+            <span class="town-letter-sign">— Theo · Next Door</span>
+          </div>
+        </div>
+        <div class="landscape-story">
+          <div class="landscape-story-left">
+            <h2 class="story-headline">Wake to a letter. <em>Watch over family.</em></h2>
+          </div>
+          <div class="landscape-story-right">
+            <p class="story-body">Put a second Lunawake on a parent's or partner's nightstand—see their window glow on your street, $0/mo.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ========================================================================
+     MOBILE QR CONVERSION & CONTACT HUB (Unchanged Production Experience)
+     ======================================================================== -->
+<div id="mobile-shell">
 <main>
   <header class="top">
     <a class="brand" href="https://hellolunawake.com/">
@@ -150,7 +972,7 @@ footer a{color:inherit;text-decoration:none}
       <span class="h1-top">Reads your <em>breath.</em></span><br>
       <span class="h1-bot">Guides your <em>sleep.</em></span>
     </h1>
-    <p class="sub">Nothing to wear · No camera · No subscription · One-time purchase</p>
+    <p class="sub">Nothing to wear · No camera · No subscription · <span style="white-space:nowrap">One-time purchase</span></p>
   </section>
 
   <!-- 1. KS vs NON-KS EARLY BIRD ROUTER -->
@@ -175,10 +997,48 @@ footer a{color:inherit;text-decoration:none}
     </div>
   </section>
 
-  <!-- 2. OFFICIAL SOCIALS & BRAND LINKS -->
+  <!-- 2. FOUNDING PARTNER REGISTRATION FORM -->
+  <section id="partner">
+    <p class="sec-lbl">Founding Partner Program</p>
+    <div class="partner-card">
+      <div class="partner-head">
+        <span class="partner-eyebrow">Exhibition Only · Unlisted Tier</span>
+        <h2 class="partner-title">Back 10+ units. Unlock bonus units.</h2>
+        <p class="partner-sub">For retailers, distributors &amp; wellness partners. Register below for private launch-week terms.</p>
+      </div>
+      <form id="partner-form" class="p-form" novalidate>
+        <div class="p-field">
+          <label class="p-label" for="p-company"><span>Company</span><span class="p-req">Required</span></label>
+          <input id="p-company" name="company" class="p-input" type="text" autocomplete="organization" placeholder="Company or store name" required>
+        </div>
+        <div class="p-field">
+          <label class="p-label" for="p-email"><span>Work Email</span><span class="p-req">Required</span></label>
+          <input id="p-email" name="email" class="p-input" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required>
+        </div>
+        <div class="p-field">
+          <label class="p-label" for="p-title"><span>Title / Role</span><span class="p-req">Required</span></label>
+          <input id="p-title" name="title" class="p-input" type="text" autocomplete="organization-title" placeholder="Buyer, Distributor, Founder..." required>
+        </div>
+        <div class="p-field">
+          <label class="p-label" for="p-note"><span>Partnership Note</span><span class="p-opt">Optional</span></label>
+          <textarea id="p-note" name="note" class="p-textarea" rows="2" placeholder="Region, estimated units, or collaboration focus"></textarea>
+        </div>
+        <button id="p-submit" class="p-submit" type="submit">Register Partner Interest</button>
+        <p id="p-status" class="p-status" role="status" aria-live="polite"></p>
+        <a id="p-fallback" class="p-fallback" href="#">Tap to send via Email instead →</a>
+      </form>
+    </div>
+  </section>
+
+  <!-- 3. OFFICIAL SOCIALS & BRAND LINKS -->
   <section>
     <p class="sec-lbl">Follow &amp; Explore</p>
     <div class="grid">
+      <a class="tile tile-wide" href="https://hellolunawake.com/?utm_source=ces2027&amp;utm_medium=booth" target="_blank" rel="noopener">
+        <span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"/></svg></span>
+        <span class="tile-txt"><span class="tile-name">Website</span><span class="tile-handle">hellolunawake.com</span></span>
+      </a>
+
       <a class="tile" href="https://www.instagram.com/lunawake.ai/" target="_blank" rel="noopener">
         <span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
         <span class="tile-txt"><span class="tile-name">Instagram</span><span class="tile-handle">@lunawake.ai</span></span>
@@ -188,43 +1048,30 @@ footer a{color:inherit;text-decoration:none}
         <span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 21v-8h2.8l.5-3.2h-3.3V7.8c0-1 .3-1.6 1.7-1.6h1.7V3.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H8.5V13h2.7v8h3.3z"/></svg></span>
         <span class="tile-txt"><span class="tile-name">Facebook</span><span class="tile-handle">Lunawake</span></span>
       </a>
-
-      <a class="tile" href="https://hellolunawake.com/?utm_source=ces2027&amp;utm_medium=booth" target="_blank" rel="noopener">
-        <span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"/></svg></span>
-        <span class="tile-txt"><span class="tile-name">Website</span><span class="tile-handle">hellolunawake.com</span></span>
-      </a>
-
-      <a class="tile" href="https://hellolunawake.com/press.html" target="_blank" rel="noopener">
-        <span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8.5h5M9 12.5h6M9 16h6"/></svg></span>
-        <span class="tile-txt"><span class="tile-name">Press Kit</span><span class="tile-handle">Media &amp; Assets</span></span>
-      </a>
     </div>
   </section>
 
-  <!-- 3. INTERACTIVE DIGITAL BUSINESS CARD & CONTACT -->
+  <!-- 4. INTERACTIVE DIGITAL BUSINESS CARD & CONTACT -->
   <section>
     <p class="sec-lbl">Connect With Us</p>
     <div class="contact-card">
       <div class="contact-top">
         <div>
-          <a class="contact-mail" href="mailto:hello@hellolunawake.com?subject=CES%202027%20Booth%2063552">hello@hellolunawake.com</a>
-          <p class="contact-note">Press · Retail · Partnerships · Venetian Hall G, Booth 63552</p>
+          <p class="contact-person">Evanee Wu<span class="contact-role">CMO · Lunawake</span></p>
+          <a class="contact-mail" href="mailto:evanee@lunawake.ai?subject=Lunawake%20CES%202027%20Inquiry">evanee@lunawake.ai</a>
+          <p class="contact-note">Partnerships · Retail · Press · <span style="white-space:nowrap">Booth 63552</span></p>
         </div>
       </div>
       <div class="contact-btns">
         <button id="btn-vcard" class="mini-btn" type="button">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
-          <span>Save Contact</span>
-        </button>
-        <button id="btn-copy" class="mini-btn ghost" type="button">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span id="copy-lbl">Copy Email</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+          <span>Save</span>
         </button>
       </div>
     </div>
   </section>
 
-  <!-- 4. WEAK-SIGNAL / SEND LINK TONIGHT RESCUE -->
+  <!-- 5. WEAK-SIGNAL / SEND LINK TONIGHT RESCUE -->
   <section class="rescue">
     <details id="later-box">
       <summary>
@@ -237,7 +1084,6 @@ footer a{color:inherit;text-decoration:none}
           <button class="go" type="submit">Send</button>
         </form>
         <p id="lead-msg" class="msg" role="status" aria-live="polite"></p>
-        <p style="font-size:12px;color:var(--muted)">We only use your email to send this link. See our <a href="https://hellolunawake.com/privacy.html" style="color:var(--amber);text-decoration:underline">Privacy Policy</a>.</p>
       </div>
     </details>
     <div id="kiosk-bar" class="kiosk-bar">
@@ -254,17 +1100,308 @@ footer a{color:inherit;text-decoration:none}
     <a href="https://reserve.hellolunawake.com/">Reserve</a>
   </footer>
 </main>
+</div>
+
 <script>
-/* ===== SINGLE-POINT CES CONFIG (Flip ksLive=true & paste final KS URL when live) ===== */
 const CES_CONFIG = {
-  ksLive: true,            // Live official Lunawake Kickstarter page
-  primaryOrder: "reserve", // "reserve" (Lowest Price on top) or "ks" (Kickstarter on top)
+  ksLive: true,
+  primaryOrder: "reserve",
   kickstarterUrl: "https://www.kickstarter.com/projects/lunawake/lunawake-an-adaptive-sleep-coach-that-learns-how-you-sleep?ref=2wphli",
   reserveUrl: "https://reserve.hellolunawake.com/?utm_source=ces2027&utm_medium=booth&utm_content=ces_router",
-  klaviyoCompanyId: "",    // Optional Klaviyo 6-char public site ID
-  klaviyoListId: ""        // Optional Klaviyo CES VIP list ID
+  partnerEmail: "evanee@lunawake.ai",
+  partnerEndpoint: "https://formsubmit.co/ajax/evanee@lunawake.ai",
+  klaviyoCompanyId: "SB3Ldu",
+  klaviyoListId: "",
+  mediaBase: "./media/ces-2027/",
+  idleResumeMs: 45000
 };
-(function(){
+
+(function initDualMode(){
+  const params = new URLSearchParams(location.search);
+  const forceMobile = params.get("mobile") === "1" || params.get("kiosk") === "1";
+  const forceTv = params.get("tv") === "1";
+  if (forceMobile) document.body.classList.add("force-mobile");
+  if (forceTv) document.body.classList.add("force-tv");
+
+  const mediaBase = params.get("media") || CES_CONFIG.mediaBase;
+  const tvMediaQuery = window.matchMedia("(min-width: 1024px) and (min-aspect-ratio: 4/3)");
+
+  function isTvActive(){
+    if (document.body.classList.contains("force-mobile")) return false;
+    if (document.body.classList.contains("force-tv")) return true;
+    return tvMediaQuery.matches;
+  }
+
+  /* ---------- TV EXHIBITION CONTROLLER (Lazy-hydrated only in TV mode) ---------- */
+  const dirButtons = Array.from(document.querySelectorAll("#tv-dir .dir-item"));
+  const slides = Array.from(document.querySelectorAll("#tv-stage .tv-slide"));
+  const playToggle = document.getElementById("tv-play-toggle");
+  const playLabel = document.getElementById("tv-play-label");
+  const muteToggle = document.getElementById("tv-mute-toggle");
+  const muteLabel = document.getElementById("tv-mute-label");
+
+  let tvHydrated = false;
+  let currentIndex = 0;
+  let isPaused = false;
+  let isMuted = true;
+  let rafId = null;
+  let slideStartedAt = 0;
+  let elapsedBeforePause = 0;
+  let idleResumeTimer = null;
+
+  function formatTime(sec){
+    const s = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return m + ":" + (rem < 10 ? "0" + rem : rem);
+  }
+
+  function hydrateTvMedia(){
+    if (tvHydrated) return;
+    tvHydrated = true;
+    slides.forEach((slide, idx) => {
+      const video = slide.querySelector("video[data-file]");
+      if (video) {
+        video.src = mediaBase + video.dataset.file;
+        video.preload = idx === 0 ? "auto" : "metadata";
+        video.muted = isMuted;
+        video.load();
+      }
+      slide.querySelectorAll("img[data-file]").forEach((img) => {
+        img.src = mediaBase + img.dataset.file;
+      });
+    });
+  }
+
+  function clearIdleTimer(){
+    if (idleResumeTimer) {
+      clearTimeout(idleResumeTimer);
+      idleResumeTimer = null;
+    }
+  }
+
+  function scheduleIdleResume(){
+    clearIdleTimer();
+    if (!isPaused) return;
+    idleResumeTimer = setTimeout(() => {
+      if (isPaused && isTvActive()) {
+        setPaused(false);
+      }
+    }, CES_CONFIG.idleResumeMs);
+  }
+
+  function updateStatusUi(){
+    playToggle.classList.toggle("is-paused", isPaused);
+    playLabel.textContent = isPaused ? "Paused · Hold" : "Auto Loop";
+    muteLabel.textContent = isMuted ? "Muted" : "Sound On";
+  }
+
+  function setProgress(index, ratio){
+    const clamped = Math.max(0, Math.min(1, ratio));
+    const fill = dirButtons[index] && dirButtons[index].querySelector(".dir-fill");
+    if (fill) fill.style.width = (clamped * 100).toFixed(2) + "%";
+  }
+
+  function activateSlide(index, opts){
+    const options = opts || {};
+    const nextIdx = (index + slides.length) % slides.length;
+    currentIndex = nextIdx;
+    elapsedBeforePause = 0;
+    slideStartedAt = performance.now();
+
+    dirButtons.forEach((btn, i) => {
+      btn.classList.toggle("is-active", i === nextIdx);
+      setProgress(i, 0);
+    });
+
+    slides.forEach((slide, i) => {
+      const active = i === nextIdx;
+      slide.classList.toggle("is-active", active);
+      const vid = slide.querySelector("video");
+      if (vid) {
+        if (active) {
+          vid.muted = isMuted;
+          try { vid.currentTime = 0; } catch (_) {}
+          if (!isPaused) {
+            const p = vid.play();
+            if (p && typeof p.catch === "function") p.catch(() => {});
+          }
+        } else {
+          vid.pause();
+        }
+      }
+    });
+
+    if (options.manualHold) {
+      setPaused(true);
+    } else if (isPaused) {
+      const activeVid = slides[nextIdx].querySelector("video");
+      if (activeVid) {
+        const p = activeVid.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+        activeVid.loop = true;
+      }
+      scheduleIdleResume();
+    } else {
+      const activeVid = slides[nextIdx].querySelector("video");
+      if (activeVid) activeVid.loop = false;
+    }
+
+    // Warm next video gently for zero-stall transitions
+    const preloadSlide = slides[(nextIdx + 1) % slides.length];
+    const nextVid = preloadSlide && preloadSlide.querySelector("video");
+    if (nextVid && nextVid.preload === "metadata") {
+      nextVid.preload = "auto";
+    }
+  }
+
+  function setPaused(paused){
+    if (isPaused === paused) {
+      if (paused) scheduleIdleResume();
+      return;
+    }
+    isPaused = paused;
+    const slide = slides[currentIndex];
+    const vid = slide && slide.querySelector("video");
+
+    if (isPaused) {
+      elapsedBeforePause += (performance.now() - slideStartedAt) / 1000;
+      if (vid) {
+        vid.loop = true;
+        if (vid.paused) {
+          const p = vid.play();
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        }
+      }
+      scheduleIdleResume();
+    } else {
+      clearIdleTimer();
+      slideStartedAt = performance.now();
+      if (vid) {
+        vid.loop = false;
+        const p = vid.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      }
+    }
+    updateStatusUi();
+  }
+
+  function tick(){
+    if (isTvActive()) {
+      const slide = slides[currentIndex];
+      const type = slide.dataset.type;
+      const fallbackDur = parseFloat(slide.dataset.duration || "15");
+
+      if (type === "video") {
+        const vid = slide.querySelector("video");
+        const tc = slide.querySelector("[data-timecode]");
+        const dur = (vid && isFinite(vid.duration) && vid.duration > 1) ? vid.duration : fallbackDur;
+        const hasLiveTime = vid && !vid.paused && vid.readyState >= 2 && vid.currentTime > 0;
+        const cur = hasLiveTime
+          ? vid.currentTime
+          : (isPaused ? elapsedBeforePause : elapsedBeforePause + (performance.now() - slideStartedAt) / 1000);
+
+        if (tc) tc.textContent = formatTime(cur) + " / " + formatTime(dur);
+        setProgress(currentIndex, dur > 0 ? cur / dur : 0);
+
+        if (!isPaused && cur >= dur - 0.12) {
+          activateSlide(currentIndex + 1);
+        }
+      } else {
+        const elapsed = isPaused
+          ? elapsedBeforePause
+          : elapsedBeforePause + (performance.now() - slideStartedAt) / 1000;
+        setProgress(currentIndex, elapsed / fallbackDur);
+        if (!isPaused && elapsed >= fallbackDur) {
+          activateSlide(currentIndex + 1);
+        }
+      }
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  slides.forEach((slide, idx) => {
+    const vid = slide.querySelector("video");
+    if (!vid) return;
+    vid.addEventListener("ended", () => {
+      if (idx === currentIndex && !isPaused && isTvActive()) {
+        activateSlide(currentIndex + 1);
+      }
+    });
+  });
+
+  dirButtons.forEach((btn, idx) => {
+    btn.addEventListener("click", () => {
+      if (idx === currentIndex && isPaused) {
+        setPaused(false);
+      } else {
+        activateSlide(idx, { manualHold: true });
+      }
+    });
+  });
+
+  playToggle.addEventListener("click", () => setPaused(!isPaused));
+  muteToggle.addEventListener("click", () => {
+    isMuted = !isMuted;
+    slides.forEach((s) => {
+      const v = s.querySelector("video");
+      if (v) v.muted = isMuted;
+    });
+    updateStatusUi();
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (!isTvActive()) return;
+    if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key >= "1" && e.key <= String(slides.length)) {
+      e.preventDefault();
+      activateSlide(parseInt(e.key, 10) - 1, { manualHold: true });
+    } else if (e.key === "ArrowDown" || e.key === "ArrowRight") {
+      e.preventDefault();
+      activateSlide(currentIndex + 1, { manualHold: true });
+    } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
+      e.preventDefault();
+      activateSlide(currentIndex - 1, { manualHold: true });
+    } else if (e.code === "Space") {
+      e.preventDefault();
+      setPaused(!isPaused);
+    } else if (e.key === "m" || e.key === "M") {
+      muteToggle.click();
+    } else if (e.key === "f" || e.key === "F") {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+  });
+
+  function syncTvLifecycle(){
+    if (isTvActive()) {
+      hydrateTvMedia();
+      const startParam = parseInt(params.get("slide") || "0", 10);
+      if (startParam >= 1 && startParam <= slides.length && currentIndex === 0 && !rafId) {
+        activateSlide(startParam - 1, { manualHold: params.get("hold") === "1" });
+      } else if (!rafId) {
+        activateSlide(currentIndex);
+      } else {
+        const vid = slides[currentIndex].querySelector("video");
+        if (vid && !isPaused) vid.play().catch(() => {});
+      }
+      if (!rafId) rafId = requestAnimationFrame(tick);
+      updateStatusUi();
+    } else {
+      slides.forEach((s) => {
+        const v = s.querySelector("video");
+        if (v) v.pause();
+      });
+    }
+  }
+
+  tvMediaQuery.addEventListener("change", syncTvLifecycle);
+  syncTvLifecycle();
+
+  /* ---------- MOBILE QR HUB CONTROLLER (Intact Production Logic) ---------- */
   const rBtn = document.getElementById("btn-reserve");
   const kBtn = document.getElementById("btn-ks");
   rBtn.href = CES_CONFIG.reserveUrl;
@@ -280,47 +1417,99 @@ const CES_CONFIG = {
     rBtn.className = "btn btn-secondary";
   }
 
-  // One-tap native vCard (.vcf) digital business card download
   document.getElementById("btn-vcard").addEventListener("click", function(){
     const vcf = [
       "BEGIN:VCARD",
       "VERSION:3.0",
-      "N:;Lunawake;;;",
-      "FN:Lunawake (CES 2027 Booth 63552)",
+      "N:Wu;Evanee;;;",
+      "FN:Evanee Wu",
       "ORG:Lunawake",
-      "TITLE:Bedside AI Sleep Coach",
-      "EMAIL;TYPE=INTERNET,WORK:hello@hellolunawake.com",
-      "URL:https://hellolunawake.com/ces",
+      "TITLE:CMO",
+      "EMAIL;TYPE=INTERNET,WORK:evanee@lunawake.ai",
+      "URL:https://hellolunawake.com/",
       "X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/lunawake.ai/",
       "X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/profile.php?id=61584180002104",
-      "NOTE:CES 2027 Eureka Park Venetian Expo Hall G Booth 63552. Reads your breath. Guides your sleep.",
+      "NOTE:CMO at Lunawake. CES 2027 Eureka Park, Venetian Expo Hall G, Booth 63552. https://hellolunawake.com/ces",
       "END:VCARD"
     ].join("\r\n");
     const blob = new Blob([vcf], {type: "text/vcard;charset=utf-8"});
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "Lunawake-CES2027.vcf";
+    a.download = "Evanee-Wu-Lunawake.vcf";
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   });
 
-  // One-tap Copy Email
-  document.getElementById("btn-copy").addEventListener("click", async function(){
-    const lbl = document.getElementById("copy-lbl");
-    try {
-      await navigator.clipboard.writeText("hello@hellolunawake.com");
-      lbl.textContent = "Copied";
-    } catch (_) {
-      location.href = "mailto:hello@hellolunawake.com";
-      lbl.textContent = "Opening Mail";
+  const pForm = document.getElementById("partner-form");
+  const pBtn = document.getElementById("p-submit");
+  const pStatus = document.getElementById("p-status");
+  const pFallback = document.getElementById("p-fallback");
+  pForm.addEventListener("submit", async function(e){
+    e.preventDefault();
+    const company = (document.getElementById("p-company").value || "").trim();
+    const email = (document.getElementById("p-email").value || "").trim();
+    const title = (document.getElementById("p-title").value || "").trim();
+    const note = (document.getElementById("p-note").value || "").trim();
+
+    pStatus.classList.remove("err");
+    pFallback.classList.remove("on");
+    if (!company || !email || !email.includes("@") || !title) {
+      pStatus.classList.add("err");
+      pStatus.textContent = "Please fill in Company, a valid Work Email, and Title.";
+      return;
     }
-    setTimeout(() => { lbl.textContent = "Copy Email"; }, 2200);
+
+    const mailSubject = "Founding Partner Interest — " + company;
+    const mailBody = [
+      "Company: " + company,
+      "Work Email: " + email,
+      "Title / Role: " + title,
+      note ? ("Note: " + note) : "Note: (none)",
+      "Source: Exhibition QR (hellolunawake.com/ces)"
+    ].join("\n");
+    pFallback.href = "mailto:" + CES_CONFIG.partnerEmail + "?subject=" + encodeURIComponent(mailSubject) + "&body=" + encodeURIComponent(mailBody);
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("lw_partner_leads") || "[]");
+      saved.push({company, email, title, note, ts: new Date().toISOString()});
+      localStorage.setItem("lw_partner_leads", JSON.stringify(saved));
+    } catch (_) {}
+
+    pBtn.disabled = true;
+    pBtn.textContent = "Submitting...";
+    pStatus.textContent = "";
+
+    try {
+      const res = await fetch(CES_CONFIG.partnerEndpoint, {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "Accept": "application/json"},
+        body: JSON.stringify({
+          _subject: mailSubject,
+          _template: "table",
+          _captcha: "false",
+          Company: company,
+          Work_Email: email,
+          Title_Role: title,
+          Partnership_Note: note || "(not provided)",
+          Source: "Exhibition QR · hellolunawake.com/ces"
+        })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      pStatus.textContent = "Registered. Our partnerships team will send private terms shortly.";
+      pForm.reset();
+    } catch (_) {
+      pStatus.classList.add("err");
+      pStatus.textContent = "Weak booth signal — tap below to send directly by email.";
+      pFallback.classList.add("on");
+    } finally {
+      pBtn.disabled = false;
+      pBtn.textContent = "Register Partner Interest";
+    }
   });
 
-  const params = new URLSearchParams(location.search);
   const isKiosk = params.get("kiosk") === "1";
   if (isKiosk) {
     document.getElementById("kiosk-bar").classList.add("on");
@@ -354,7 +1543,7 @@ const CES_CONFIG = {
       }
       if (isKiosk) setTimeout(() => { input.value = ""; msg.textContent = ""; }, 15000);
     } catch (_) {
-      msg.textContent = "Tap Copy Email or Save Contact above.";
+      msg.textContent = "Tap Save above.";
     }
   });
 })();

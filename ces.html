@@ -496,30 +496,19 @@ body.force-tv #mobile-shell{display:none}
 }
 .town-hero-duo{
   position:absolute;
-  left:clamp(26px, 3vw, 56px);
-  bottom:clamp(-10px, -0.8vh, -4px);
+  left:clamp(28px, 3vw, 56px);
+  bottom:clamp(-8px, -0.6vh, -2px);
   z-index:2;
   display:flex;
   align-items:flex-end;
+  gap:clamp(10px, 1.2vw, 20px);
   pointer-events:none;
 }
 .town-hero-unit{
   display:block;
+  height:clamp(290px, 40vh, 425px);
   object-fit:contain;
-  filter:drop-shadow(0 22px 36px rgba(0,0,0,.78));
-}
-.town-hero-front{
-  height:clamp(290px, 40vh, 430px);
-  position:relative;
-  z-index:2;
-}
-.town-hero-back{
-  height:clamp(245px, 34vh, 365px);
-  margin-left:clamp(-54px, -4.4vw, -36px);
-  margin-bottom:clamp(10px, 1.3vh, 18px);
-  opacity:.95;
-  position:relative;
-  z-index:1;
+  filter:drop-shadow(0 24px 38px rgba(0,0,0,.78));
 }
 .town-letter{
   position:absolute;
@@ -928,8 +917,8 @@ button.go{background:#FAF6F2;color:#0B0908;border:0;border-radius:11px;padding:0
         <div class="media-landscape-shell">
           <img class="media-landscape-img" data-file="sleep-town-16x9.jpg" alt="Sleep Town overnight moonlit companion street">
           <div class="town-hero-duo" aria-hidden="true">
-            <img class="town-hero-unit town-hero-front" data-file="unit-sandstone.png" alt="">
-            <img class="town-hero-unit town-hero-back" data-file="unit-charcoal.png" alt="">
+            <img class="town-hero-unit" data-file="unit-charcoal.png" alt="">
+            <img class="town-hero-unit" data-file="unit-moonstone.png" alt="">
           </div>
           <div class="town-letter" aria-label="Example overnight letter">
             <div class="town-letter-head">

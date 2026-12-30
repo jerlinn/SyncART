@@ -450,53 +450,73 @@ body.force-tv #mobile-shell{display:none}
   50%{opacity:.78;transform:scale(1.12);box-shadow:0 0 0 7px rgba(244,180,108,0)}
 }
 
-/* Layout B: 16:9 Apple Studio Duo + Top-Right Sleep Town Window */
-.tv-slide.layout-landscape{
+/* Layout B: Cropped Studio Duo Photo + Tilted Sleep Town Postcard + Slender Editorial Copy */
+.tv-slide.layout-duo{
   display:grid;
-  grid-template-rows:minmax(0, 1fr) auto;
-  gap:clamp(22px, 2.8vh, 34px);
-  padding-top:clamp(34px, 4vh, 44px);
-  align-items:stretch;
+  grid-template-columns:auto 1fr;
+  align-items:center;
+  gap:clamp(40px, 3.8vw, 72px);
 }
-.media-landscape-shell{
+.duo-photo-card{
   position:relative;
-  width:100%;
-  min-height:0;
+  z-index:1;
+  width:clamp(430px, 32.8vw, 640px);
+  aspect-ratio:804 / 756;
   border-radius:22px;
   overflow:hidden;
-  background:#F4F2EE;
-  border:0;
-  box-shadow:0 32px 96px rgba(0,0,0,.68);
+  background:#F2EFEA;
+  box-shadow:0 32px 96px rgba(0,0,0,.72);
+  flex-shrink:0;
 }
-.media-landscape-img{
+.duo-photo-img{
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:26% 52%;
+  object-position:center;
   display:block;
   transform:scale(1.005);
   will-change:transform;
 }
-.tv-slide.is-active .media-landscape-img{
+.tv-slide.is-active .duo-photo-img{
   animation:kenBurnsDuo 9.5s ease-out forwards;
 }
 @keyframes kenBurnsDuo{
   0%{transform:scale(1.005)}
-  100%{transform:scale(1.045)}
+  100%{transform:scale(1.04)}
 }
-.town-pip{
-  position:absolute;
-  top:clamp(18px, 2.6vh, 34px);
-  right:clamp(18px, 2.4vw, 34px);
+.duo-copy-col{
+  position:relative;
   z-index:3;
-  width:clamp(210px, 29.5%, 355px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:clamp(26px, 3.4vh, 42px);
+  min-width:0;
+  max-width:480px;
+}
+.town-postcard{
+  position:relative;
+  width:clamp(210px, 16.5vw, 294px);
+  padding:7px 7px 26px;
+  border-radius:10px;
+  background:#F6F2EA;
+  box-shadow:
+    0 28px 64px rgba(0,0,0,.62),
+    0 8px 20px rgba(0,0,0,.36),
+    0 0 0 1px rgba(255,255,255,.35) inset;
+  transform:translateX(clamp(-92px, -5.2vw, -58px)) rotate(3.6deg);
+  transform-origin:center center;
+  align-self:flex-start;
+}
+.town-postcard-media{
+  position:relative;
+  width:100%;
   aspect-ratio:16 / 10;
-  border-radius:16px;
+  border-radius:5px;
   overflow:hidden;
   background:#121520;
-  box-shadow:0 20px 50px rgba(18,15,12,.26), 0 0 0 1px rgba(255,255,255,.35);
 }
-.town-pip-img{
+.town-postcard-img{
   width:100%;
   height:100%;
   object-fit:cover;
@@ -504,33 +524,52 @@ body.force-tv #mobile-shell{display:none}
   display:block;
   transform:scale(1.14) translateY(-2%);
 }
-.town-pip-tag{
+.town-postcard-foot{
   position:absolute;
-  left:12px;
-  bottom:10px;
-  padding:4px 9px;
-  border-radius:999px;
-  background:rgba(11,9,8,.68);
-  backdrop-filter:blur(8px);
-  -webkit-backdrop-filter:blur(8px);
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  font-size:10px;
-  letter-spacing:.12em;
-  text-transform:uppercase;
-  color:rgba(250,246,242,.88);
-}
-.landscape-story{
+  left:10px;
+  right:10px;
+  bottom:7px;
   display:flex;
-  align-items:baseline;
+  align-items:center;
   justify-content:space-between;
-  flex-wrap:wrap;
-  gap:16px 32px;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:9.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:#6A6158;
 }
-.landscape-story .story-headline{
-  font-size:clamp(32px, 2.75vw, 50px);
+.town-postcard-stamp{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  color:#9A7042;
 }
-.landscape-story .booth-cue{
-  margin-top:0;
+.town-postcard-dot{
+  width:5px;
+  height:5px;
+  border-radius:999px;
+  background:#E29F58;
+}
+.duo-copy-text{
+  display:flex;
+  flex-direction:column;
+  gap:clamp(14px, 1.8vh, 22px);
+}
+.duo-copy-text .story-headline{
+  font-size:clamp(36px, 3vw, 56px);
+  font-weight:200;
+  letter-spacing:-.03em;
+  line-height:1.08;
+}
+.duo-copy-text .story-body{
+  font-size:clamp(16.5px, 1.24vw, 22px);
+  font-weight:300;
+  line-height:1.45;
+  color:var(--soft);
+  max-width:26ch;
+}
+.duo-copy-text .booth-cue{
+  margin-top:4px;
 }
 
 /* ==========================================================================
@@ -850,19 +889,27 @@ button.go{background:#FAF6F2;color:#0B0908;border:0;border-radius:11px;padding:0
       </article>
 
       <!-- 04 · Sleep Together, Miles Apart. -->
-      <article class="tv-slide layout-landscape" data-slide="3" data-type="image" data-duration="9.0">
-        <div class="media-landscape-shell">
-          <img class="media-landscape-img" data-file="hero-duo-apple.jpg" alt="Moonstone and Midnight Lunawake pair facing each other on warm white studio backdrop">
-          <div class="town-pip">
-            <img class="town-pip-img" data-file="sleep-town-16x9.jpg" alt="Sleep Town overnight companion street">
-            <span class="town-pip-tag">Sleep Town</span>
-          </div>
+      <article class="tv-slide layout-duo" data-slide="3" data-type="image" data-duration="9.0">
+        <div class="duo-photo-card">
+          <img class="duo-photo-img" data-file="hero-duo-apple.jpg" alt="Moonstone and Midnight Lunawake pair facing each other on warm white studio backdrop">
         </div>
-        <div class="landscape-story">
-          <h2 class="story-headline">One for you. <em>One for family.</em></h2>
-          <div class="booth-cue">
-            <span class="booth-cue-dot" aria-hidden="true"></span>
-            <span>Save more on 2 units · Special CES offer — ask at our booth</span>
+        <div class="duo-copy-col">
+          <figure class="town-postcard">
+            <div class="town-postcard-media">
+              <img class="town-postcard-img" data-file="sleep-town-16x9.jpg" alt="Sleep Town overnight companion street">
+            </div>
+            <figcaption class="town-postcard-foot">
+              <span>Sleep Town</span>
+              <span class="town-postcard-stamp"><span class="town-postcard-dot" aria-hidden="true"></span>07:00</span>
+            </figcaption>
+          </figure>
+          <div class="duo-copy-text">
+            <h2 class="story-headline">One for you.<br><em>One for family.</em></h2>
+            <p class="story-body">One bedroom glows. One already sleeps.</p>
+            <div class="booth-cue">
+              <span class="booth-cue-dot" aria-hidden="true"></span>
+              <span>Save more on 2 units · Special CES offer — ask at our booth</span>
+            </div>
           </div>
         </div>
       </article>

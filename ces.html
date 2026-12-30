@@ -450,11 +450,11 @@ body.force-tv #mobile-shell{display:none}
   50%{opacity:.78;transform:scale(1.12);box-shadow:0 0 0 7px rgba(244,180,108,0)}
 }
 
-/* Layout B: 16:9 Landscape Showcase (Sleep Town Diorama) */
+/* Layout B: 16:9 Apple Studio Duo + Top-Right Sleep Town Window */
 .tv-slide.layout-landscape{
   display:grid;
-  grid-template-rows:minmax(0, 1.48fr) auto;
-  gap:clamp(26px, 3vh, 38px);
+  grid-template-rows:minmax(0, 1fr) auto;
+  gap:clamp(22px, 2.8vh, 34px);
   padding-top:clamp(34px, 4vh, 44px);
   align-items:stretch;
 }
@@ -464,7 +464,7 @@ body.force-tv #mobile-shell{display:none}
   min-height:0;
   border-radius:22px;
   overflow:hidden;
-  background:#0D0F16;
+  background:#F4F2EE;
   border:0;
   box-shadow:0 32px 96px rgba(0,0,0,.68);
 }
@@ -472,128 +472,65 @@ body.force-tv #mobile-shell{display:none}
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:center 42%;
+  object-position:26% 52%;
   display:block;
-  filter:brightness(.76) saturate(.94);
-  transform:scale(1.11) translate3d(0%, -1.4%, 0);
+  transform:scale(1.005);
   will-change:transform;
 }
 .tv-slide.is-active .media-landscape-img{
-  animation:kenBurnsTown 9.5s ease-in-out forwards;
+  animation:kenBurnsDuo 9.5s ease-out forwards;
 }
-@keyframes kenBurnsTown{
-  0%{transform:scale(1.11) translate3d(0.6%, -1.4%, 0)}
-  100%{transform:scale(1.16) translate3d(-1.4%, -2.0%, 0)}
+@keyframes kenBurnsDuo{
+  0%{transform:scale(1.005)}
+  100%{transform:scale(1.045)}
 }
-.media-landscape-shell::after{
-  content:"";
+.town-pip{
   position:absolute;
-  inset:0;
-  pointer-events:none;
-  background:
-    radial-gradient(46% 52% at 24% 88%, rgba(244,180,108,.24), transparent 72%),
-    linear-gradient(180deg, rgba(8,7,6,.22) 0%, transparent 26%, rgba(8,7,6,.36) 72%, rgba(8,7,6,.72) 100%);
-}
-.town-hero-duo{
-  position:absolute;
-  left:clamp(28px, 3vw, 56px);
-  bottom:clamp(-8px, -0.6vh, -2px);
-  z-index:2;
-  display:flex;
-  align-items:flex-end;
-  gap:clamp(10px, 1.2vw, 20px);
-  pointer-events:none;
-}
-.town-hero-unit{
-  display:block;
-  height:clamp(290px, 40vh, 425px);
-  object-fit:contain;
-  filter:drop-shadow(0 24px 38px rgba(0,0,0,.78));
-}
-.town-letter{
-  position:absolute;
-  right:clamp(22px, 2.2vw, 38px);
-  bottom:clamp(20px, 2.4vh, 34px);
+  top:clamp(18px, 2.6vh, 34px);
+  right:clamp(18px, 2.4vw, 34px);
   z-index:3;
-  width:clamp(300px, 26vw, 410px);
-  padding:clamp(18px, 2vh, 26px) clamp(20px, 1.8vw, 28px);
-  border-radius:14px;
-  background:#F4F0E1;
-  color:#1D1A17;
-  box-shadow:0 24px 56px rgba(0,0,0,.62), 0 2px 10px rgba(0,0,0,.35);
-  border:1px solid rgba(58,53,46,.14);
-  transform:rotate(-1.1deg);
-  display:flex;
-  flex-direction:column;
-  gap:10px;
+  width:clamp(210px, 29.5%, 355px);
+  aspect-ratio:16 / 10;
+  border-radius:16px;
+  overflow:hidden;
+  background:#121520;
+  box-shadow:0 20px 50px rgba(18,15,12,.26), 0 0 0 1px rgba(255,255,255,.35);
 }
-.town-letter-head{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  padding-bottom:8px;
-  border-bottom:1px solid rgba(29,26,23,.12);
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  font-size:10.5px;
-  letter-spacing:.1em;
-  text-transform:uppercase;
-  color:#7A6E62;
+.town-pip-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 44%;
+  display:block;
+  transform:scale(1.14) translateY(-2%);
 }
-.town-letter-stamp{
-  color:#3657D6;
-  font-weight:600;
-}
-.town-letter-body{
-  font-size:clamp(15px, 1.05vw, 18.5px);
-  line-height:1.48;
-  color:#231F1B;
-  letter-spacing:-.01em;
-}
-.town-letter-sign{
-  font-size:12.5px;
-  color:#6D6257;
-  text-align:right;
-}
-.landscape-badge{
+.town-pip-tag{
   position:absolute;
-  left:18px;
-  bottom:16px;
-  z-index:2;
-  padding:6px 12px;
+  left:12px;
+  bottom:10px;
+  padding:4px 9px;
   border-radius:999px;
   background:rgba(11,9,8,.68);
   backdrop-filter:blur(8px);
   -webkit-backdrop-filter:blur(8px);
-  border:1px solid rgba(255,255,255,.14);
   font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  font-size:11px;
-  letter-spacing:.1em;
+  font-size:10px;
+  letter-spacing:.12em;
   text-transform:uppercase;
-  color:rgba(250,246,242,.84);
+  color:rgba(250,246,242,.88);
 }
 .landscape-story{
-  display:grid;
-  grid-template-columns:1.08fr 1fr;
-  gap:clamp(22px, 2.5vw, 44px);
-  align-items:start;
-}
-.landscape-story-left{
   display:flex;
-  flex-direction:column;
-  gap:12px;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:16px 32px;
 }
-.landscape-story-left .story-headline{
-  font-size:clamp(30px, 2.5vw, 46px);
+.landscape-story .story-headline{
+  font-size:clamp(32px, 2.75vw, 50px);
 }
-.landscape-story-right{
-  display:flex;
-  flex-direction:column;
-  gap:14px;
-}
-.landscape-story-right .story-body{
-  font-size:clamp(15.5px, 1.08vw, 19px);
-  max-width:none;
+.landscape-story .booth-cue{
+  margin-top:0;
 }
 
 /* ==========================================================================
@@ -915,30 +852,17 @@ button.go{background:#FAF6F2;color:#0B0908;border:0;border-radius:11px;padding:0
       <!-- 04 · Sleep Together, Miles Apart. -->
       <article class="tv-slide layout-landscape" data-slide="3" data-type="image" data-duration="9.0">
         <div class="media-landscape-shell">
-          <img class="media-landscape-img" data-file="sleep-town-16x9.jpg" alt="Sleep Town overnight moonlit companion street">
-          <div class="town-hero-duo" aria-hidden="true">
-            <img class="town-hero-unit" data-file="unit-charcoal.png" alt="">
-            <img class="town-hero-unit" data-file="unit-moonstone.png" alt="">
-          </div>
-          <div class="town-letter" aria-label="Example overnight letter">
-            <div class="town-letter-head">
-              <span>Overnight Letter</span>
-              <span class="town-letter-stamp">7:00 AM</span>
-            </div>
-            <p class="town-letter-body">“Saw your light go out early last night. Kept two warm loaves by the window—hope today feels lighter.”</p>
-            <span class="town-letter-sign">— Theo · Next Door</span>
+          <img class="media-landscape-img" data-file="hero-duo-apple.jpg" alt="Moonstone and Midnight Lunawake pair facing each other on warm white studio backdrop">
+          <div class="town-pip">
+            <img class="town-pip-img" data-file="sleep-town-16x9.jpg" alt="Sleep Town overnight companion street">
+            <span class="town-pip-tag">Sleep Town</span>
           </div>
         </div>
         <div class="landscape-story">
-          <div class="landscape-story-left">
-            <h2 class="story-headline">Wake to a letter. <em>Watch over family.</em></h2>
-          </div>
-          <div class="landscape-story-right">
-            <p class="story-body">One for you, one for family—see their window glow on your street, $0/mo.</p>
-            <div class="booth-cue">
-              <span class="booth-cue-dot" aria-hidden="true"></span>
-              <span>Save more on 2 units · Special CES offer — ask at our booth</span>
-            </div>
+          <h2 class="story-headline">One for you. <em>One for family.</em></h2>
+          <div class="booth-cue">
+            <span class="booth-cue-dot" aria-hidden="true"></span>
+            <span>Save more on 2 units · Special CES offer — ask at our booth</span>
           </div>
         </div>
       </article>

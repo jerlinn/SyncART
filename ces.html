@@ -450,17 +450,17 @@ body.force-tv #mobile-shell{display:none}
   50%{opacity:.78;transform:scale(1.12);box-shadow:0 0 0 7px rgba(244,180,108,0)}
 }
 
-/* Layout B: Cropped Studio Duo Photo + Tilted Sleep Town Postcard + Slender Editorial Copy */
+/* Layout B: Cropped Studio Duo Photo + Elevated Tilted Sleep Town Postcard + Slender Editorial Copy */
 .tv-slide.layout-duo{
   display:grid;
   grid-template-columns:auto 1fr;
   align-items:center;
-  gap:clamp(40px, 3.8vw, 72px);
+  gap:clamp(44px, 4vw, 76px);
 }
 .duo-photo-card{
   position:relative;
   z-index:1;
-  width:clamp(430px, 32.8vw, 640px);
+  width:clamp(420px, 32vw, 628px);
   aspect-ratio:804 / 756;
   border-radius:22px;
   overflow:hidden;
@@ -490,21 +490,22 @@ body.force-tv #mobile-shell{display:none}
   display:flex;
   flex-direction:column;
   justify-content:center;
-  gap:clamp(26px, 3.4vh, 42px);
+  gap:clamp(28px, 3.6vh, 46px);
   min-width:0;
   max-width:480px;
+  padding-bottom:clamp(12px, 1.8vh, 26px);
 }
 .town-postcard{
   position:relative;
-  width:clamp(210px, 16.5vw, 294px);
-  padding:7px 7px 26px;
-  border-radius:10px;
+  width:min(100%, clamp(260px, 20vw, 376px));
+  padding:8px 8px 28px;
+  border-radius:12px;
   background:#F6F2EA;
   box-shadow:
-    0 28px 64px rgba(0,0,0,.62),
-    0 8px 20px rgba(0,0,0,.36),
+    0 32px 72px rgba(0,0,0,.64),
+    0 10px 24px rgba(0,0,0,.38),
     0 0 0 1px rgba(255,255,255,.35) inset;
-  transform:translateX(clamp(-92px, -5.2vw, -58px)) rotate(3.6deg);
+  transform:translateY(clamp(-42px, -3.8vh, -26px)) rotate(2.8deg);
   transform-origin:center center;
   align-self:flex-start;
 }

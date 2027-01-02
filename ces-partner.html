@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0908">
+<title>Lunawake · Founding Partner Program (10+ Units)</title>
+<meta name="description" content="Private launch-week allocation for retailers, distributors & wellness partners. Back 10+ units and unlock bonus units.">
+<meta property="og:title" content="Lunawake · Founding Partner Program (10+ Units)">
+<meta property="og:description" content="Exhibition-only unlisted tier. Back 10+ units, unlock bonus units, and connect directly with Evanee Wu (CMO).">
+<meta property="og:url" content="https://ces.lunawake.ai/partner">
+<style>
+:root{
+  --bg:#0B0908;
+  --card:#161210;
+  --line:rgba(224,162,100,.24);
+  --line-soft:rgba(255,255,255,.09);
+  --ink:#FAF6F2;
+  --soft:#D4CBC2;
+  --muted:rgba(247,242,234,.62);
+  --amber:#E8A866;
+  --amber-hi:#F4B46C;
+  --amber-ink:#0B0908;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{
+  min-height:100%;
+  background:radial-gradient(125% 48% at 82% 0%,rgba(224,162,100,.16),transparent 62%),var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue",sans-serif;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+main{
+  max-width:460px;
+  margin:0 auto;
+  padding:22px 18px 36px;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:500;font-size:18px;letter-spacing:-.025em}
+.pill{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;letter-spacing:.1em;color:var(--amber);border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap;background:rgba(224,162,100,.06)}
+.hero{padding-top:2px}
+.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;letter-spacing:.15em;color:var(--amber);text-transform:uppercase;margin-bottom:8px}
+h1{font-size:32px;font-weight:300;letter-spacing:-.03em;line-height:1.1;margin-bottom:10px}
+.h1-top{color:#FFFFFF}
+.h1-bot{color:var(--amber-hi)}
+.sub{font-size:13.5px;color:var(--muted);line-height:1.5}
+.sec-lbl{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(247,242,234,.46);margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.sec-lbl::after{content:"";flex:1;height:1px;background:var(--line-soft)}
+
+.partner-card{
+  background:linear-gradient(180deg,rgba(228,182,123,.08) 0%,var(--card) 55%);
+  border:1px solid rgba(228,182,123,.34);
+  border-radius:16px;
+  padding:17px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.partner-head{display:flex;flex-direction:column;gap:4px}
+.partner-eyebrow{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);
+}
+.partner-sub{font-size:12.5px;color:var(--muted);line-height:1.45}
+.p-form{display:flex;flex-direction:column;gap:11px}
+.p-field{display:flex;flex-direction:column;gap:5px}
+.p-label{
+  font-size:12px;font-weight:500;color:var(--soft);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.p-req{color:var(--amber);font-size:11px;font-weight:500}
+.p-opt{color:rgba(247,242,234,.42);font-size:11px;font-weight:400}
+.p-input,.p-textarea{
+  width:100%;min-height:46px;
+  background:#120F0D;
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:11px;
+  padding:11px 13px;
+  color:var(--ink);
+  font-family:inherit;
+  font-size:16px;
+  line-height:1.35;
+  outline:none;
+  transition:border-color .15s ease;
+}
+.p-textarea{min-height:76px;resize:vertical}
+.p-input::placeholder,.p-textarea::placeholder{color:rgba(247,242,234,.36);font-size:14.5px}
+.p-input:focus,.p-textarea:focus{border-color:var(--amber)}
+.p-submit{
+  width:100%;min-height:48px;
+  background:linear-gradient(135deg,#F0B272,#D99A58);
+  color:var(--amber-ink);
+  border:0;border-radius:12px;
+  padding:12px 16px;
+  font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em;
+  cursor:pointer;
+  transition:transform .12s ease,opacity .15s ease;
+}
+.p-submit:active{transform:scale(.985)}
+.p-submit:disabled{opacity:.65;cursor:default}
+.p-status{font-size:12.5px;line-height:1.45;min-height:18px;color:#39E59A}
+.p-status.err{color:#FF8C7A}
+.p-fallback{
+  display:none;margin-top:2px;
+  font-size:12.5px;color:var(--amber-hi);text-decoration:underline;
+}
+.p-fallback.on{display:inline-block}
+
+.contact-card{
+  background:var(--card);border:1px solid var(--line-soft);
+  border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:13px;
+}
+.contact-person{font-size:16px;font-weight:600;letter-spacing:-.015em;color:var(--ink);line-height:1.25}
+.contact-role{font-size:12.5px;font-weight:400;color:var(--amber);margin-left:6px}
+.contact-mail{display:inline-block;font-size:13.5px;color:var(--soft);text-decoration:none;margin-top:4px}
+.contact-note{font-size:12px;color:var(--muted);margin-top:3px}
+.contact-btns{display:flex;flex-direction:column;gap:9px}
+.mini-btn{
+  width:100%;min-height:44px;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border-radius:11px;padding:10px 14px;font-size:13.5px;font-weight:500;
+  text-decoration:none;cursor:pointer;border:1px solid var(--line);
+  background:rgba(224,162,100,.10);color:var(--amber-hi);
+  font-family:inherit;
+}
+.mini-btn:active{transform:scale(.985)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile-wide{grid-column:1 / -1}
+.tile{
+  display:flex;align-items:center;gap:10px;min-width:0;
+  text-decoration:none;color:var(--ink);
+  background:var(--card);border:1px solid var(--line-soft);
+  border-radius:14px;padding:12px;
+  transition:border-color .15s ease,transform .12s ease;
+}
+.tile:active{transform:scale(.98)}
+.tile:hover{border-color:var(--line)}
+.ico{
+  width:34px;height:34px;border-radius:10px;flex-shrink:0;
+  background:rgba(224,162,100,.10);border:1px solid rgba(224,162,100,.18);
+  display:flex;align-items:center;justify-content:center;color:var(--amber);
+}
+.tile-txt{min-width:0;flex:1;display:flex;flex-direction:column}
+.tile-name{display:block;font-size:13.5px;font-weight:500;color:var(--ink);line-height:1.2}
+.tile-handle{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+
+footer{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:8px 12px;font-size:11.5px;color:rgba(247,242,234,.46);
+  padding-top:4px;text-align:center;
+}
+footer a{color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <a class="brand" href="https://hellolunawake.com/">
+      <svg width="26" height="22" viewBox="20 20 69 53" fill="none" aria-hidden="true"><defs><linearGradient id="g0" x1="90" y1="29" x2="59" y2="60" gradientUnits="userSpaceOnUse"><stop stop-color="#FD975A"/><stop offset="1" stop-color="#F34444"/></linearGradient><linearGradient id="g1" x1="22" y1="57" x2="47" y2="32" gradientUnits="userSpaceOnUse"><stop stop-color="#FD975A"/><stop offset="1" stop-color="#F34444"/></linearGradient></defs><path d="M73.1 69.8C62.7 66.5 55.4 56.3 56.6 44.6 57.6 33.9 66.1 25.1 76.7 23.5c2.8-.4 5.4-.3 8 .2.7.1 1.2.9 1 1.6L74.7 68.8c-.2.7-.9 1.2-1.6 1z" fill="url(#g0)"/><path d="M35.7 69.8c10.9-3.4 18.4-14.5 16.2-26.9-1.7-9.8-9.7-17.7-19.6-19.2-2.8-.4-5.4-.4-8 .1-.7.1-1.2.9-1 1.6L34 68.8c.2.7.9 1.2 1.7 1z" fill="url(#g1)"/></svg>
+      <span>Lunawake</span>
+    </a>
+    <span class="pill">CES 2027 · #63552</span>
+  </header>
+
+  <section class="hero">
+    <p class="kicker">Exhibition Only · Unlisted Tier</p>
+    <h1>
+      <span class="h1-top">Back 10+ units.</span><br>
+      <span class="h1-bot">Unlock bonus units.</span>
+    </h1>
+    <p class="sub">Private launch-week allocation for retailers, distributors &amp; wellness partners — never offered publicly.</p>
+  </section>
+
+  <!-- 1. PRIVATE PARTNER REGISTRATION -->
+  <section id="partner">
+    <p class="sec-lbl">Founding Partner Registration</p>
+    <div class="partner-card">
+      <div class="partner-head">
+        <span class="partner-eyebrow">First 7 Days Launch Window · 10+ Units</span>
+        <p class="partner-sub">Register below and Evanee’s partnerships team will send private wholesale &amp; bonus-unit terms directly.</p>
+      </div>
+      <form id="partner-form" class="p-form" novalidate>
+        <div class="p-field">
+          <label class="p-label" for="p-company"><span>Company</span><span class="p-req">Required</span></label>
+          <input id="p-company" name="company" class="p-input" type="text" autocomplete="organization" placeholder="Company or store name" required>
+        </div>
+        <div class="p-field">
+          <label class="p-label" for="p-email"><span>Work Email</span><span class="p-req">Required</span></label>
+          <input id="p-email" name="email" class="p-input" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required>
+        </div>
+        <div class="p-field">
+          <label class="p-label" for="p-title"><span>Title / Role</span><span class="p-req">Required</span></label>
+          <input id="p-title" name="title" class="p-input" type="text" autocomplete="organization-title" placeholder="Buyer, Distributor, Founder..." required>
+        </div>
+        <div class="p-field">
+          <label class="p-label" for="p-note"><span>Partnership Note</span><span class="p-opt">Optional</span></label>
+          <textarea id="p-note" name="note" class="p-textarea" rows="2" placeholder="Region, estimated units (10+), or retail channels"></textarea>
+        </div>
+        <button id="p-submit" class="p-submit" type="submit">Request Private Partner Terms</button>
+        <p id="p-status" class="p-status" role="status" aria-live="polite"></p>
+        <a id="p-fallback" class="p-fallback" href="#">Tap to send via Email instead →</a>
+      </form>
+    </div>
+  </section>
+
+  <!-- 2. DIRECT CONTACT: EVANEE WU -->
+  <section>
+    <p class="sec-lbl">Direct Partner Contact</p>
+    <div class="contact-card">
+      <div>
+        <p class="contact-person">Evanee Wu<span class="contact-role">CMO · Lunawake</span></p>
+        <a class="contact-mail" href="mailto:evanee@lunawake.ai?subject=Lunawake%20CES%202027%2010%2B%20Units%20Partner%20Inquiry">evanee@lunawake.ai</a>
+        <p class="contact-note">Retail · Distribution · Wholesale · <span style="white-space:nowrap">Booth 63552</span></p>
+      </div>
+      <div class="contact-btns">
+        <button id="btn-vcard" class="mini-btn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
+          <span>Save</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. BRAND VERIFICATION LINKS -->
+  <section>
+    <p class="sec-lbl">Explore Lunawake</p>
+    <div class="grid">
+      <a class="tile tile-wide" href="https://hellolunawake.com/?utm_source=ces2027&amp;utm_medium=partner_a5" target="_blank" rel="noopener">
+        <span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5a14.5 14.5 0 0 1 0 19M12 2.5a14.5 14.5 0 0 0 0 19"/></svg></span>
+        <span class="tile-txt"><span class="tile-name">Website</span><span class="tile-handle">hellolunawake.com</span></span>
+      </a>
+
+      <a class="tile" href="https://www.instagram.com/lunawake.ai/" target="_blank" rel="noopener">
+        <span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+        <span class="tile-txt"><span class="tile-name">Instagram</span><span class="tile-handle">@lunawake.ai</span></span>
+      </a>
+
+      <a class="tile" href="https://www.facebook.com/profile.php?id=61584180002104" target="_blank" rel="noopener">
+        <span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 21v-8h2.8l.5-3.2h-3.3V7.8c0-1 .3-1.6 1.7-1.6h1.7V3.3c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H8.5V13h2.7v8h3.3z"/></svg></span>
+        <span class="tile-txt"><span class="tile-name">Facebook</span><span class="tile-handle">Lunawake</span></span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <a href="https://hellolunawake.com/science.html">60 GHz Science</a>
+    <span>·</span>
+    <a href="https://hellolunawake.com/about.html">About</a>
+    <span>·</span>
+    <a href="https://hellolunawake.com/ces">Single-Unit Offer</a>
+  </footer>
+</main>
+
+<script>
+const PARTNER_CONFIG = {
+  partnerEmail: "evanee@lunawake.ai",
+  partnerEndpoint: "https://formsubmit.co/ajax/evanee@lunawake.ai"
+};
+
+(function initPartnerPage(){
+  document.getElementById("btn-vcard").addEventListener("click", function(){
+    const vcf = [
+      "BEGIN:VCARD",
+      "VERSION:3.0",
+      "N:Wu;Evanee;;;",
+      "FN:Evanee Wu",
+      "ORG:Lunawake",
+      "TITLE:CMO",
+      "EMAIL;TYPE=INTERNET,WORK:evanee@lunawake.ai",
+      "URL:https://hellolunawake.com/",
+      "X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/lunawake.ai/",
+      "X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/profile.php?id=61584180002104",
+      "NOTE:CMO at Lunawake. CES 2027 Founding Partner Program (10+ Units). Venetian Expo Hall G, Booth 63552. https://ces.lunawake.ai/partner",
+      "END:VCARD"
+    ].join("\r\n");
+    const blob = new Blob([vcf], {type: "text/vcard;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "Evanee-Wu-Lunawake.vcf";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  });
+
+  const pForm = document.getElementById("partner-form");
+  const pBtn = document.getElementById("p-submit");
+  const pStatus = document.getElementById("p-status");
+  const pFallback = document.getElementById("p-fallback");
+
+  pForm.addEventListener("submit", async function(e){
+    e.preventDefault();
+    const company = (document.getElementById("p-company").value || "").trim();
+    const email = (document.getElementById("p-email").value || "").trim();
+    const title = (document.getElementById("p-title").value || "").trim();
+    const note = (document.getElementById("p-note").value || "").trim();
+
+    pStatus.classList.remove("err");
+    pFallback.classList.remove("on");
+    if (!company || !email || !email.includes("@") || !title) {
+      pStatus.classList.add("err");
+      pStatus.textContent = "Please fill in Company, a valid Work Email, and Title.";
+      return;
+    }
+
+    const mailSubject = "Founding Partner 10+ Units — " + company;
+    const mailBody = [
+      "Company: " + company,
+      "Work Email: " + email,
+      "Title / Role: " + title,
+      note ? ("Note: " + note) : "Note: (none)",
+      "Source: A5 Tabletop Partner QR (ces.lunawake.ai/partner)"
+    ].join("\n");
+    pFallback.href = "mailto:" + PARTNER_CONFIG.partnerEmail + "?subject=" + encodeURIComponent(mailSubject) + "&body=" + encodeURIComponent(mailBody);
+
+    try {
+      const saved = JSON.parse(localStorage.getItem("lw_partner_leads") || "[]");
+      saved.push({company, email, title, note, ts: new Date().toISOString()});
+      localStorage.setItem("lw_partner_leads", JSON.stringify(saved));
+    } catch (_) {}
+
+    pBtn.disabled = true;
+    pBtn.textContent = "Submitting...";
+    pStatus.textContent = "";
+
+    try {
+      const res = await fetch(PARTNER_CONFIG.partnerEndpoint, {
+        method: "POST",
+        headers: {"Content-Type": "application/json", "Accept": "application/json"},
+        body: JSON.stringify({
+          _subject: mailSubject,
+          _template: "table",
+          _captcha: "false",
+          Company: company,
+          Work_Email: email,
+          Title_Role: title,
+          Partnership_Note: note || "(not provided)",
+          Source: "A5 Tabletop Partner QR · ces.lunawake.ai/partner"
+        })
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      pStatus.textContent = "Registered. Evanee’s partnerships team will send private 10+ unit terms shortly.";
+      pForm.reset();
+    } catch (_) {
+      pStatus.classList.add("err");
+      pStatus.textContent = "Weak booth signal — tap below to send directly by email.";
+      pFallback.classList.add("on");
+    } finally {
+      pBtn.disabled = false;
+      pBtn.textContent = "Request Private Partner Terms";
+    }
+  });
+})();
+</script>
+</body>
+</html>

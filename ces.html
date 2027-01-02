@@ -640,84 +640,6 @@ body.force-tv #mobile-shell{display:none}
 .tile-name{display:block;font-size:13.5px;font-weight:500;color:var(--ink);line-height:1.2}
 .tile-handle{display:block;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
 
-.contact-card{
-  background:var(--card);border:1px solid var(--line-soft);
-  border-radius:16px;padding:15px;display:flex;flex-direction:column;gap:12px;
-}
-.contact-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.contact-person{font-size:15.5px;font-weight:600;letter-spacing:-.015em;color:var(--ink);line-height:1.25}
-.contact-role{font-size:12px;font-weight:400;color:var(--amber);margin-left:6px}
-.contact-mail{display:inline-block;font-size:13px;color:var(--soft);text-decoration:none;font-weight:400;margin-top:3px}
-.contact-note{font-size:11.5px;color:var(--muted);margin-top:2px}
-.contact-btns{display:flex;flex-direction:column;gap:9px}
-.mini-btn{
-  width:100%;min-height:44px;
-  display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  border-radius:11px;padding:10px 14px;font-size:13.5px;font-weight:500;
-  text-decoration:none;cursor:pointer;border:1px solid var(--line);
-  background:rgba(224,162,100,.10);color:var(--amber-hi);
-  font-family:inherit;
-}
-.mini-btn:active{transform:scale(.985)}
-
-.partner-card{
-  background:linear-gradient(180deg,rgba(228,182,123,.07) 0%,var(--card) 55%);
-  border:1px solid rgba(228,182,123,.32);
-  border-radius:16px;
-  padding:16px;
-  display:flex;flex-direction:column;gap:12px;
-}
-.partner-head{display:flex;flex-direction:column;gap:4px}
-.partner-eyebrow{
-  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
-  font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);
-}
-.partner-title{font-size:18px;font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1.2}
-.partner-sub{font-size:12.5px;color:var(--muted);line-height:1.45}
-.p-form{display:flex;flex-direction:column;gap:10px}
-.p-field{display:flex;flex-direction:column;gap:5px}
-.p-label{
-  font-size:12px;font-weight:500;color:var(--soft);
-  display:flex;align-items:center;justify-content:space-between;
-}
-.p-req{color:var(--amber);font-size:11px;font-weight:500}
-.p-opt{color:rgba(247,242,234,.42);font-size:11px;font-weight:400}
-.p-input,.p-textarea{
-  width:100%;min-height:46px;
-  background:#120F0D;
-  border:1px solid rgba(255,255,255,.15);
-  border-radius:11px;
-  padding:11px 13px;
-  color:var(--ink);
-  font-family:inherit;
-  font-size:16px;
-  line-height:1.35;
-  outline:none;
-  transition:border-color .15s ease;
-}
-.p-textarea{min-height:74px;resize:vertical}
-.p-input::placeholder,.p-textarea::placeholder{color:rgba(247,242,234,.36);font-size:14.5px}
-.p-input:focus,.p-textarea:focus{border-color:var(--amber)}
-.p-submit{
-  width:100%;min-height:48px;
-  background:linear-gradient(135deg,#F0B272,#D99A58);
-  color:var(--amber-ink);
-  border:0;border-radius:12px;
-  padding:12px 16px;
-  font-family:inherit;font-size:15px;font-weight:600;letter-spacing:-.01em;
-  cursor:pointer;
-  transition:transform .12s ease,opacity .15s ease;
-}
-.p-submit:active{transform:scale(.985)}
-.p-submit:disabled{opacity:.65;cursor:default}
-.p-status{font-size:12.5px;line-height:1.45;min-height:18px;color:#39E59A}
-.p-status.err{color:#FF8C7A}
-.p-fallback{
-  display:none;margin-top:2px;
-  font-size:12.5px;color:var(--amber-hi);text-decoration:underline;
-}
-.p-fallback.on{display:inline-block}
-
 .rescue{border-top:1px solid var(--line-soft);padding-top:14px}
 details summary{list-style:none;cursor:pointer;font-size:13px;color:var(--amber);display:flex;align-items:center;justify-content:space-between;padding:2px 0}
 details summary::-webkit-details-marker{display:none}
@@ -969,40 +891,7 @@ button.go{background:#FAF6F2;color:#0B0908;border:0;border-radius:11px;padding:0
     </div>
   </section>
 
-  <!-- 2. FOUNDING PARTNER REGISTRATION FORM -->
-  <section id="partner">
-    <p class="sec-lbl">Founding Partner Program</p>
-    <div class="partner-card">
-      <div class="partner-head">
-        <span class="partner-eyebrow">Exhibition Only · Unlisted Tier</span>
-        <h2 class="partner-title">Back 10+ units. Unlock bonus units.</h2>
-        <p class="partner-sub">For retailers, distributors &amp; wellness partners. Register below for private launch-week terms.</p>
-      </div>
-      <form id="partner-form" class="p-form" novalidate>
-        <div class="p-field">
-          <label class="p-label" for="p-company"><span>Company</span><span class="p-req">Required</span></label>
-          <input id="p-company" name="company" class="p-input" type="text" autocomplete="organization" placeholder="Company or store name" required>
-        </div>
-        <div class="p-field">
-          <label class="p-label" for="p-email"><span>Work Email</span><span class="p-req">Required</span></label>
-          <input id="p-email" name="email" class="p-input" type="email" inputmode="email" autocomplete="email" placeholder="you@company.com" required>
-        </div>
-        <div class="p-field">
-          <label class="p-label" for="p-title"><span>Title / Role</span><span class="p-req">Required</span></label>
-          <input id="p-title" name="title" class="p-input" type="text" autocomplete="organization-title" placeholder="Buyer, Distributor, Founder..." required>
-        </div>
-        <div class="p-field">
-          <label class="p-label" for="p-note"><span>Partnership Note</span><span class="p-opt">Optional</span></label>
-          <textarea id="p-note" name="note" class="p-textarea" rows="2" placeholder="Region, estimated units, or collaboration focus"></textarea>
-        </div>
-        <button id="p-submit" class="p-submit" type="submit">Register Partner Interest</button>
-        <p id="p-status" class="p-status" role="status" aria-live="polite"></p>
-        <a id="p-fallback" class="p-fallback" href="#">Tap to send via Email instead →</a>
-      </form>
-    </div>
-  </section>
-
-  <!-- 3. OFFICIAL SOCIALS & BRAND LINKS -->
+  <!-- 2. OFFICIAL SOCIALS & BRAND LINKS -->
   <section>
     <p class="sec-lbl">Follow &amp; Explore</p>
     <div class="grid">
@@ -1023,27 +912,7 @@ button.go{background:#FAF6F2;color:#0B0908;border:0;border-radius:11px;padding:0
     </div>
   </section>
 
-  <!-- 4. INTERACTIVE DIGITAL BUSINESS CARD & CONTACT -->
-  <section>
-    <p class="sec-lbl">Connect With Us</p>
-    <div class="contact-card">
-      <div class="contact-top">
-        <div>
-          <p class="contact-person">Evanee Wu<span class="contact-role">CMO · Lunawake</span></p>
-          <a class="contact-mail" href="mailto:evanee@lunawake.ai?subject=Lunawake%20CES%202027%20Inquiry">evanee@lunawake.ai</a>
-          <p class="contact-note">Partnerships · Retail · Press · <span style="white-space:nowrap">Booth 63552</span></p>
-        </div>
-      </div>
-      <div class="contact-btns">
-        <button id="btn-vcard" class="mini-btn" type="button">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
-          <span>Save</span>
-        </button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. WEAK-SIGNAL / SEND LINK TONIGHT RESCUE -->
+  <!-- 3. WEAK-SIGNAL / SEND LINK TONIGHT RESCUE -->
   <section class="rescue">
     <details id="later-box">
       <summary>
@@ -1070,6 +939,8 @@ button.go{background:#FAF6F2;color:#0B0908;border:0;border-radius:11px;padding:0
     <a href="https://hellolunawake.com/about.html">About</a>
     <span>·</span>
     <a href="https://reserve.hellolunawake.com/">Reserve</a>
+    <span>·</span>
+    <a href="https://ces.lunawake.ai/partner">10+ Units Partner</a>
   </footer>
 </main>
 </div>
@@ -1080,8 +951,6 @@ const CES_CONFIG = {
   primaryOrder: "reserve",
   kickstarterUrl: "https://www.kickstarter.com/projects/lunawake/lunawake-an-adaptive-sleep-coach-that-learns-how-you-sleep?ref=2wphli",
   reserveUrl: "https://reserve.hellolunawake.com/?utm_source=ces2027&utm_medium=booth&utm_content=ces_router",
-  partnerEmail: "evanee@lunawake.ai",
-  partnerEndpoint: "https://formsubmit.co/ajax/evanee@lunawake.ai",
   klaviyoCompanyId: "SB3Ldu",
   klaviyoListId: "",
   mediaBase: "./media/ces-2027/",
@@ -1389,99 +1258,6 @@ const CES_CONFIG = {
     rBtn.className = "btn btn-secondary";
   }
 
-  document.getElementById("btn-vcard").addEventListener("click", function(){
-    const vcf = [
-      "BEGIN:VCARD",
-      "VERSION:3.0",
-      "N:Wu;Evanee;;;",
-      "FN:Evanee Wu",
-      "ORG:Lunawake",
-      "TITLE:CMO",
-      "EMAIL;TYPE=INTERNET,WORK:evanee@lunawake.ai",
-      "URL:https://hellolunawake.com/",
-      "X-SOCIALPROFILE;TYPE=instagram:https://www.instagram.com/lunawake.ai/",
-      "X-SOCIALPROFILE;TYPE=facebook:https://www.facebook.com/profile.php?id=61584180002104",
-      "NOTE:CMO at Lunawake. CES 2027 Eureka Park, Venetian Expo Hall G, Booth 63552. https://hellolunawake.com/ces",
-      "END:VCARD"
-    ].join("\r\n");
-    const blob = new Blob([vcf], {type: "text/vcard;charset=utf-8"});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "Evanee-Wu-Lunawake.vcf";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-  });
-
-  const pForm = document.getElementById("partner-form");
-  const pBtn = document.getElementById("p-submit");
-  const pStatus = document.getElementById("p-status");
-  const pFallback = document.getElementById("p-fallback");
-  pForm.addEventListener("submit", async function(e){
-    e.preventDefault();
-    const company = (document.getElementById("p-company").value || "").trim();
-    const email = (document.getElementById("p-email").value || "").trim();
-    const title = (document.getElementById("p-title").value || "").trim();
-    const note = (document.getElementById("p-note").value || "").trim();
-
-    pStatus.classList.remove("err");
-    pFallback.classList.remove("on");
-    if (!company || !email || !email.includes("@") || !title) {
-      pStatus.classList.add("err");
-      pStatus.textContent = "Please fill in Company, a valid Work Email, and Title.";
-      return;
-    }
-
-    const mailSubject = "Founding Partner Interest — " + company;
-    const mailBody = [
-      "Company: " + company,
-      "Work Email: " + email,
-      "Title / Role: " + title,
-      note ? ("Note: " + note) : "Note: (none)",
-      "Source: Exhibition QR (hellolunawake.com/ces)"
-    ].join("\n");
-    pFallback.href = "mailto:" + CES_CONFIG.partnerEmail + "?subject=" + encodeURIComponent(mailSubject) + "&body=" + encodeURIComponent(mailBody);
-
-    try {
-      const saved = JSON.parse(localStorage.getItem("lw_partner_leads") || "[]");
-      saved.push({company, email, title, note, ts: new Date().toISOString()});
-      localStorage.setItem("lw_partner_leads", JSON.stringify(saved));
-    } catch (_) {}
-
-    pBtn.disabled = true;
-    pBtn.textContent = "Submitting...";
-    pStatus.textContent = "";
-
-    try {
-      const res = await fetch(CES_CONFIG.partnerEndpoint, {
-        method: "POST",
-        headers: {"Content-Type": "application/json", "Accept": "application/json"},
-        body: JSON.stringify({
-          _subject: mailSubject,
-          _template: "table",
-          _captcha: "false",
-          Company: company,
-          Work_Email: email,
-          Title_Role: title,
-          Partnership_Note: note || "(not provided)",
-          Source: "Exhibition QR · hellolunawake.com/ces"
-        })
-      });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      pStatus.textContent = "Registered. Our partnerships team will send private terms shortly.";
-      pForm.reset();
-    } catch (_) {
-      pStatus.classList.add("err");
-      pStatus.textContent = "Weak booth signal — tap below to send directly by email.";
-      pFallback.classList.add("on");
-    } finally {
-      pBtn.disabled = false;
-      pBtn.textContent = "Register Partner Interest";
-    }
-  });
-
   const isKiosk = params.get("kiosk") === "1";
   if (isKiosk) {
     document.getElementById("kiosk-bar").classList.add("on");
@@ -1515,7 +1291,7 @@ const CES_CONFIG = {
       }
       if (isKiosk) setTimeout(() => { input.value = ""; msg.textContent = ""; }, 15000);
     } catch (_) {
-      msg.textContent = "Tap Save above.";
+      msg.textContent = "Tap Lock Lowest Price above.";
     }
   });
 })();
